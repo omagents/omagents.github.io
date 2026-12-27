@@ -563,7 +563,10 @@
   top: 0.8rem;
   right: 0.8rem;
   display: inline-flex;
+  min-width: 4.4rem;
+  min-height: 4.4rem;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
   padding: 0.4rem 0.8rem;
   border: 1px solid #404040;

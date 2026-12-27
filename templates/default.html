@@ -41,7 +41,7 @@
   {%- if entry.code == current_lang -%}{%- set_global current_short = entry.short -%}{%- endif -%}
 {%- endfor -%}
 <!DOCTYPE html>
-<html lang="{{ lang_ctx.html_lang }}" data-lang="{{ current_lang }}">
+<html lang="{{ lang_ctx.html_lang }}" data-lang="{{ current_lang }}" class="no-js">
 {% include "includes/head.html" %}
 <body
   {%- if page is defined and page.extra?.sectionid -%} id="{{ page.extra.sectionid }}"{%- endif -%}

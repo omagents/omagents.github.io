@@ -48,11 +48,11 @@ PROJECTS_LABELS = {
     "tr": "Projeler",
 }
 HOME_LOCALES = {
-    "en": {"prefix": "", "available": "Available", "design": "Design phase", "runtime": "Runtime not implemented. The approved design, implementation plan, and runbooks are available now."},
-    "zh": {"prefix": "zh-cn-", "available": "已发布", "design": "设计阶段", "runtime": "运行时尚未实现。已批准的设计规格、实施计划与 runbooks 现已发布。"},
-    "ja": {"prefix": "ja-", "available": "利用可能", "design": "設計段階", "runtime": "ランタイムは未実装です。承認済みの設計仕様、実装計画、runbooks を公開しています。"},
-    "ko": {"prefix": "ko-", "available": "사용 가능", "design": "설계 단계", "runtime": "런타임은 아직 구현되지 않았습니다. 승인된 설계 사양, 구현 계획, runbooks를 지금 확인할 수 있습니다."},
-    "tr": {"prefix": "tr-", "available": "Kullanılabilir", "design": "Tasarım aşaması", "runtime": "Çalışma zamanı henüz uygulanmadı. Onaylanmış tasarım belirtimi, uygulama planı ve runbook'lar şimdi kullanılabilir."},
+    "en": {"prefix": "", "available": "Available", "design": "Design phase", "runtime": "Runtime not implemented. The approved design, implementation plan, and runbooks are available now.", "authorize": "Authorize", "workflow": "Designed workflow", "human": "Human review and merge"},
+    "zh": {"prefix": "zh-cn-", "available": "已发布", "design": "设计阶段", "runtime": "运行时尚未实现。已批准的设计规格、实施计划与 runbooks 现已发布。", "authorize": "授权", "workflow": "设计工作流", "human": "人工评审与合并"},
+    "ja": {"prefix": "ja-", "available": "利用可能", "design": "設計段階", "runtime": "ランタイムは未実装です。承認済みの設計仕様、実装計画、runbooks を公開しています。", "authorize": "認可", "workflow": "設計されたワークフロー", "human": "人間によるレビューとマージ"},
+    "ko": {"prefix": "ko-", "available": "사용 가능", "design": "설계 단계", "runtime": "런타임은 아직 구현되지 않았습니다. 승인된 설계 사양, 구현 계획, runbooks를 지금 확인할 수 있습니다.", "authorize": "권한 부여", "workflow": "설계된 워크플로", "human": "사람의 검토 및 병합"},
+    "tr": {"prefix": "tr-", "available": "Kullanılabilir", "design": "Tasarım aşaması", "runtime": "Çalışma zamanı henüz uygulanmadı. Onaylanmış tasarım belirtimi, uygulama planı ve runbook'lar şimdi kullanılabilir.", "authorize": "Yetkilendir", "workflow": "Tasarlanmış iş akışı", "human": "İnsan incelemesi ve birleştirme"},
 }
 EXPECTED_QUICKSTART = """# OpenCode
 npx @omagents/omagents
@@ -343,7 +343,25 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertEqual(len(extra["provider_cards"]), 3)
                 self.assertEqual(len(extra["documentation_cards"]), 4)
                 self.assertEqual(steward["providers"], ["GitHub", "Gitea", "GitLab"])
+                self.assertEqual(extra["maintenance"]["workflow_label"], locale["workflow"])
+                self.assertEqual(extra["steward_steps"][0]["title"], locale["authorize"])
+                self.assertEqual(extra["steward_steps"][-1]["title"], locale["human"])
                 self.assertIn("Pi", hero["map_caption"])
+                if lang == "ja":
+                    self.assertNotIn("PROJECTS", hero["eyebrow"])
+                    self.assertNotIn("telemetry", hero["map_label"].lower())
+                    self.assertNotIn("承認", extra["steward_steps"][0]["title"])
+                    self.assertIn("権限", extra["steward_steps"][0]["description"])
+                elif lang == "ko":
+                    self.assertNotIn("PROJECTS", hero["eyebrow"])
+                    self.assertNotIn("telemetry", hero["map_label"].lower())
+                    final_description = extra["steward_steps"][-1]["description"]
+                    self.assertIn("ready validator 검증을 통과하면", final_description)
+                    self.assertNotIn("ready validator가 승인하면", final_description)
+                elif lang == "tr":
+                    scoped_text = repr({"capabilities": extra["capabilities"], "principles": extra["shared_principles"]})
+                    self.assertNotIn("kapsamlı", scoped_text)
+                    self.assertIn("kapsamlandırılmış", scoped_text)
 
                 steward_text = repr({
                     "steward": steward,
@@ -415,9 +433,10 @@ class InstallationDocumentationTests(unittest.TestCase):
 
                 loop = re.search(r'<ol\b[^>]*\bclass="[^"]*\bhome-steward-loop\b[^"]*"[^>]*>(.*?)</ol>', maintenance, re.DOTALL)
                 self.assertIsNotNone(loop)
+                self.assertIn(locale["workflow"], visible_text(maintenance))
                 steps = re.findall(r"<li\b[^>]*>(.*?)</li>", loop.group(1), re.DOTALL)
                 self.assertEqual(len(steps), 5)
-                self.assertIn(extra["steward_steps"][-1]["title"], visible_text(steps[-1]))
+                self.assertIn(locale["human"], visible_text(steps[-1]))
 
     def test_unified_homepage_visual_contract(self):
         scss = (ROOT / "sass/_site.scss").read_text(encoding="utf-8")
@@ -464,6 +483,11 @@ class InstallationDocumentationTests(unittest.TestCase):
 
     def test_unified_homepage_shell_and_social_contract(self):
         nav_text = (ROOT / "_data/nav.yml").read_text(encoding="utf-8")
+        default_template = (ROOT / "templates/default.html").read_text(encoding="utf-8")
+        nav_js = (ROOT / "static/assets/js/nav.js").read_text(encoding="utf-8")
+        self.assertIn('class="no-js"', default_template)
+        self.assertIn("classList.remove('no-js')", nav_js)
+        self.assertIn("classList.add('js')", nav_js)
         config = tomllib.loads((ROOT / "config.toml").read_text(encoding="utf-8"))
         self.assertIn("OmAgents", config["extra"]["site_description"])
         self.assertIn("Steward", config["extra"]["site_description"])

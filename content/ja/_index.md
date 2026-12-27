@@ -7,7 +7,7 @@ body_class = "homepage"
 sectionid = "homepage"
 
 [extra.hero]
-eyebrow = "OMAGENTS PROJECTS · オープン agent インフラ"
+eyebrow = "OMAGENTS プロジェクト · オープン agent インフラ"
 title = "プロンプトの先へ、agent を。"
 subtitle = "agent に能力を。リポジトリに推進力を。"
 description = "OmAgents は OpenCode、Codex、DeepSeek Harness、Pi に skills、MCP、永続ジョブ、リサーチ、コードインテリジェンスを拡張します。Steward は、サンドボックス化された Pi worker、Draft 変更、人間が制御するデリバリーを中心に設計された、設計段階のセルフホスト保守 agent です。"
@@ -15,7 +15,7 @@ primary_text = "OmAgents をインストール"
 primary_url = "/topics/ja-install/"
 secondary_text = "Steward を見る"
 secondary_url = "/topics/ja-steward/"
-map_label = "システム概念図 · ライブ telemetry ではありません"
+map_label = "システム概念図 · ライブテレメトリーではありません"
 map_caption = "独立した2つのプロジェクト、1つのエンジニアリングの方向性。Steward は Pi を直接使用する設計であり、OmAgents パッケージへの依存を意味しません。"
 
 [extra.projects]
@@ -125,8 +125,8 @@ description = "承認済みの設計は、worker を信頼しない境界、git 
 workflow_label = "設計されたワークフロー"
 
 [[extra.steward_steps]]
-title = "承認"
-description = "検証済みのリポジトリ writer または maintainer が設定された label を適用します。作業前に承認とコンテンツの来歴を再検査する設計です。"
+title = "認可"
+description = "検証済みのリポジトリ writer または maintainer が設定された label を適用します。作業前に権限とコンテンツの来歴を再検査する設計です。"
 
 [[extra.steward_steps]]
 title = "サンドボックスで作業"

@@ -7,7 +7,7 @@ body_class = "homepage"
 sectionid = "homepage"
 
 [extra.hero]
-eyebrow = "OMAGENTS PROJECTS · 개방형 agent 인프라"
+eyebrow = "OMAGENTS 프로젝트 · 개방형 agent 인프라"
 title = "프롬프트를 넘어서는 agent."
 subtitle = "agent에는 역량을, 리포지토리에는 추진력을."
 description = "OmAgents는 OpenCode, Codex, DeepSeek Harness, Pi에 skills, MCP, 영구 작업, 리서치, 코드 인텔리전스를 확장합니다. Steward는 샌드박스 Pi worker, Draft 변경, 사람이 제어하는 제공을 중심으로 설계된 설계 단계의 자체 호스팅 유지보수 agent입니다."
@@ -15,7 +15,7 @@ primary_text = "OmAgents 설치"
 primary_url = "/topics/ko-install/"
 secondary_text = "Steward 살펴보기"
 secondary_url = "/topics/ko-steward/"
-map_label = "시스템 개념도 · 실시간 telemetry 아님"
+map_label = "시스템 개념도 · 실시간 텔레메트리 아님"
 map_caption = "독립적인 두 프로젝트, 하나의 엔지니어링 방향. Steward는 Pi를 직접 사용하도록 설계되었으며 OmAgents 패키지 종속성을 의미하지 않습니다."
 
 [extra.projects]
@@ -125,8 +125,8 @@ description = "승인된 설계는 worker를 신뢰하지 않고 CI를 git 플�
 workflow_label = "설계된 워크플로"
 
 [[extra.steward_steps]]
-title = "승인"
-description = "검증된 리포지토리 writer 또는 maintainer가 구성된 label을 적용합니다. 작업 전에 승인과 콘텐츠 출처를 다시 확인하는 설계입니다."
+title = "권한 부여"
+description = "검증된 리포지토리 writer 또는 maintainer가 구성된 label을 적용합니다. 작업 전에 권한과 콘텐츠 출처를 다시 확인하는 설계입니다."
 
 [[extra.steward_steps]]
 title = "샌드박스에서 작업"
@@ -142,7 +142,7 @@ description = "네이티브 플랫폼 CI는 외부에서 실행됩니다. 결과
 
 [[extra.steward_steps]]
 title = "사람의 검토 및 병합"
-description = "최신 검사가 통과하고 ready validator가 승인하면 검토 준비 상태로 전환할 수 있습니다. 승인과 병합은 사람이 수행합니다."
+description = "최신 검사를 통과하고 ready validator 검증을 통과하면 검토 준비 상태로 전환할 수 있습니다. 승인과 병합은 사람이 수행합니다."
 
 [[extra.steward_safeguards]]
 title = "신뢰되지 않은 worker, 신뢰된 Publisher"

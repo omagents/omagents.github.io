@@ -388,6 +388,7 @@ a:hover {
 
 .site-nav-link {
   display: inline-flex;
+  min-height: 4.4rem;
   align-items: center;
   gap: 0.4rem;
   padding: 0.5rem 0;
@@ -470,6 +471,7 @@ a:hover {
   a,
   a:visited {
     display: flex;
+    min-height: 4.4rem;
     align-items: center;
     justify-content: space-between;
     gap: 1.2rem;
@@ -509,6 +511,8 @@ a:hover {
 
 .site-icon-link {
   display: inline-flex;
+  min-width: 4.4rem;
+  min-height: 4.4rem;
   align-items: center;
   justify-content: center;
   padding: 0.6rem;
@@ -534,8 +538,8 @@ a:hover {
 
 .site-nav-toggle {
   display: none;
-  width: 4rem;
-  height: 4rem;
+  width: 4.4rem;
+  height: 4.4rem;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -598,6 +602,8 @@ a:hover {
 
   > summary {
     display: inline-flex;
+    min-width: 4.4rem;
+    min-height: 4.4rem;
     align-items: center;
     gap: 0.4rem;
     padding: 0.5rem 0;
@@ -675,6 +681,46 @@ a:hover {
       background: var(--os-surface);
       color: #fff;
     }
+  }
+}
+
+// Without JavaScript, navigation remains in document flow on small screens.
+// The script removes `.no-js` before body rendering; the inert toggle is hidden.
+@media (max-width: 1023px) {
+  .no-js .site-header {
+    position: static;
+  }
+
+  .no-js .site-header-inner {
+    height: auto;
+    flex-wrap: wrap;
+  }
+
+  .no-js .site-nav {
+    display: flex;
+    position: static;
+    max-height: none;
+    flex: 1 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+    min-width: 0;
+    padding: 1.2rem 0;
+    border-top: 1px solid var(--os-surface);
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .no-js .site-nav-links {
+    width: 100%;
+  }
+
+  .no-js .site-nav-actions {
+    flex-wrap: wrap;
+  }
+
+  .no-js .site-nav-toggle {
+    display: none !important;
   }
 }
 
@@ -1301,6 +1347,18 @@ a:hover {
 // ── Unified OmAgents + Steward homepage ─────────────────────────────────────
 // Static-first system topology. Product colors distinguish scope, never maturity
 // on their own; every status is also explicit localized text.
+.home-page .btn-primary,
+.home-page .btn-emerald {
+  &,
+  &:visited {
+    color: var(--os-bg-deep);
+  }
+
+  &:hover {
+    color: var(--os-bg-deep);
+  }
+}
+
 .home-page .btn {
   min-height: 4.4rem;
   white-space: normal;
@@ -1894,6 +1952,11 @@ html[data-lang="ko"] .home-hero-title {
   letter-spacing: -0.02em;
   overflow-wrap: normal;
   word-break: keep-all;
+}
+
+html[data-lang="ja"] .home-hero-title {
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
 
 @media (max-width: 1279px) {

@@ -32,16 +32,16 @@ Executed in this order after the final production change:
 
 ```text
 /tmp/omagents-zola-0.23.6/zola build
-→ Building site... Creating 70 pages (0 orphan) and 5 sections; Done in 94ms.
+→ Building site... Creating 70 pages (0 orphan) and 5 sections; Done in 100ms.
 
 python3 build/check_links.py
 → check_links: OK
 
 python3 build/test_docs_examples.py -v
-→ Ran 10 tests in 0.453s; OK
+→ Ran 10 tests in 0.473s; OK
 
 /tmp/omagents-pagefind-1.6.0/pagefind_extended --site public
-→ Pagefind v1.6.0 Extended; indexed 5 languages, 75 pages, 17,638 words, 10 filters.
+→ Pagefind v1.6.0 Extended; indexed 5 languages, 75 pages, 17,648 words, 10 filters.
 
 git diff --check
 → no errors
@@ -58,14 +58,14 @@ An earlier local checksum failure was a one-character transcription error in the
 ## Real-browser verification
 
 - **Engine:** Playwright Chromium `159.0.8154.6`
-- **Final result:** **242 checks, 0 failed checks, 0 console/page/resource failures**
-- **Evidence:** `.superpowers/sdd/2026-12-27-unified-homepage/browser-results.json`, `browser-run.log`, and 20 screenshots in the execution workspace. These are verification scratch files, not published site assets; the execution workspace is removed only after the final review is clean.
+- **Final result:** **337 checks, 0 failed checks, 0 console/page/resource failures**
+- **Evidence:** `.superpowers/sdd/2026-12-27-unified-homepage/browser-results.json`, `browser-run.log`, and 23 screenshots in the execution workspace. These are verification scratch files, not published site assets; the execution workspace is removed only after the final review is clean.
 
 ### Layout matrix
 
-- All five homepages at 1440×900 and 390×844.
-- English and Chinese additionally at 1280×800, 1024×768, 768×1024, and 320×800.
-- Assertions covered visible dual product tracks/statuses, product/workflow sections, section order, unique behavior already covered by generated-HTML tests, no document-level horizontal overflow, no rendered invisible focusable elements, and CTA targets at least 44px.
+- All five homepages at 1440×900, 390×844, and 320×800.
+- English and Chinese additionally at 1280×800, 1024×768, and 768×1024.
+- Assertions covered visible dual product tracks/statuses, product/workflow sections, section order, unique behavior already covered by generated-HTML tests, no document-level horizontal overflow, no H1 text clipped by an ancestor, no rendered invisible focusable elements, and CTA/navigation/disclosure/icon/copy targets at least 44px.
 - Character-level regression asserts that “走出” stays on one line at every tested Chinese viewport.
 
 ### Interaction and accessibility checks
@@ -73,10 +73,11 @@ An earlier local checksum failure was a one-character transcription error in the
 - Desktop and mobile Projects disclosure and localized links.
 - Hero installation and localized Steward CTA navigation.
 - Keyboard focus visibility and keyboard activation of Projects.
-- JavaScript disabled: both tracks, design notice, and native disclosure remain available; CSS-only reveal finishes with opacity 1.
+- JavaScript disabled on desktop and mobile: both tracks, design notice, native Projects disclosure, and localized links remain available; the inert mobile toggle is hidden and navigation stays in document flow. CSS-only reveal finishes with opacity 1.
 - Reduced motion: hero/map/connector animation disabled, opacity 1, no hover transform, and transitions disabled.
-- 200% zoom emulation: 720 CSS px at deviceScaleFactor 2 (representing a 1440px display), with no document overflow for English or Chinese.
+- 200% zoom emulation for all five languages: 720 CSS px at deviceScaleFactor 2 (representing a 1440px display), with no document overflow or ancestor-clipped H1.
 - Clipboard: exact four-command block copied byte-for-byte and success announcement verified.
+- Filled-button contrast measured in normal and hover states: blue 5.38:1 / 7.79:1 and emerald 7.80:1 / 10.30:1, all above WCAG AA 4.5:1.
 - No browser console errors, uncaught page errors, or failed document/script/stylesheet/image responses after the Zola + Pagefind build sequence.
 
 ### Environment diagnosis
@@ -88,6 +89,27 @@ Playwright initially failed to import `greenlet` because the Nix process environ
 ```
 
 This is a local verification-environment setting, not a website or CI runtime dependency.
+
+## Whole-branch independent review and fix pass
+
+A fresh senior reviewer examined the complete `436e730..29cccef` diff, the spec, plan, ledger, and verification report. The initial verdict was **With fixes**: no Critical issue, but Japanese clipping, mobile no-JS navigation, button contrast, and JA/KO authority wording required correction. The parent also re-graded the reported Minor items by actual effect: the 44px target failure, English fallback, Turkish scoped meaning, and self-referential safety assertion were treated as required fixes rather than deferred polish.
+
+All findings were resolved in one RED→GREEN pass:
+
+- Japanese now uses normal line breaking instead of the Chinese `keep-all` rule. Every language is tested at 320px and at 200% zoom, including ancestor-clipping assertions rather than document overflow alone.
+- The HTML starts with `no-js`; shared navigation switches to `js` when available. At small viewports without JavaScript, navigation remains in document flow and the inert toggle is hidden, so Projects remains reachable.
+- Filled primary buttons use `var(--os-bg-deep)` text in normal and hover states; measured ratios are recorded above.
+- Navigation, disclosure, icon, menu-toggle, and code-copy controls have 4.4rem minimum dimensions where applicable.
+- Japanese uses `認可` / `権限` for authorization. Korean uses `권한 부여` / `권한` and `ready validator 검증을 통과하면`, leaving `승인` exclusively to people. JA/KO hero prose no longer retains English `PROJECTS` or `telemetry`.
+- Turkish uses `kapsamlandırılmış` for scoped Job Board/state instead of `kapsamlı` (comprehensive).
+- Generated workflow assertions use independent per-locale expected designed-workflow and human-review/merge strings, and assert both within `#maintenance-loop` instead of deriving the expected final title from the tested data alone.
+
+The expanded 337-check browser matrix and all repository gates passed after the fixes. No second reviewer was dispatched; the new regression tests and full green suite are the closure evidence.
+
+## Additional semantics and external-link evidence
+
+- Chromium `Accessibility.getFullAXTree` confirmed one level-one H1 (`Build beyond the prompt.`), a named figure (`SYSTEM MAP · CONCEPT`), and a named `Designed workflow` list with five children. Evidence: workspace `accessibility-results.json`. This is an accessibility-tree check, not a dedicated screen-reader session.
+- The Steward design spec, implementation plan, runbooks directory, and OmAgents Releases URL each returned HTTP 200 in a live external-link check.
 
 ## Social asset evidence
 

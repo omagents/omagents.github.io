@@ -103,7 +103,7 @@ link_url = "/topics/tr-hosts/"
 [[extra.capabilities]]
 eyebrow = "Paralel yürütme"
 title = "İnceleyebileceğiniz arka plan işleri"
-description = "Yerel subagent'lar kapsamlı Job Board'a akar; iptal kabulü, tipli çoklu görev sonuçları, sınırlı artifact okuma ve yeniden başlatma kurtarma sağlar."
+description = "Yerel subagent'lar kapsamlandırılmış Job Board'a akar; iptal kabulü, tipli çoklu görev sonuçları, sınırlı artifact okuma ve yeniden başlatma kurtarma sağlar."
 highlights = ["/ps, parallel_status, cancel_task", "Tipli sonuç + 64 KiB okuma"]
 icon = "jobs"
 link_text = "Job Board kılavuzu"
@@ -171,7 +171,7 @@ description = "OmAgents, host araçlarını ve arayüzlerini korur; Steward'ın 
 
 [[extra.shared_principles]]
 title = "İnceleyebileceğiniz durum"
-description = "OmAgents, desteklenen host'larda kalıcı ve kapsamlı iş durumu sunar; Steward'ın tasarımı work-key'li ticket'lar, idempotency ve kurtarma kullanır."
+description = "OmAgents, desteklenen host'larda kalıcı ve kapsamlandırılmış iş durumu sunar; Steward'ın tasarımı work-key'li ticket'lar, idempotency ve kurtarma kullanır."
 
 [[extra.shared_principles]]
 title = "Deterministik guardrail'ler"

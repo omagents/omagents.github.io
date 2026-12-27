@@ -1,4 +1,6 @@
 // Mobile navigation toggle for the sticky header.
+document.documentElement.classList.remove('no-js');
+document.documentElement.classList.add('js');
 window.toggleHeaderMenu = function() {
     var nav = document.getElementById('site-nav');
     if (!nav) return;
