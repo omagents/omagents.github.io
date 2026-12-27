@@ -407,6 +407,48 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertEqual(len(steps), 5)
                 self.assertIn(extra["steward_steps"][-1]["title"], visible_text(steps[-1]))
 
+    def test_unified_homepage_visual_contract(self):
+        scss = (ROOT / "sass/_site.scss").read_text(encoding="utf-8")
+        css = (ROOT / "public/css/styles.css").read_text(encoding="utf-8")
+        for selector in (
+            ".home-system-map",
+            ".home-product-track-omagents",
+            ".home-product-track-steward",
+            ".home-hero-statuses",
+            ".home-projects-grid",
+            ".home-product-panel",
+            ".home-design-notice",
+            ".home-steward-loop",
+            ".home-steward-summary",
+            ".pill-emerald",
+        ):
+            with self.subTest(selector=selector):
+                self.assertIn(selector, scss)
+                self.assertIn(selector, css)
+        self.assertIn("linear-gradient", scss)
+        self.assertIn("background-size: 5.6rem 5.6rem", scss)
+        self.assertIn("@media (max-width: 1279px)", scss)
+        self.assertIn("@media (max-width: 767px)", scss)
+        for document in (scss, css):
+            self.assertIn("@media (prefers-reduced-motion: no-preference)", document)
+            self.assertIn("@media (prefers-reduced-motion: reduce)", document)
+        self.assertIn("animation: none !important", scss)
+        self.assertIn("transition: none !important", scss)
+        self.assertIn("opacity: 1 !important", scss)
+        self.assertIn("transform: none !important", scss)
+        self.assertIn("overflow-x: auto", scss)
+        self.assertNotIn("home-hero-slider.js", scss)
+        for lang in HOME_ROUTES:
+            with self.subTest(lang=lang, assets="local only"):
+                document = generated_home(lang)
+                self.assertNotIn("home-hero-slider.js", document)
+                for match in re.finditer(r"<(?:script|img)\b[^>]*\bsrc=\"([^\"]+)\"", document):
+                    self.assertTrue(match.group(1).startswith(("/", "data:")), match.group(1))
+                for match in re.finditer(r"<link\b[^>]*\bhref=\"([^\"]+)\"[^>]*>", document):
+                    tag = match.group(0)
+                    if 'rel="stylesheet"' in tag:
+                        self.assertTrue(match.group(1).startswith("/"), match.group(1))
+
 
 if __name__ == "__main__":
     unittest.main()
