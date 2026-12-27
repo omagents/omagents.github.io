@@ -289,11 +289,11 @@ sections:
       ko: "리서치 및 인텔리전스"
       tr: "Araştırma ve zeka"
     summaries:
-      en: "Adaptive Deep Research with bounded evidence and a shared LSP engine for code intelligence."
-      zh: "带硬性预算证据的自适应 Deep Research，以及用于代码智能的共享 LSP 引擎。"
-      ja: "有界な証拠を備えた適応型Deep Researchと、コードインテリジェンスのための共有LSPエンジン。"
-      ko: "범위가 제한된 증거를 갖춘 적응형 Deep Research와 코드 인텔리전스를 위한 공유 LSP 엔진."
-      tr: "Sınırlı kanıta sahip uyarlanabilir Derin Araştırma ve kod zekası için paylaşılan LSP motoru."
+      en: "Shared Loop Engineering queues, adaptive Deep Research with bounded evidence, and a shared LSP engine for code intelligence."
+      zh: "共享 Loop Engineering 队列、带硬性预算证据的自适应 Deep Research，以及用于代码智能的共享 LSP 引擎。"
+      ja: "共有Loop Engineeringキュー、有界な証拠を備えた適応型Deep Research、コードインテリジェンスのための共有LSPエンジン。"
+      ko: "공유 Loop Engineering 큐, 범위가 제한된 증거를 갖춘 적응형 Deep Research, 코드 인텔리전스를 위한 공유 LSP 엔진."
+      tr: "Paylaşılan Loop Engineering kuyrukları, sınırlı kanıta sahip uyarlanabilir Derin Araştırma ve kod zekası için paylaşılan LSP motoru."
     landing:
       en: "deep-research"
       zh: "zh-cn-deep-research"
@@ -301,6 +301,11 @@ sections:
       ko: "ko-deep-research"
       tr: "tr-deep-research"
     topics:
+      - en: loop-engineering
+        zh: zh-cn-loop-engineering
+        ja: ja-loop-engineering
+        ko: ko-loop-engineering
+        tr: tr-loop-engineering
       - en: deep-research
         zh: zh-cn-deep-research
         ja: ja-deep-research

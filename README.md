@@ -7,7 +7,7 @@ This repository is the canonical home for user-facing OmAgents documentation acr
 - installation and host guides
 - skills, MCP, and Search Proxy guides
 - background Job Board behavior on OpenCode, DSH, and Pi
-- adaptive Deep Research and shared LSP guides
+- Loop Engineering, adaptive Deep Research, and shared LSP guides
 - Python environment, security, and development guides
 
 Code-coupled documents (`README.md`, `AGENTS.md`, `SECURITY.md`, `CONTRIBUTING.md`, specifications, plans, and package READMEs) remain in [`omagents/omagents`](https://github.com/omagents/omagents). Update user-facing documentation in this repository in the same change as the corresponding behavior change.

@@ -35,6 +35,13 @@ TOPIC_PAIRS = {
         "ko-parallel-jobs",
         "tr-parallel-jobs",
     ],
+    "loop-engineering": [
+        "loop-engineering",
+        "zh-cn-loop-engineering",
+        "ja-loop-engineering",
+        "ko-loop-engineering",
+        "tr-loop-engineering",
+    ],
     "deep-research": [
         "deep-research",
         "zh-cn-deep-research",
