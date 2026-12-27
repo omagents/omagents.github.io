@@ -449,6 +449,7 @@ class InstallationDocumentationTests(unittest.TestCase):
         self.assertIn("opacity: 1 !important", scss)
         self.assertIn("transform: none !important", scss)
         self.assertIn("overflow-x: auto", scss)
+        self.assertIn("word-break: keep-all", scss)
         self.assertNotIn("home-hero-slider.js", scss)
         for lang in HOME_ROUTES:
             with self.subTest(lang=lang, assets="local only"):

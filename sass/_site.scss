@@ -1892,6 +1892,8 @@ html[data-lang="ja"] .home-hero-title,
 html[data-lang="ko"] .home-hero-title {
   font-size: clamp(3.8rem, 5.4vw, 6.8rem);
   letter-spacing: -0.02em;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 
 @media (max-width: 1279px) {
