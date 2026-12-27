@@ -51,6 +51,7 @@ Search is built in CI after `zola build` with Pagefind's extended binary, which 
 - `static/assets/js/language.js` — header language dropdown, browser-language default, and saved preference across all five languages.
 - `static/assets/js/docs-sections.js` and `copy-code.js` — H2 section cards and code-block copy buttons on documentation pages.
 - `build/` — documentation checks run in CI.
+- `docs/plans/` — implementation plans for website changes (not published as site content).
 
 ## Checks
 
