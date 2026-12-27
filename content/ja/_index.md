@@ -1,36 +1,39 @@
 +++
 title = "OmAgents"
-description = "OmAgents は OpenCode、Codex、DeepSeek Harness、Pi を 31 skills、MCP 統合、永続バックグラウンドジョブ、Loop Engineering、適応型 Deep Research、共有 LSP で拡張します。"
+description = "OmAgents と Steward：マルチホスト skills、MCP、永続バックグラウンドワーク、Deep Research、人間が制御するマルチリポジトリ保守のためのオープンな agent インフラ。"
 template = "index.html"
 [extra]
 body_class = "homepage"
 sectionid = "homepage"
 
 [extra.hero]
-eyebrow = "オープンソースのマルチホスト agent ツールキット"
-subtitle = "OpenCode、Codex、DeepSeek Harness、Pi のための31 skills、MCP、永続バックグラウンドジョブ、Deep Research"
-description = "OmAgents は MIT ライセンスのツールキットで、4つの agent ホストのネイティブなツール、subagents、インターフェースを置き換えずに機能を拡張します。共有 Core パッケージが skills、MCP 解決、Job Board 状態、研究、Python ツールを統一します。"
-primary_button_text = "インストール"
-primary_button_url = "/topics/ja-install/"
-secondary_button_text = "ホストとサポートマトリクス"
-secondary_button_url = "/topics/ja-hosts/"
-tertiary_button_text = "ドキュメントを見る"
-tertiary_button_url = "/topics/ja/"
-badges = [
-  "MIT",
-  "31 skills",
-  "4 ネイティブホスト",
-  "永続 Job Board",
-  "MCP + Search Proxy",
-  "Deep Research",
-  "共有 LSP",
-]
+eyebrow = "OMAGENTS PROJECTS · オープン agent インフラ"
+title = "プロンプトの先へ、agent を。"
+subtitle = "agent に能力を。リポジトリに推進力を。"
+description = "OmAgents は OpenCode、Codex、DeepSeek Harness、Pi に skills、MCP、永続ジョブ、リサーチ、コードインテリジェンスを拡張します。Steward は、サンドボックス化された Pi worker、Draft 変更、人間が制御するデリバリーを中心に設計された、設計段階のセルフホスト保守 agent です。"
+primary_text = "OmAgents をインストール"
+primary_url = "/topics/ja-install/"
+secondary_text = "Steward を見る"
+secondary_url = "/topics/ja-steward/"
+map_label = "システム概念図 · ライブ telemetry ではありません"
+map_caption = "独立した2つのプロジェクト、1つのエンジニアリングの方向性。Steward は Pi を直接使用する設計であり、OmAgents パッケージへの依存を意味しません。"
 
-[extra.quickstart]
-eyebrow = "クイックスタート"
-title = "ホストに合わせて OmAgents をインストール"
-note = "使用するホストのパッケージを選択してください。すべてのインストーラーはホスト位置引数を受け取らず、@omagents/core は依存関係として自動的にインストールされます。"
-command = '''# OpenCode
+[extra.projects]
+title = "2つのプロジェクト、1つの方向性。"
+description = "使用中の agent を拡張するか、リポジトリのために設計された保守システムを検討できます。"
+
+[extra.omagents]
+name = "OmAgents"
+status = "利用可能"
+kicker = "01 / 能力プレーン"
+title = "ホストはそのまま。能力は、その先へ。"
+description = "4つの agent ホストのネイティブなツール、subagents、インターフェースを置き換えずに拡張する MIT ライセンスのツールキットです。整列された1つの Core が skills、MCP 解決、Job Board 状態、リサーチ、Python ツールを一貫させます。"
+hosts = ["OpenCode", "Codex", "DeepSeek Harness", "Pi"]
+capabilities = ["31 skills", "MCP", "永続ジョブ", "Deep Research", "共有 LSP"]
+quickstart_eyebrow = "クイックスタート"
+quickstart_title = "ホストに合わせて OmAgents をインストール"
+quickstart_note = "使用するホストのパッケージを選択してください。すべてのインストーラーはホスト位置引数を受け取らず、@omagents/core は依存関係として自動的にインストールされます。"
+quickstart_command = '''# OpenCode
 npx @omagents/omagents
 
 # Codex
@@ -41,40 +44,41 @@ dsh plugin --profile web add @omagents/omagents-dsh
 
 # Pi
 npx @omagents/omagents-pi'''
-endpoint_note = "Node.js ^24.22.3 || >=26.13.1（DSH）· Python ベースの skills には PATH 上の Python 3.11+ が必要"
-link_text = "インストールガイド"
-link_url = "/topics/ja-install/"
+quickstart_endpoint_note = "Node.js ^24.22.3 || >=26.13.1（DSH）· Python ベースの skills には PATH 上の Python 3.11+ が必要"
+quickstart_link_text = "インストールガイド"
+quickstart_link_url = "/topics/ja-install/"
+install_link_text = "OmAgents をインストール"
+install_link_url = "/topics/ja-install/"
+hosts_link_text = "ホストとサポートマトリクス"
+hosts_link_url = "/topics/ja-hosts/"
+releases_link_text = "リリース"
+releases_link_url = "https://github.com/omagents/omagents/releases"
+repository_link_text = "OmAgents の GitHub"
+repository_link_url = "https://github.com/omagents/omagents"
+version = "0.29.0"
 
-[extra.release]
-title = "最新リリース"
-heading = "OmAgents の新機能"
-description = "5つのパッケージは同じバージョンで整列し、一緒にリリースされます。ホスト分離、型付き Job Board 結果、共有 LSP、適応型 Deep Research は現在のガイドに記載されています。"
-link_text = "リリースを見る"
-link_url = "https://github.com/omagents/omagents/releases"
-
-[[extra.release_cards]]
-eyebrow = "Skills と MCP"
-title = "31 skills と共有 MCP カタログ"
-description = "16個の OmAgents skills と15個の固定版 Superpowers skills、ネイティブカタログでのオンデマンド読み込み、組み込み Search Proxy とローカル・リモート MCP サーバー。"
-link_text = "Skills とルーティング"
-link_url = "/topics/ja-skills/"
-
-[[extra.release_cards]]
-eyebrow = "バックグラウンド作業"
-title = "ネイティブライフサイクル上の永続 Job Board"
-description = "OpenCode、DSH、Pi はホストネイティブの subagents を維持しつつ、スコープ付き artifact、誠実なキャンセル、型付き結果、再起動時の照合を追加します。"
-link_text = "バックグラウンドジョブと Job Board"
-link_url = "/topics/ja-parallel-jobs/"
-
-[[extra.release_cards]]
-eyebrow = "リサーチとインテリジェンス"
-title = "適応型 Deep Research と共有 LSP"
-description = "有界な研究モード、lease 安全な dispatch、決定論的証拠監査、そしてプレビュー優先編集を備えた共有 LSP エンジン（安全な変更は Linux 限定）。"
-link_text = "Deep Research"
-link_url = "/topics/ja-deep-research/"
+[extra.steward]
+name = "Steward"
+status = "設計段階"
+kicker = "02 / 保守プレーン"
+title = "リポジトリを、前へ進め続ける。"
+description = "GitHub、Gitea、GitLab で明示的に許可されたリポジトリを対象に設計された、セルフホスト型のシングルマシン保守 agent です。サンドボックス化された Pi worker が変更を準備し、信頼された Publisher がすべての書き込みを検証します。承認とマージの権限は人間が保持します。"
+status_note = "ランタイムは未実装です。承認済みの設計仕様、実装計画、runbooks を公開しています。"
+providers = ["GitHub", "Gitea", "GitLab"]
+workflow_summary = ["サンドボックス化 Pi worker", "信頼された Publisher", "Draft PR/MR", "人間によるレビュー"]
+overview_link_text = "Steward の概要を読む"
+overview_link_url = "/topics/ja-steward/"
+design_link_text = "設計仕様"
+design_link_url = "https://github.com/omagents/steward/blob/main/docs/specs/2026-12-27-steward-design.md"
+plan_link_text = "実装計画"
+plan_link_url = "https://github.com/omagents/steward/blob/main/docs/plans/2026-12-27-steward-implementation.md"
+runbooks_link_text = "Runbooks"
+runbooks_link_url = "https://github.com/omagents/steward/tree/main/docs/runbooks"
+repository_link_text = "Steward の GitHub"
+repository_link_url = "https://github.com/omagents/steward"
 
 [extra.capabilities_intro]
-eyebrow = "機能"
+eyebrow = "OMAGENTS · 利用可能"
 title = "実際の agent 作業のためのインフラ"
 description = "OmAgents は方法論レイヤーに踏み込まず、すべてのホストに同じ決定論的な基盤を提供します。"
 
@@ -114,27 +118,71 @@ icon = "research"
 link_text = "Deep Research ガイド"
 link_url = "/topics/ja-deep-research/"
 
-[extra.why_intro]
-eyebrow = "なぜ OmAgents か"
-title = "第二の agent loop を追加しない能力拡張"
-description = "デフォルトはネイティブ、重要な部分は決定論的、そして常駐プロンプトはコンパクトに。"
+[extra.maintenance]
+eyebrow = "STEWARD · 設計段階"
+title = "ブレーキを内蔵した保守ループ。"
+description = "承認済みの設計は、worker を信頼しない境界、git プラットフォーム上の CI、fail-closed の公開を維持します。自動化は変更を準備し、レビュー準備完了へ移行できますが、承認やマージはできません。"
+workflow_label = "設計されたワークフロー"
 
-[[extra.why]]
-title = "デフォルトはネイティブ"
-description = "ホストのツール、subagents、インターフェースが主導権を保ちます。OmAgents は状態、skills、MCP、ガードレールを追加しますが、第二の agent loop、第二の router、必須の方法論は追加しません。"
+[[extra.steward_steps]]
+title = "承認"
+description = "検証済みのリポジトリ writer または maintainer が設定された label を適用します。作業前に承認とコンテンツの来歴を再検査する設計です。"
 
-[[extra.why]]
-title = "重要な部分は決定論的"
-description = "コードが状態、予算、リース、検証、型付き結果、fail-closed チェックを担当し、モデルが意味、叙事、レビュー品質を判断します。"
+[[extra.steward_steps]]
+title = "サンドボックスで作業"
+description = "Pi RPC worker が SCM token、daemon の機密情報、実際のモデル認証情報を持たずに、範囲を限定した patch を準備します。"
 
-[[extra.why]]
-title = "プロンプトを膨らませずに能力を拡張"
-description = "コンパクトなガイド付きルーティングと Board/状態コンテキストだけを小さく保ちます。完全な skills と大規模な MCP schemas はオンデマンドで読み込み、毎ターンの内容はキャッシュ済み履歴プレフィックスを壊しません。"
+[[extra.steward_steps]]
+title = "検証して Draft を公開"
+description = "daemon 側の Publisher が新たな検証を行い、Draft 変更リクエストを作成または更新します。"
 
-[extra.hosts_runtime]
-eyebrow = "ランタイム"
-title = "1つの Core、4つの明確なホスト統合"
-description = "ホストパッケージは整列した Core パッケージだけに依存し、他のホストには依存しません。すでに使っているホストを選び、ネイティブなワークフローを維持できます。"
+[[extra.steward_steps]]
+title = "プラットフォーム CI を観測"
+description = "ネイティブなプラットフォーム CI は外部で実行されます。結果とログを読み取り、同一ブランチでの範囲を限定した修正だけを許可する設計です。"
+
+[[extra.steward_steps]]
+title = "人間によるレビューとマージ"
+description = "最新のチェックが成功し、ready validator が受け付けると、レビュー準備完了へ移行できます。承認とマージは人間が行います。"
+
+[[extra.steward_safeguards]]
+title = "信頼しない worker、信頼された Publisher"
+description = "worker は信頼されない patch を準備し、daemon 側の Publisher だけが新たな検証後に push または書き込み API を実行できます。"
+
+[[extra.steward_safeguards]]
+title = "プラットフォーム CI は外部のまま"
+description = "GitHub Actions、GitLab CI、Gitea Actions がリポジトリ CI を実行します。Steward は CI を統合も実行もしません。"
+
+[[extra.steward_safeguards]]
+title = "Fail-closed の公開"
+description = "不確実性、古い head、無効な diff、ログ不足、スキャナー不可用時には、推測せず自動化を停止します。"
+
+[[extra.steward_safeguards]]
+title = "Draft のみ、人間がマージ"
+description = "Steward は承認もマージもしません。チェックと ready validator に合格するまで、変更リクエストは Draft のままです。"
+
+[extra.shared_intro]
+eyebrow = "共通のエンジニアリング原則"
+title = "境界は異なる。規律は同じ。"
+description = "独立した2つのコードベースが、ネイティブなワークフロー、検査可能な状態、決定論的な guardrail を共有します。"
+
+[[extra.shared_principles]]
+title = "重要な場所ではネイティブに"
+description = "OmAgents はホストのツールとインターフェースを維持し、Steward は Pi と git プラットフォームのネイティブな変更リクエスト・CI サーフェスを使用する設計です。"
+
+[[extra.shared_principles]]
+title = "検査できる状態"
+description = "OmAgents は対応ホストで永続的かつスコープ付きのジョブ状態を公開し、Steward は work-key 付き ticket、冪等性、復旧を採用する設計です。"
+
+[[extra.shared_principles]]
+title = "決定論的な guardrail"
+description = "コードが予算、検証、状態遷移を管理します。不確実または承認されない Steward の公開は、推測せず停止します。"
+
+[extra.ecosystem]
+eyebrow = "エコシステム"
+title = "使っているホストと git プラットフォームを。"
+description = "OmAgents は4つの agent ホストで利用できます。Steward は、リポジトリごとの明示的な許可リストと外部プラットフォーム CI を前提に、3つの provider API を対象とする設計です。"
+hosts_title = "利用可能なホスト統合"
+providers_title = "設計段階の provider 統合 · ランタイム未実装"
 
 [[extra.hosts_runtime_cards]]
 title = "OpenCode"
@@ -146,54 +194,60 @@ description = "独立インストーラーが skills、MCP 設定、hooks、オ�
 
 [[extra.hosts_runtime_cards]]
 title = "DeepSeek Harness"
-description = "型付き Host とネイティブ React Web Client：プロセス内 Board、認可された Remote watch ストリーム、オンデマンド MCP 読み込み、遅延ネイティブ skill provider、/ps。"
+description = "型付き Host とネイティブ React Web Client：プロセス内 Board、認可された Remote watch ストリーム、オンデマンド MCP ロード、遅延ネイティブ skill provider、/ps。"
 
 [[extra.hosts_runtime_cards]]
 title = "Pi"
 description = "実際の pi 子セッション、parent Session ごとに永続化される Board、subagent_log、wait_for_jobs join、wake-on-idle、静かな起動、オプトインのファイル履歴。"
 
-[extra.hosts_runtime_cta]
-title = "ホスト用インストーラーから始める"
-description = "正確なコマンド、バージョン要件、アップデート動作はインストールガイドを参照してください。"
-primary_text = "インストールガイド"
-primary_url = "/topics/ja-install/"
-secondary_text = "ホストサポートマトリクス"
-secondary_url = "/topics/ja-hosts/"
+[[extra.provider_cards]]
+title = "GitHub"
+description = "Draft PR、ネイティブ Actions チェックとログ、信頼されたレビュー、fail-closed の公開を対象とする設計です。ランタイムは未実装です。"
+
+[[extra.provider_cards]]
+title = "Gitea"
+description = "WIP/Draft PR、ネイティブ status チェック、明示的な WIP prefix、provider に応じた検証を対象とする設計です。ランタイムは未実装です。"
+
+[[extra.provider_cards]]
+title = "GitLab"
+description = "Draft MR、ネイティブ pipeline、quick action の無効化、fail-closed の公開を対象とする設計です。ランタイムは未実装です。"
 
 [extra.documentation]
 eyebrow = "ドキュメント"
-title = "すべてのホスト向け運用ガイド"
-description = "インストール、ホスト差異、機能、研究、LSP、Python、セキュリティ、リリースチェックを扱います。"
+title = "次のレイヤーを選択"
+description = "利用可能なホスト統合から始め、agent の能力を探索するか、Steward の承認済み設計と運用境界を確認できます。"
 
 [[extra.documentation_cards]]
-title = "ドキュメント"
-description = "インストール、ホスト、skills、MCP、並列ジョブ、Loop Engineering、Deep Research、LSP、Python、セキュリティ、開発の全トピックを閲覧。"
-button_text = "トピック別ドキュメント"
-button_url = "/topics/ja/"
-
-[[extra.documentation_cards]]
-title = "ホストとインストール"
+title = "OmAgents のインストールとホスト"
 description = "OpenCode、Codex、DeepSeek Harness、Pi に適したパッケージを選び、各統合が何をインストールするか確認します。"
 button_text = "インストールガイド"
 button_url = "/topics/ja-install/"
 
 [[extra.documentation_cards]]
-title = "Job Board と MCP"
-description = "バックグラウンド作業の検査、安全なキャンセル、スコープ付き artifact の読み取り、組み込み MCP カタログと Search Proxy フォールバックを理解します。"
-button_text = "バックグラウンドジョブ"
-button_url = "/topics/ja-parallel-jobs/"
+title = "Agent の機能とリサーチ"
+description = "Skills、MCP、並列ジョブ、Loop Engineering、Deep Research、LSP、Python ツール、開発ガイドを一覧できます。"
+button_text = "トピック別ドキュメント"
+button_url = "/topics/ja/"
 
 [[extra.documentation_cards]]
-title = "セキュリティと開発"
-description = "信頼境界、Linux 限定の安全な読み取りと変更、リリースで使うオフライン検証ゲートを確認します。"
+title = "Steward の概要と承認済み設計"
+description = "運用モデルと安全境界を読み、正規の設計仕様、実装計画、runbooks、リポジトリへ進めます。"
+button_text = "Steward を見る"
+button_url = "/topics/ja-steward/"
+
+[[extra.documentation_cards]]
+title = "セキュリティと運用境界"
+description = "信頼境界、Linux 限定の安全な読み取りと変更、リリースで使用するオフライン検証ゲートを確認します。"
 button_text = "セキュリティガイド"
 button_url = "/topics/ja-security/"
 
 [extra.cta]
-title = "ホストを拡張する準備はできましたか？"
-description = "OpenCode、Codex、DeepSeek Harness、Pi のパッケージをインストールし、ガイドと GitHub のソースを参照してください。"
-primary_text = "インストールガイド"
+title = "今の作業場所から始める。"
+description = "ターミナルの agent を拡張し、リポジトリのために設計された保守システムを探索するか、GitHub で2つのプロジェクトをフォローできます。"
+primary_text = "OmAgents をインストール"
 primary_url = "/topics/ja-install/"
-secondary_text = "GitHub で見る"
-secondary_url = "https://github.com/omagents/omagents"
+secondary_text = "Steward を見る"
+secondary_url = "/topics/ja-steward/"
+tertiary_text = "GitHub で2つのプロジェクトを見る"
+tertiary_url = "https://github.com/omagents"
 +++

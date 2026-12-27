@@ -1,36 +1,39 @@
 +++
 title = "OmAgents"
-description = "OmAgents; OpenCode, Codex, DeepSeek Harness ve Pi'yi 31 beceri, MCP entegrasyonları, kalıcı arka plan işleri, Loop Engineering, uyarlanabilir Derin Araştırma ve paylaşılan LSP ile genişletir."
+description = "OmAgents ve Steward: çoklu host becerileri, MCP, kalıcı arka plan işleri, Deep Research ve insan denetimli çoklu depo bakımı için açık agent altyapısı."
 template = "index.html"
 [extra]
 body_class = "homepage"
 sectionid = "homepage"
 
 [extra.hero]
-eyebrow = "Açık kaynak çoklu host agent araç seti"
-subtitle = "OpenCode, Codex, DeepSeek Harness ve Pi için 31 beceri, MCP, kalıcı arka plan işleri ve Derin Araştırma"
-description = "OmAgents, MIT lisanslı bir araç setidir; dört agent host'unu yerel araçlarını, subagent'larını veya arayüzlerini değiştirmeden genişletir. Paylaşılan Core paketi becerileri, MCP çözümlemesini, Job Board durumunu, araştırmayı ve Python araçlarını her host'ta tutarlı tutar."
-primary_button_text = "Kur"
-primary_button_url = "/topics/tr-install/"
-secondary_button_text = "Host'lar ve destek matrisi"
-secondary_button_url = "/topics/tr-hosts/"
-tertiary_button_text = "Belgeleri gör"
-tertiary_button_url = "/topics/tr/"
-badges = [
-  "MIT",
-  "31 beceri",
-  "4 yerel host",
-  "Kalıcı Job Board",
-  "MCP + Search Proxy",
-  "Derin Araştırma",
-  "Paylaşılan LSP",
-]
+eyebrow = "OMAGENTS PROJELERİ · AÇIK AGENT ALTYAPISI"
+title = "Agent'ları prompt'un ötesine taşıyın."
+subtitle = "Agent'larınıza yetenek, depolarınıza ivme."
+description = "OmAgents; OpenCode, Codex, DeepSeek Harness ve Pi'yi skills, MCP, kalıcı işler, araştırma ve kod zekasıyla genişletir. Steward; sandbox'lı Pi worker'ları, Draft değişiklikler ve insan denetimli teslimat etrafında tasarlanmış, tasarım aşamasındaki kendi kendine barındırılan bir bakım agent'ıdır."
+primary_text = "OmAgents'ı kur"
+primary_url = "/topics/tr-install/"
+secondary_text = "Steward'ı keşfet"
+secondary_url = "/topics/tr-steward/"
+map_label = "SİSTEM KAVRAM HARİTASI · CANLI TELEMETRİ DEĞİL"
+map_caption = "Bağımsız iki proje, ortak bir mühendislik yönü. Steward, Pi'yi doğrudan kullanmak üzere tasarlanmıştır; bu, herhangi bir OmAgents paketine bağımlılık olduğu anlamına gelmez."
 
-[extra.quickstart]
-eyebrow = "Hızlı başlangıç"
-title = "Host'unuz için OmAgents kurun"
-note = "Host'unuza uygun paketi seçin. Tüm kurulum programları host konum argümanı almaz; @omagents/core bir bağımlılık olarak otomatik kurulur."
-command = '''# OpenCode
+[extra.projects]
+title = "İki proje. Ortak bir mühendislik yönü."
+description = "Kullandığınız agent'ı genişletin veya depolarınız için tasarlanan bakım sistemini inceleyin."
+
+[extra.omagents]
+name = "OmAgents"
+status = "Kullanılabilir"
+kicker = "01 / YETENEK KATMANI"
+title = "Host'unuz. Daha fazla yetenek."
+description = "Dört agent host'unun yerel araçlarını, subagent'larını veya arayüzlerini değiştirmeden genişleten MIT lisanslı bir araç setidir. Hizalanmış tek Core; skills, MCP çözümleme, Job Board durumu, araştırma ve Python araçlarını tutarlı tutar."
+hosts = ["OpenCode", "Codex", "DeepSeek Harness", "Pi"]
+capabilities = ["31 beceri", "MCP", "Kalıcı işler", "Deep Research", "Paylaşılan LSP"]
+quickstart_eyebrow = "Hızlı başlangıç"
+quickstart_title = "Host'unuz için OmAgents kurun"
+quickstart_note = "Host'unuza uygun paketi seçin. Tüm kurulum programları host konum argümanı almaz; @omagents/core bir bağımlılık olarak otomatik kurulur."
+quickstart_command = '''# OpenCode
 npx @omagents/omagents
 
 # Codex
@@ -41,40 +44,41 @@ dsh plugin --profile web add @omagents/omagents-dsh
 
 # Pi
 npx @omagents/omagents-pi'''
-endpoint_note = "Node.js ^24.22.3 || >=26.13.1 (DSH) · Python tabanlı beceriler için PATH'te Python 3.11+"
-link_text = "Kurulum kılavuzu"
-link_url = "/topics/tr-install/"
+quickstart_endpoint_note = "Node.js ^24.22.3 || >=26.13.1 (DSH) · Python tabanlı beceriler için PATH'te Python 3.11+"
+quickstart_link_text = "Kurulum kılavuzu"
+quickstart_link_url = "/topics/tr-install/"
+install_link_text = "OmAgents'ı kur"
+install_link_url = "/topics/tr-install/"
+hosts_link_text = "Host'lar ve destek matrisi"
+hosts_link_url = "/topics/tr-hosts/"
+releases_link_text = "Sürümler"
+releases_link_url = "https://github.com/omagents/omagents/releases"
+repository_link_text = "OmAgents GitHub'da"
+repository_link_url = "https://github.com/omagents/omagents"
+version = "0.29.0"
 
-[extra.release]
-title = "Son sürüm"
-heading = "OmAgents'te yenilikler"
-description = "Beş paket tek sürümde hizalanır ve birlikte yayımlanır. Host izolasyonu, tipli Job Board sonuçları, paylaşılan LSP ve uyarlanabilir Derin Araştırma güncel kılavuzlarda belgelenmiştir."
-link_text = "Sürümleri gör"
-link_url = "https://github.com/omagents/omagents/releases"
-
-[[extra.release_cards]]
-eyebrow = "Beceriler ve MCP"
-title = "31 beceri ve paylaşılan MCP kataloğu"
-description = "16 OmAgents becerisi ve 15 sabitlenmiş Superpowers becerisi, yerel kataloglarda isteğe bağlı yükleme, yerleşik Search Proxy ile yerel ve uzak MCP sunucuları."
-link_text = "Beceriler ve yönlendirme"
-link_url = "/topics/tr-skills/"
-
-[[extra.release_cards]]
-eyebrow = "Arka plan işleri"
-title = "Yerel yaşam döngüleri üzerinde kalıcı Job Board"
-description = "OpenCode, DSH ve Pi yerel subagent'ları korurken kapsamlı artifact'lar, dürüst iptal, tipli sonuçlar ve yeniden başlatma uzlaştırması ekler."
-link_text = "Arka plan işleri ve Job Board"
-link_url = "/topics/tr-parallel-jobs/"
-
-[[extra.release_cards]]
-eyebrow = "Araştırma ve zeka"
-title = "Uyarlanabilir Derin Araştırma ve paylaşılan LSP"
-description = "Sınırlı araştırma modları, lease güvenli dispatch, deterministik kanıt denetimi ve önizleme öncelikli düzenlemeye sahip paylaşılan LSP motoru (güvenli değişiklik yalnızca Linux)."
-link_text = "Derin Araştırma"
-link_url = "/topics/tr-deep-research/"
+[extra.steward]
+name = "Steward"
+status = "Tasarım aşaması"
+kicker = "02 / BAKIM KATMANI"
+title = "Sürekli ilerleyen depolar."
+description = "GitHub, Gitea ve GitLab'de açıkça izin verilen depolar için tasarlanmış, kendi kendine barındırılan tek makineli bir bakım agent'ıdır. Sandbox'lı Pi worker'ları değişiklikleri hazırlar; güvenilir Publisher her yazmayı doğrular; onay ve birleştirme yetkisi insanlarda kalır."
+status_note = "Çalışma zamanı henüz uygulanmadı. Onaylanmış tasarım belirtimi, uygulama planı ve runbook'lar şimdi kullanılabilir."
+providers = ["GitHub", "Gitea", "GitLab"]
+workflow_summary = ["Sandbox'lı Pi worker'ları", "Güvenilir Publisher", "Draft PR/MR", "İnsan incelemesi"]
+overview_link_text = "Steward genel bakışını oku"
+overview_link_url = "/topics/tr-steward/"
+design_link_text = "Tasarım belirtimi"
+design_link_url = "https://github.com/omagents/steward/blob/main/docs/specs/2026-12-27-steward-design.md"
+plan_link_text = "Uygulama planı"
+plan_link_url = "https://github.com/omagents/steward/blob/main/docs/plans/2026-12-27-steward-implementation.md"
+runbooks_link_text = "Runbook'lar"
+runbooks_link_url = "https://github.com/omagents/steward/tree/main/docs/runbooks"
+repository_link_text = "Steward GitHub'da"
+repository_link_url = "https://github.com/omagents/steward"
 
 [extra.capabilities_intro]
-eyebrow = "Yetenekler"
+eyebrow = "OMAGENTS · KULLANILABİLİR"
 title = "Gerçek agent işi için altyapı"
 description = "OmAgents metodoloji katmanına karışmaz ve her host'a aynı deterministik yapı taşlarını verir."
 
@@ -107,34 +111,78 @@ link_url = "/topics/tr-parallel-jobs/"
 
 [[extra.capabilities]]
 eyebrow = "Araştırma"
-title = "Derin Araştırma ve kod zekası"
+title = "Deep Research ve kod zekası"
 description = "Sert bütçeli ve Jinja2 raporlu uyarlanabilir araştırma modları; tanılama, gezinme ve önizleme öncelikli düzenleme sunan paylaşılan LSP aracı."
 highlights = ["Kanıta dayalı araştırma", "Önizleme öncelikli LSP düzenlemesi"]
 icon = "research"
-link_text = "Derin Araştırma kılavuzu"
+link_text = "Deep Research kılavuzu"
 link_url = "/topics/tr-deep-research/"
 
-[extra.why_intro]
-eyebrow = "Neden OmAgents"
-title = "İkinci bir agent loop olmadan yetenek"
-description = "Varsayılan olarak yerel, önemli yerlerde deterministik ve yerleşik istemde küçük."
+[extra.maintenance]
+eyebrow = "STEWARD · TASARIM AŞAMASI"
+title = "Frenleri yerleşik bir bakım döngüsü."
+description = "Onaylanmış tasarım, worker'ları güvenilmez tutar, CI'ı git platformunda bırakır ve yayını fail-closed yapar. Otomasyon bir değişikliği hazırlayıp incelemeye hazır duruma getirebilir; onaylayamaz veya birleştiremez."
+workflow_label = "Tasarlanmış iş akışı"
 
-[[extra.why]]
-title = "Varsayılan olarak yerel"
-description = "Host araçları, subagent'lar ve arayüzler yönetimi elinde tutar. OmAgents durum, beceri, MCP ve koruma ekler; ikinci bir agent loop, ikinci bir router veya zorunlu metodoloji eklemez."
+[[extra.steward_steps]]
+title = "Yetkilendir"
+description = "Doğrulanmış bir depo yazarı veya maintainer, yapılandırılmış label'ı uygular. Tasarım, işlem öncesinde yetkiyi ve içerik kaynağını yeniden denetler."
 
-[[extra.why]]
-title = "Önemli yerlerde deterministik"
-description = "Kod; durum, bütçe, kira, doğrulama, tipli sonuç ve fail-closed kontrolleri yönetir. Model anlam, anlatı ve inceleme kalitesini değerlendirir."
+[[extra.steward_steps]]
+title = "Sandbox'ta çalış"
+description = "Bir Pi RPC worker'ı; SCM token'ları, daemon sırları veya gerçek model kimlik bilgileri olmadan sınırlı bir patch hazırlar."
 
-[[extra.why]]
-title = "İstem şişmesi olmadan yetenek"
-description = "Kompakt rehberli yönlendirme ve Board/durum bağlamı küçük kalır. Tam beceriler ve büyük MCP şemaları isteğe bağlı yüklenir; tur içeriği önbelleğe alınmış geçmiş önekini geçersiz kılmaz."
+[[extra.steward_steps]]
+title = "Doğrula ve Draft yayınla"
+description = "Daemon tarafındaki Publisher yeni bir doğrulama yapar ve Draft değişiklik isteğini oluşturur veya günceller."
 
-[extra.hosts_runtime]
-eyebrow = "Çalışma zamanı"
-title = "Tek Core, dört açık host entegrasyonu"
-description = "Host paketleri yalnızca hizalanmış Core paketine bağlıdır, asla başka bir host'a bağlı değildir. Zaten kullandığınız host'u seçin ve yerel iş akışını koruyun."
+[[extra.steward_steps]]
+title = "Platform CI'ını gözlemle"
+description = "Yerel platform CI'ı dışarıda çalışır. Tasarım, sonuçları ve log'ları okur ve yalnızca aynı dalda sınırlı onarım denemelerine izin verir."
+
+[[extra.steward_steps]]
+title = "İnsan incelemesi ve birleştirme"
+description = "Yeni yeşil kontroller ve ready validator, değişikliği incelemeye hazır duruma getirebilir. Onay ve birleştirme insan eylemleridir."
+
+[[extra.steward_safeguards]]
+title = "Güvenilmez worker, güvenilir Publisher"
+description = "Worker'lar güvenilmez patch'ler hazırlar; yalnızca daemon tarafındaki Publisher, yeni doğrulama sonrasında push yapabilir veya yazma API'lerini çağırabilir."
+
+[[extra.steward_safeguards]]
+title = "Platform CI'ı dışarıda kalır"
+description = "GitHub Actions, GitLab CI ve Gitea Actions, depo CI'ını çalıştırır. Steward, CI'ı entegre etmez veya çalıştırmaz."
+
+[[extra.steward_safeguards]]
+title = "Fail-closed yayın"
+description = "Belirsizlik, bayat head, geçersiz diff, eksik log veya kullanılamayan tarayıcı durumunda otomasyon tahmin etmek yerine durur."
+
+[[extra.steward_safeguards]]
+title = "Yalnızca Draft, insan birleştirir"
+description = "Steward asla onaylamaz veya birleştirmez. Değişiklik istekleri, kontroller ve ready validator geçene kadar Draft kalır."
+
+[extra.shared_intro]
+eyebrow = "PAYLAŞILAN MÜHENDİSLİK İLKELERİ"
+title = "Farklı sınırlar. Aynı disiplin."
+description = "Bağımsız iki kod tabanı; yerel iş akışları, incelenebilir durum ve deterministik guardrail'ler üzerine kuruludur."
+
+[[extra.shared_principles]]
+title = "Önemli yerlerde yerel"
+description = "OmAgents, host araçlarını ve arayüzlerini korur; Steward'ın tasarımı Pi ile git platformunun yerel değişiklik isteği ve CI yüzeylerini kullanır."
+
+[[extra.shared_principles]]
+title = "İnceleyebileceğiniz durum"
+description = "OmAgents, desteklenen host'larda kalıcı ve kapsamlı iş durumu sunar; Steward'ın tasarımı work-key'li ticket'lar, idempotency ve kurtarma kullanır."
+
+[[extra.shared_principles]]
+title = "Deterministik guardrail'ler"
+description = "Kod; bütçeleri, doğrulamayı ve durum geçişlerini yönetir. Belirsiz veya yetkisiz Steward yayını tahmin etmek yerine durur."
+
+[extra.ecosystem]
+eyebrow = "EKOSİSTEM"
+title = "Host'unuzu ve git platformunuzu getirin."
+description = "OmAgents dört agent host'unda kullanılabilir. Steward'ın tasarımı, depo başına açık izin listesi ve harici platform CI'ı ile üç provider API'sini hedefler."
+hosts_title = "Kullanılabilir host entegrasyonları"
+providers_title = "Tasarlanmış provider entegrasyonları · çalışma zamanı uygulanmadı"
 
 [[extra.hosts_runtime_cards]]
 title = "OpenCode"
@@ -142,7 +190,7 @@ description = "Çift V1/V2 plugin girişi, yerel arka plan task ve subagent yaka
 
 [[extra.hosts_runtime_cards]]
 title = "Codex"
-description = "Bağımsız kurulum programı becerileri, MCP yapılandırmasını, hook'ları ve isteğe bağlı LSP sunucu kopyasını üretir. Codex yerel subagent'ları değişmeden kalır."
+description = "Bağımsız kurulum programı becerileri, MCP yapılandırmasını, hook'ları ve isteğe bağlı LSP sunucusu kopyasını üretir. Codex yerel subagent'ları değişmeden kalır."
 
 [[extra.hosts_runtime_cards]]
 title = "DeepSeek Harness"
@@ -150,50 +198,56 @@ description = "Tipli Host ve yerel React Web Client: süreç içi Board, yetkili
 
 [[extra.hosts_runtime_cards]]
 title = "Pi"
-description = "Gerçek pi alt süreç oturumları, parent Session başına kalıcı Board, subagent_log, wait_for_jobs birleştirme, wake-on-idle, sessiz başlangıç ve isteğe bağlı dosya geçmişi."
+description = "Gerçek pi alt süreç oturumları, parent Session başına kalıcı Board, subagent_log, wait_for_jobs birleştirme, wake-on-idle, sessiz başlangıç ve opt-in dosya geçmişi."
 
-[extra.hosts_runtime_cta]
-title = "Host'unuzun kurulum programıyla başlayın"
-description = "Kesin komutlar, sürüm gereksinimleri ve güncelleme davranışı için kurulum kılavuzunu okuyun."
-primary_text = "Kurulum kılavuzu"
-primary_url = "/topics/tr-install/"
-secondary_text = "Host destek matrisi"
-secondary_url = "/topics/tr-hosts/"
+[[extra.provider_cards]]
+title = "GitHub"
+description = "Draft PR'lar, yerel Actions kontrolleri ve log'ları, güvenilir incelemeler ve fail-closed yayın için tasarlanmıştır. Çalışma zamanı uygulanmadı."
+
+[[extra.provider_cards]]
+title = "Gitea"
+description = "WIP/Draft PR işleme, yerel durum kontrolleri, açık WIP önekleri ve provider'a özel doğrulama için tasarlanmıştır. Çalışma zamanı uygulanmadı."
+
+[[extra.provider_cards]]
+title = "GitLab"
+description = "Draft MR'lar, yerel pipeline'lar, quick action etkisizleştirme ve fail-closed yayın için tasarlanmıştır. Çalışma zamanı uygulanmadı."
 
 [extra.documentation]
-eyebrow = "Belgeler"
-title = "Her host için işletim kılavuzları"
-description = "Kılavuzlar kurulum, host farkları, yetenekler, araştırma, LSP, Python, güvenlik ve sürüm kontrollerini kapsar."
+eyebrow = "BELGELER"
+title = "Sonraki katmanınızı seçin"
+description = "Kullanılabilir bir host entegrasyonuyla başlayın, agent yeteneklerini keşfedin veya Steward'ın onaylanmış tasarımını ve çalışma sınırlarını inceleyin."
 
 [[extra.documentation_cards]]
-title = "Belgeler"
-description = "Tüm konulara göz atın: kurulum, host'lar, beceriler, MCP, paralel işler, Loop Engineering, Derin Araştırma, LSP, Python, güvenlik ve geliştirme."
-button_text = "Konuya göre belgeler"
-button_url = "/topics/tr/"
-
-[[extra.documentation_cards]]
-title = "Host'lar ve kurulum"
+title = "OmAgents kurulumu ve host'lar"
 description = "OpenCode, Codex, DeepSeek Harness veya Pi için doğru paketi seçin ve her entegrasyonun ne kurduğunu anlayın."
 button_text = "Kurulum kılavuzu"
 button_url = "/topics/tr-install/"
 
 [[extra.documentation_cards]]
-title = "Job Board ve MCP"
-description = "Arka plan işlerini inceleyin, güvenle iptal edin, kapsamlı artifact'ları okuyun ve yerleşik MCP kataloğu ile Search Proxy yedeklemesini anlayın."
-button_text = "Arka plan işleri"
-button_url = "/topics/tr-parallel-jobs/"
+title = "Agent yetenekleri ve araştırma"
+description = "Beceriler, MCP, paralel işler, Loop Engineering, Deep Research, LSP, Python araçları ve geliştirme kılavuzlarını inceleyin."
+button_text = "Konuya göre belgeler"
+button_url = "/topics/tr/"
 
 [[extra.documentation_cards]]
-title = "Güvenlik ve geliştirme"
+title = "Steward genel bakış ve onaylı tasarım"
+description = "Çalışma modelini ve güvenlik sınırlarını okuyun; ardından kanonik tasarım belirtimi, uygulama planı, runbook'lar ve depoya ilerleyin."
+button_text = "Steward'ı keşfet"
+button_url = "/topics/tr-steward/"
+
+[[extra.documentation_cards]]
+title = "Güvenlik ve çalışma sınırları"
 description = "Güven sınırlarını, yalnızca Linux'ta güvenli okuma ve değişikliği ve sürümlerde kullanılan çevrimdışı doğrulama kapılarını inceleyin."
 button_text = "Güvenlik kılavuzu"
 button_url = "/topics/tr-security/"
 
 [extra.cta]
-title = "Host'unuzu genişletmeye hazır mısınız?"
-description = "OpenCode, Codex, DeepSeek Harness veya Pi paketini kurun, ardından kılavuzları ve GitHub kaynağını inceleyin."
-primary_text = "Kurulum kılavuzu"
+title = "Çalıştığınız yerden başlayın."
+description = "Terminalinizdeki agent'ı genişletin, depolar için tasarlanan bakım sistemini keşfedin veya iki projeyi GitHub'da takip edin."
+primary_text = "OmAgents'ı kur"
 primary_url = "/topics/tr-install/"
-secondary_text = "GitHub'da görüntüle"
-secondary_url = "https://github.com/omagents/omagents"
+secondary_text = "Steward'ı keşfet"
+secondary_url = "/topics/tr-steward/"
+tertiary_text = "İki projeyi GitHub'da görüntüle"
+tertiary_url = "https://github.com/omagents"
 +++

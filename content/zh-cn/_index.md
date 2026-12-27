@@ -1,36 +1,39 @@
 +++
 title = "OmAgents"
-description = "OmAgents 为 OpenCode、Codex、DeepSeek Harness 与 Pi 扩展 31 个 skills、MCP 集成、持久后台任务、循环工程、自适应 Deep Research 与共享 LSP。"
+description = "OmAgents 与 Steward：开放 Agent 基础设施，涵盖多宿主 skills、MCP、持久后台工作、Deep Research，以及人工可控的多仓库维护。"
 template = "index.html"
 [extra]
 body_class = "homepage"
 sectionid = "homepage"
 
 [extra.hero]
-eyebrow = "开源多宿主 agent 工具包"
-subtitle = "面向 OpenCode、Codex、DeepSeek Harness 与 Pi 的 31 个 skills、MCP、持久后台任务与 Deep Research"
-description = "OmAgents 是 MIT 许可的工具包，为四个 agent 宿主扩展能力，同时不替换它们原生的工具、subagents 或交互界面。共享 Core 包统一 skills、MCP 解析、Job Board 状态、研究与 Python 工具链。"
-primary_button_text = "安装"
-primary_button_url = "/topics/zh-cn-install/"
-secondary_button_text = "宿主与支持矩阵"
-secondary_button_url = "/topics/zh-cn-hosts/"
-tertiary_button_text = "查看文档"
-tertiary_button_url = "/topics/zh-cn/"
-badges = [
-  "MIT",
-  "31 个 skills",
-  "4 个原生宿主",
-  "持久 Job Board",
-  "MCP + Search Proxy",
-  "Deep Research",
-  "共享 LSP",
-]
+eyebrow = "OMAGENTS 项目 · 开放 Agent 基础设施"
+title = "让 Agent 走出对话框。"
+subtitle = "为 Agent 扩展能力，让仓库持续向前。"
+description = "OmAgents 为 OpenCode、Codex、DeepSeek Harness 与 Pi 扩展 skills、MCP、持久任务、研究与代码智能。Steward 是处于设计阶段的自托管维护 Agent，围绕沙箱化 Pi worker、Draft 变更与人工可控的交付而设计。"
+primary_text = "安装 OmAgents"
+primary_url = "/topics/zh-cn-install/"
+secondary_text = "探索 Steward"
+secondary_url = "/topics/zh-cn-steward/"
+map_label = "系统概念图 · 非实时运行数据"
+map_caption = "两个独立项目，同一工程方向。Steward 的设计直接使用 Pi，不表示依赖任何 OmAgents 软件包。"
 
-[extra.quickstart]
-eyebrow = "快速开始"
-title = "为你的宿主安装 OmAgents"
-note = "请选择与宿主匹配的软件包。所有安装器都不接受宿主位置参数；@omagents/core 会作为依赖自动安装。"
-command = '''# OpenCode
+[extra.projects]
+title = "两个项目，同一工程方向。"
+description = "扩展你正在使用的 Agent，或了解为仓库设计的维护系统。"
+
+[extra.omagents]
+name = "OmAgents"
+status = "已发布"
+kicker = "01 / 能力层"
+title = "宿主不变，能力跃迁。"
+description = "OmAgents 是 MIT 许可的工具包，为四个 Agent 宿主扩展能力，同时不替换它们原生的工具、subagents 或交互界面。统一版本的 Core 让 skills、MCP 解析、Job Board 状态、研究与 Python 工具链保持一致。"
+hosts = ["OpenCode", "Codex", "DeepSeek Harness", "Pi"]
+capabilities = ["31 个 skills", "MCP", "持久任务", "Deep Research", "共享 LSP"]
+quickstart_eyebrow = "快速开始"
+quickstart_title = "为你的宿主安装 OmAgents"
+quickstart_note = "请选择与宿主匹配的软件包。所有安装器都不接受宿主位置参数；@omagents/core 会作为依赖自动安装。"
+quickstart_command = '''# OpenCode
 npx @omagents/omagents
 
 # Codex
@@ -41,41 +44,42 @@ dsh plugin --profile web add @omagents/omagents-dsh
 
 # Pi
 npx @omagents/omagents-pi'''
-endpoint_note = "Node.js ^24.22.3 || >=26.13.1（DSH）· Python 驱动的 skills 需要 PATH 中有 Python 3.11+"
-link_text = "安装指南"
-link_url = "/topics/zh-cn-install/"
+quickstart_endpoint_note = "Node.js ^24.22.3 || >=26.13.1（DSH）· Python 驱动的 skills 需要 PATH 中有 Python 3.11+"
+quickstart_link_text = "安装指南"
+quickstart_link_url = "/topics/zh-cn-install/"
+install_link_text = "安装 OmAgents"
+install_link_url = "/topics/zh-cn-install/"
+hosts_link_text = "宿主与支持矩阵"
+hosts_link_url = "/topics/zh-cn-hosts/"
+releases_link_text = "版本发布"
+releases_link_url = "https://github.com/omagents/omagents/releases"
+repository_link_text = "OmAgents GitHub 仓库"
+repository_link_url = "https://github.com/omagents/omagents"
+version = "0.29.0"
 
-[extra.release]
-title = "最新版本"
-heading = "OmAgents 的新特性"
-description = "五个软件包统一版本并一起发布。宿主隔离、类型化 Job Board 结果、共享 LSP 与自适应 Deep Research 都已记录在当前指南中。"
-link_text = "查看版本发布"
-link_url = "https://github.com/omagents/omagents/releases"
-
-[[extra.release_cards]]
-eyebrow = "Skills 与 MCP"
-title = "31 个 skills 与共享 MCP 目录"
-description = "16 个 OmAgents skills 加 15 个固定版本的 Superpowers skills，原生目录按需加载，并内置 Search Proxy 以及本地和远程 MCP servers。"
-link_text = "Skills 与路由"
-link_url = "/topics/zh-cn-skills/"
-
-[[extra.release_cards]]
-eyebrow = "后台工作"
-title = "基于原生生命周期的持久 Job Board"
-description = "OpenCode、DSH 和 Pi 保留宿主原生 subagents，同时加入受限 artifacts、诚实的取消语义、类型化结果和重启核对。"
-link_text = "后台任务与 Job Board"
-link_url = "/topics/zh-cn-parallel-jobs/"
-
-[[extra.release_cards]]
-eyebrow = "研究与智能"
-title = "自适应 Deep Research 与共享 LSP"
-description = "有硬性预算的研究模式、lease 安全派发、确定性证据审计，以及一个先预览后应用的共享 LSP 引擎（仅 Linux 支持安全变更）。"
-link_text = "Deep Research"
-link_url = "/topics/zh-cn-deep-research/"
+[extra.steward]
+name = "Steward"
+status = "设计阶段"
+kicker = "02 / 维护层"
+title = "让仓库持续向前。"
+description = "一个自托管、单机的维护 Agent，专为 GitHub、Gitea 与 GitLab 上显式允许的仓库而设计。沙箱化 Pi worker 负责准备变更，可信 Publisher 校验每次写入，批准与合并权始终由人掌握。"
+status_note = "运行时尚未实现。已批准的设计规格、实施计划与 runbooks 现已发布。"
+providers = ["GitHub", "Gitea", "GitLab"]
+workflow_summary = ["沙箱化 Pi worker", "可信 Publisher", "Draft PR/MR", "人工评审"]
+overview_link_text = "查看 Steward 概览"
+overview_link_url = "/topics/zh-cn-steward/"
+design_link_text = "设计规格"
+design_link_url = "https://github.com/omagents/steward/blob/main/docs/specs/2026-12-27-steward-design.md"
+plan_link_text = "实施计划"
+plan_link_url = "https://github.com/omagents/steward/blob/main/docs/plans/2026-12-27-steward-implementation.md"
+runbooks_link_text = "Runbooks"
+runbooks_link_url = "https://github.com/omagents/steward/tree/main/docs/runbooks"
+repository_link_text = "Steward GitHub 仓库"
+repository_link_url = "https://github.com/omagents/steward"
 
 [extra.capabilities_intro]
-eyebrow = "核心能力"
-title = "为真实 agent 工作提供基础设施"
+eyebrow = "OMAGENTS · 已发布"
+title = "为真实 Agent 工作提供基础设施"
 description = "OmAgents 不定义方法论，而是为每个宿主提供相同的确定性基础能力。"
 
 [[extra.capabilities]]
@@ -114,27 +118,71 @@ icon = "research"
 link_text = "Deep Research 指南"
 link_url = "/topics/zh-cn-deep-research/"
 
-[extra.why_intro]
-eyebrow = "为什么选择 OmAgents"
-title = "不引入第二套 agent loop 的能力扩展"
-description = "默认尊重原生，在关键之处保持确定性，并让常驻提示词保持精简。"
+[extra.maintenance]
+eyebrow = "STEWARD · 设计阶段"
+title = "内置制动的维护闭环。"
+description = "已批准的设计让 worker 保持不可信、CI 留在 Git 平台、发布校验 fail-closed。自动化可以准备变更并将其转为待评审状态，但不能批准或合并。"
+workflow_label = "设计工作流"
 
-[[extra.why]]
-title = "默认尊重原生"
-description = "宿主工具、subagents 与界面仍由宿主掌控。OmAgents 增加状态、skills、MCP 和护栏，但不增加第二套 agent loop、第二个 router 或强制方法论。"
+[[extra.steward_steps]]
+title = "授权"
+description = "经过验证的仓库写入者或维护者应用指定 label。设计会在工作前重新检查授权与内容来源。"
 
-[[extra.why]]
-title = "关键之处保持确定性"
-description = "代码负责状态、预算、租约、验证、类型化结果和 fail-closed 检查；模型负责语义、叙述和审查质量判断。"
+[[extra.steward_steps]]
+title = "在沙箱中工作"
+description = "Pi RPC worker 在没有 SCM token、守护进程机密或真实模型凭证的环境中准备有界补丁。"
 
-[[extra.why]]
-title = "能力扩展，不让提示词膨胀"
-description = "紧凑的引导路由与 Board/状态上下文保持精简。完整 skills 与大型 MCP schemas 按需加载，每轮内容也不会破坏已缓存的历史前缀。"
+[[extra.steward_steps]]
+title = "校验并发布 Draft"
+description = "守护进程侧的 Publisher 执行最新校验，并创建或更新 Draft 变更请求。"
 
-[extra.hosts_runtime]
-eyebrow = "运行时"
-title = "一个 Core，四个明确的宿主集成"
-description = "宿主软件包只依赖统一版本的 Core 包，互不依赖。选择你正在使用的宿主，保留其原生工作流。"
+[[extra.steward_steps]]
+title = "观察平台 CI"
+description = "原生平台 CI 在外部执行。设计只读取结果与日志，并仅允许在同一分支上进行有界修复。"
+
+[[extra.steward_steps]]
+title = "人工评审与合并"
+description = "最新检查全部通过且 ready 校验器接受后，变更才能转为待评审。批准与合并始终由人执行。"
+
+[[extra.steward_safeguards]]
+title = "不可信 worker，可信 Publisher"
+description = "worker 只生成不可信补丁；只有守护进程侧的 Publisher 能在最新校验后推送或调用写入 API。"
+
+[[extra.steward_safeguards]]
+title = "平台 CI 保持外部化"
+description = "GitHub Actions、GitLab CI 与 Gitea Actions 执行仓库 CI。Steward 不集成也不执行 CI。"
+
+[[extra.steward_safeguards]]
+title = "Fail-closed 发布校验"
+description = "遇到不确定性、过期 head、无效 diff、日志缺失或扫描器不可用时，自动化停止而非猜测。"
+
+[[extra.steward_safeguards]]
+title = "仅 Draft，人工合并"
+description = "Steward 从不批准或合并。只有检查与 ready 校验器通过后，变更请求才会离开 Draft 状态。"
+
+[extra.shared_intro]
+eyebrow = "共同工程原则"
+title = "边界不同，纪律一致。"
+description = "两个独立代码库，共同坚持原生工作流、可检查状态与确定性护栏。"
+
+[[extra.shared_principles]]
+title = "关键之处尊重原生"
+description = "OmAgents 保留宿主工具与界面；Steward 的设计使用 Pi 以及 Git 平台原生的变更请求和 CI 界面。"
+
+[[extra.shared_principles]]
+title = "状态始终可检查"
+description = "OmAgents 在受支持宿主上暴露持久、受限的任务状态；Steward 的设计采用 work-key 工单、幂等与恢复机制。"
+
+[[extra.shared_principles]]
+title = "确定性护栏"
+description = "代码负责预算、校验与状态转换。面对不确定或未授权的 Steward 发布，系统停止而非猜测。"
+
+[extra.ecosystem]
+eyebrow = "生态系统"
+title = "带上你的宿主，也带上你的 Git 平台。"
+description = "OmAgents 已覆盖四个 Agent 宿主。Steward 的设计面向三个平台 API，采用显式的逐仓库允许列表与外部平台 CI。"
+hosts_title = "已发布的宿主集成"
+providers_title = "设计中的 Git 平台集成 · 运行时尚未实现"
 
 [[extra.hosts_runtime_cards]]
 title = "OpenCode"
@@ -152,48 +200,54 @@ description = "类型化 Host 与原生 React Web Client：进程内 Board、经
 title = "Pi"
 description = "真实 pi 子会话、按 parent Session 持久化的 Board、subagent_log、wait_for_jobs join、wake-on-idle、静默启动，以及可选的文件历史。"
 
-[extra.hosts_runtime_cta]
-title = "从对应宿主的安装器开始"
-description = "阅读安装指南，了解准确命令、版本要求与更新行为。"
-primary_text = "安装指南"
-primary_url = "/topics/zh-cn-install/"
-secondary_text = "宿主支持矩阵"
-secondary_url = "/topics/zh-cn-hosts/"
+[[extra.provider_cards]]
+title = "GitHub"
+description = "设计支持 Draft PR、原生 Actions 检查与日志、可信评审和 fail-closed 发布。运行时尚未实现。"
+
+[[extra.provider_cards]]
+title = "Gitea"
+description = "设计支持 WIP/Draft PR、原生状态检查、显式 WIP 前缀与平台感知校验。运行时尚未实现。"
+
+[[extra.provider_cards]]
+title = "GitLab"
+description = "设计支持 Draft MR、原生流水线、quick-action 中和与 fail-closed 发布。运行时尚未实现。"
 
 [extra.documentation]
 eyebrow = "文档"
-title = "覆盖所有宿主的操作指南"
-description = "指南覆盖安装、宿主差异、核心能力、研究、LSP、Python、安全与发布检查。"
+title = "选择你的下一层"
+description = "从已发布的宿主集成开始，探索 Agent 能力面，或查看 Steward 已批准的设计与运行边界。"
 
 [[extra.documentation_cards]]
-title = "文档"
-description = "浏览全部主题：安装、宿主、skills、MCP、并行任务、循环工程、Deep Research、LSP、Python、安全与开发。"
-button_text = "按主题浏览文档"
-button_url = "/topics/zh-cn/"
-
-[[extra.documentation_cards]]
-title = "宿主与安装"
+title = "OmAgents 安装与宿主"
 description = "为 OpenCode、Codex、DeepSeek Harness 或 Pi 选择正确的软件包，并了解每个集成安装了什么。"
 button_text = "安装指南"
 button_url = "/topics/zh-cn-install/"
 
 [[extra.documentation_cards]]
-title = "Job Board 与 MCP"
-description = "检查后台任务、安全取消、读取受限 artifacts，并了解内置 MCP 目录与 Search Proxy 回退机制。"
-button_text = "后台任务"
-button_url = "/topics/zh-cn-parallel-jobs/"
+title = "Agent 能力与研究"
+description = "浏览 skills、MCP、并行任务、循环工程、Deep Research、LSP、Python 工具链与开发指南。"
+button_text = "按主题浏览文档"
+button_url = "/topics/zh-cn/"
 
 [[extra.documentation_cards]]
-title = "安全与开发"
+title = "Steward 概览与已批准设计"
+description = "阅读运行模型与安全边界，再查看设计规格、实施计划、runbooks 与仓库的规范链接。"
+button_text = "探索 Steward"
+button_url = "/topics/zh-cn-steward/"
+
+[[extra.documentation_cards]]
+title = "安全与运行边界"
 description = "查看信任边界、仅限 Linux 的安全读取与变更能力，以及发布使用的离线验证门禁。"
 button_text = "安全指南"
 button_url = "/topics/zh-cn-security/"
 
 [extra.cta]
-title = "准备扩展你的宿主了吗？"
-description = "安装 OpenCode、Codex、DeepSeek Harness 或 Pi 软件包，然后浏览文档与 GitHub 源码。"
-primary_text = "安装指南"
+title = "从你的工作现场开始。"
+description = "扩展终端中的 Agent，了解为仓库设计的维护系统，或在 GitHub 上同时关注两个项目。"
+primary_text = "安装 OmAgents"
 primary_url = "/topics/zh-cn-install/"
-secondary_text = "在 GitHub 上查看"
-secondary_url = "https://github.com/omagents/omagents"
+secondary_text = "探索 Steward"
+secondary_url = "/topics/zh-cn-steward/"
+tertiary_text = "在 GitHub 上查看两个项目"
+tertiary_url = "https://github.com/omagents"
 +++

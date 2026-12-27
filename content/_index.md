@@ -1,36 +1,39 @@
 +++
 title = "OmAgents"
-description = "OmAgents extends OpenCode, Codex, DeepSeek Harness, and Pi with 31 skills, MCP integrations, durable background jobs, Loop Engineering, adaptive Deep Research, and shared LSP."
+description = "OmAgents and Steward: open agent infrastructure for multi-host skills, MCP, durable background work, Deep Research, and human-controlled multi-repository maintenance."
 template = "index.html"
 [extra]
 body_class = "homepage"
 sectionid = "homepage"
 
 [extra.hero]
-eyebrow = "Open source multi-host agent toolkit"
-subtitle = "31 skills, MCP, durable background jobs, and Deep Research for OpenCode, Codex, DeepSeek Harness, and Pi"
-description = "OmAgents is an MIT-licensed toolkit that extends four agent hosts without replacing their native tools, subagents, or interfaces. A shared Core package keeps skills, MCP resolution, Job Board state, research, and Python tooling consistent across every host."
-primary_button_text = "Install"
-primary_button_url = "/topics/install/"
-secondary_button_text = "Hosts and support matrix"
-secondary_button_url = "/topics/hosts/"
-tertiary_button_text = "View docs"
-tertiary_button_url = "/topics/"
-badges = [
-  "MIT",
-  "31 skills",
-  "4 native hosts",
-  "Durable Job Board",
-  "MCP + Search Proxy",
-  "Deep Research",
-  "Shared LSP",
-]
+eyebrow = "OMAGENTS PROJECTS · OPEN AGENT INFRASTRUCTURE"
+title = "Build beyond the prompt."
+subtitle = "Capabilities for your agents. Momentum for your repositories."
+description = "OmAgents extends OpenCode, Codex, DeepSeek Harness, and Pi with skills, MCP, durable jobs, research, and code intelligence. Steward is a design-phase, self-hosted maintenance agent built around sandboxed Pi workers, draft changes, and human-controlled delivery."
+primary_text = "Install OmAgents"
+primary_url = "/topics/install/"
+secondary_text = "Explore Steward"
+secondary_url = "/topics/steward/"
+map_label = "SYSTEM MAP · CONCEPT"
+map_caption = "Two independent projects, one engineering direction. Steward is designed to use Pi directly; no OmAgents package dependency is implied."
 
-[extra.quickstart]
-eyebrow = "Quick start"
-title = "Install OmAgents for your host"
-note = "Choose the package for your host. Every installer takes no host positional argument; @omagents/core is installed automatically as a dependency."
-command = '''# OpenCode
+[extra.projects]
+title = "Two projects. One engineering direction."
+description = "Extend the agent you already use, or inspect the maintenance system designed for your repositories."
+
+[extra.omagents]
+name = "OmAgents"
+status = "Available"
+kicker = "01 / CAPABILITY PLANE"
+title = "Your host. More capable."
+description = "An MIT-licensed toolkit that extends four agent hosts without replacing their native tools, subagents, or interfaces. One aligned Core keeps skills, MCP resolution, Job Board state, research, and Python tooling consistent."
+hosts = ["OpenCode", "Codex", "DeepSeek Harness", "Pi"]
+capabilities = ["31 skills", "MCP", "Durable jobs", "Deep Research", "Shared LSP"]
+quickstart_eyebrow = "Quick start"
+quickstart_title = "Install OmAgents for your host"
+quickstart_note = "Choose the package for your host. Every installer takes no host positional argument; @omagents/core is installed automatically as a dependency."
+quickstart_command = '''# OpenCode
 npx @omagents/omagents
 
 # Codex
@@ -41,40 +44,41 @@ dsh plugin --profile web add @omagents/omagents-dsh
 
 # Pi
 npx @omagents/omagents-pi'''
-endpoint_note = "Node.js ^24.22.3 || >=26.13.1 (DSH) · Python 3.11+ on PATH for Python-backed skills"
-link_text = "Installation guide"
-link_url = "/topics/install/"
+quickstart_endpoint_note = "Node.js ^24.22.3 || >=26.13.1 (DSH) · Python 3.11+ on PATH for Python-backed skills"
+quickstart_link_text = "Installation guide"
+quickstart_link_url = "/topics/install/"
+install_link_text = "Install OmAgents"
+install_link_url = "/topics/install/"
+hosts_link_text = "Hosts and support matrix"
+hosts_link_url = "/topics/hosts/"
+releases_link_text = "Releases"
+releases_link_url = "https://github.com/omagents/omagents/releases"
+repository_link_text = "OmAgents on GitHub"
+repository_link_url = "https://github.com/omagents/omagents"
+version = "0.29.0"
 
-[extra.release]
-title = "Latest release"
-heading = "What's new in OmAgents"
-description = "All five packages align on one version and release together. Host isolation, typed Job Board results, shared LSP, and adaptive Deep Research are documented in the current guides."
-link_text = "Explore releases"
-link_url = "https://github.com/omagents/omagents/releases"
-
-[[extra.release_cards]]
-eyebrow = "Skills & MCP"
-title = "31 skills and a shared MCP catalog"
-description = "16 OmAgents skills plus 15 pinned Superpowers skills, lazy loading on native catalogs, and built-in search proxy plus local and remote MCP servers."
-link_text = "Skills and routing"
-link_url = "/topics/skills/"
-
-[[extra.release_cards]]
-eyebrow = "Background work"
-title = "Durable Job Board on native lifecycles"
-description = "OpenCode, DSH, and Pi keep host-native subagents while adding scoped artifacts, honest cancellation, typed results, and restart reconciliation."
-link_text = "Background jobs and Job Board"
-link_url = "/topics/parallel-jobs/"
-
-[[extra.release_cards]]
-eyebrow = "Research & intelligence"
-title = "Adaptive Deep Research and shared LSP"
-description = "Bounded research modes, lease-safe dispatch, deterministic evidence audits, and one preview-first LSP engine with Linux-only secure mutation."
-link_text = "Deep Research"
-link_url = "/topics/deep-research/"
+[extra.steward]
+name = "Steward"
+status = "Design phase"
+kicker = "02 / MAINTENANCE PLANE"
+title = "Repositories that keep moving."
+description = "A self-hosted, single-machine maintenance agent designed for explicitly allowlisted repositories on GitHub, Gitea, and GitLab. Sandboxed Pi workers prepare changes; a trusted publisher validates every write; people retain approval and merge authority."
+status_note = "Runtime not implemented. The approved design, implementation plan, and runbooks are available now."
+providers = ["GitHub", "Gitea", "GitLab"]
+workflow_summary = ["Sandboxed Pi workers", "Trusted Publisher", "Draft PR/MR", "Human review"]
+overview_link_text = "Read Steward overview"
+overview_link_url = "/topics/steward/"
+design_link_text = "Design spec"
+design_link_url = "https://github.com/omagents/steward/blob/main/docs/specs/2026-12-27-steward-design.md"
+plan_link_text = "Implementation plan"
+plan_link_url = "https://github.com/omagents/steward/blob/main/docs/plans/2026-12-27-steward-implementation.md"
+runbooks_link_text = "Runbooks"
+runbooks_link_url = "https://github.com/omagents/steward/tree/main/docs/runbooks"
+repository_link_text = "Steward on GitHub"
+repository_link_url = "https://github.com/omagents/steward"
 
 [extra.capabilities_intro]
-eyebrow = "Capabilities"
+eyebrow = "OMAGENTS · AVAILABLE"
 title = "Infrastructure for real agent work"
 description = "OmAgents stays out of the methodology layer and gives every host the same deterministic building blocks."
 
@@ -114,27 +118,71 @@ icon = "research"
 link_text = "Deep Research guide"
 link_url = "/topics/deep-research/"
 
-[extra.why_intro]
-eyebrow = "Why OmAgents"
-title = "Capability without a second agent loop"
-description = "Native by default, deterministic where it counts, and small in the resident prompt."
+[extra.maintenance]
+eyebrow = "STEWARD · DESIGN PHASE"
+title = "A maintenance loop with brakes built in."
+description = "The approved design keeps workers untrusted, CI on the git platform, and publication fail-closed. Automation can prepare a change and move it to ready for review; it cannot approve or merge it."
+workflow_label = "Designed workflow"
 
-[[extra.why]]
-title = "Native by default"
-description = "Host tools, subagents, and interfaces stay in charge. OmAgents adds state, skills, MCP, and guardrails without adding a second agent loop, second router, or mandatory methodology."
+[[extra.steward_steps]]
+title = "Authorize"
+description = "A verified repository writer or maintainer applies the configured label. The design rechecks authorization and content provenance before work."
 
-[[extra.why]]
-title = "Deterministic where it counts"
-description = "Code owns state, budgets, leases, validation, typed results, and fail-closed checks. Models judge semantics, narrative, and review quality."
+[[extra.steward_steps]]
+title = "Work in a sandbox"
+description = "A Pi RPC worker prepares a bounded patch without SCM tokens, daemon secrets, or real model credentials."
 
-[[extra.why]]
-title = "Capability without prompt sprawl"
-description = "Compact guided routing and Board/state context stay small. Full skills and large MCP schemas load on demand, and per-turn content avoids invalidating the cached history prefix."
+[[extra.steward_steps]]
+title = "Validate and publish a draft"
+description = "The daemon-side Publisher performs fresh validation and creates or updates the draft change request."
 
-[extra.hosts_runtime]
-eyebrow = "Runtime"
-title = "One Core, four explicit host integrations"
-description = "Host packages depend only on the aligned Core package, never on another host. Choose the host you already use and keep its native workflow."
+[[extra.steward_steps]]
+title = "Observe platform CI"
+description = "Native platform CI executes externally. The design reads results and logs and permits only bounded repair attempts on the same branch."
+
+[[extra.steward_steps]]
+title = "Human review and merge"
+description = "Fresh green checks plus the ready validator can lead to ready for review. Approval and merge remain human actions."
+
+[[extra.steward_safeguards]]
+title = "Untrusted worker, trusted publisher"
+description = "Workers prepare untrusted patches; only the daemon-side Publisher can push or call write APIs after fresh validation."
+
+[[extra.steward_safeguards]]
+title = "Platform CI stays external"
+description = "GitHub Actions, GitLab CI, and Gitea Actions run repository CI. Steward never integrates or executes it."
+
+[[extra.steward_safeguards]]
+title = "Fail-closed publication"
+description = "Uncertainty, stale heads, invalid diffs, missing logs, or unavailable scanners stop automation instead of guessing."
+
+[[extra.steward_safeguards]]
+title = "Draft only, human merge"
+description = "Steward never approves or merges. Change requests remain drafts until checks and the ready validator pass."
+
+[extra.shared_intro]
+eyebrow = "SHARED ENGINEERING PRINCIPLES"
+title = "Different boundaries. The same discipline."
+description = "Two independent codebases, grounded in native workflows, inspectable state, and deterministic guardrails."
+
+[[extra.shared_principles]]
+title = "Native where it matters"
+description = "OmAgents preserves host tools and interfaces; Steward's design uses Pi and the git platform's native change-request and CI surfaces."
+
+[[extra.shared_principles]]
+title = "State you can inspect"
+description = "OmAgents exposes durable, scoped job state on supported hosts; Steward's design uses work-keyed tickets, idempotency, and recovery."
+
+[[extra.shared_principles]]
+title = "Deterministic guardrails"
+description = "Code owns budgets, validation, and state transitions. Uncertain or unauthorized Steward publication stops instead of guessing."
+
+[extra.ecosystem]
+eyebrow = "ECOSYSTEM"
+title = "Bring your host. Bring your git platform."
+description = "OmAgents is available across four agent hosts. Steward's design targets three provider APIs with an explicit per-repository allowlist and external platform CI."
+hosts_title = "Available host integrations"
+providers_title = "Designed provider integrations · runtime not implemented"
 
 [[extra.hosts_runtime_cards]]
 title = "OpenCode"
@@ -152,48 +200,54 @@ description = "Typed Host and native React Web Client: process-local Board, auth
 title = "Pi"
 description = "Real pi child sessions with a persistent per-parent Session Board, subagent_log, wait_for_jobs joins, wake-on-idle, quiet startup, and opt-in file history."
 
-[extra.hosts_runtime_cta]
-title = "Start with the installer for your host"
-description = "Read the installation guide for exact commands, version requirements, and updating behavior."
-primary_text = "Installation guide"
-primary_url = "/topics/install/"
-secondary_text = "Host support matrix"
-secondary_url = "/topics/hosts/"
+[[extra.provider_cards]]
+title = "GitHub"
+description = "Designed for draft PRs, native Actions checks and logs, trusted reviews, and fail-closed publication. Runtime not implemented."
+
+[[extra.provider_cards]]
+title = "Gitea"
+description = "Designed for WIP/draft PR handling, native status checks, explicit WIP prefixes, and provider-aware validation. Runtime not implemented."
+
+[[extra.provider_cards]]
+title = "GitLab"
+description = "Designed for Draft MRs, native pipelines, quick-action neutralization, and fail-closed publication. Runtime not implemented."
 
 [extra.documentation]
-eyebrow = "Documentation"
-title = "Operational guides for every host"
-description = "Guides cover installation, host differences, capabilities, research, LSP, Python, security, and release checks."
+eyebrow = "DOCUMENTATION"
+title = "Choose your next layer"
+description = "Start with an available host integration, explore the agent capability surface, or inspect Steward's approved design and operating boundaries."
 
 [[extra.documentation_cards]]
-title = "Documentation"
-description = "Browse every topic: installation, hosts, skills, MCP, parallel jobs, Loop Engineering, Deep Research, LSP, Python, security, and development."
-button_text = "Documentation by topic"
-button_url = "/topics/"
-
-[[extra.documentation_cards]]
-title = "Hosts & installation"
+title = "OmAgents installation and hosts"
 description = "Choose the right package for OpenCode, Codex, DeepSeek Harness, or Pi and understand what each integration installs."
 button_text = "Installation guide"
 button_url = "/topics/install/"
 
 [[extra.documentation_cards]]
-title = "Job Board & MCP"
-description = "Inspect background work, cancel safely, read scoped artifacts, and understand the built-in MCP catalog and Search Proxy fallback."
-button_text = "Background jobs"
-button_url = "/topics/parallel-jobs/"
+title = "Agent capabilities and research"
+description = "Browse skills, MCP, parallel jobs, Loop Engineering, Deep Research, LSP, Python tooling, and development guides."
+button_text = "Documentation by topic"
+button_url = "/topics/"
 
 [[extra.documentation_cards]]
-title = "Security & development"
+title = "Steward overview and approved design"
+description = "Read the operating model and safety boundaries, then follow the canonical design spec, implementation plan, runbooks, and repository."
+button_text = "Explore Steward"
+button_url = "/topics/steward/"
+
+[[extra.documentation_cards]]
+title = "Security and operating boundaries"
 description = "Review trust boundaries, Linux-only secure reads and mutation, and the offline verification gates used for releases."
 button_text = "Security guide"
 button_url = "/topics/security/"
 
 [extra.cta]
-title = "Ready to extend your host?"
-description = "Install the package for OpenCode, Codex, DeepSeek Harness, or Pi, then explore the guides and source on GitHub."
-primary_text = "Installation guide"
+title = "Start where your work is."
+description = "Extend the agent in your terminal, explore the maintenance system designed for repositories, or follow both projects on GitHub."
+primary_text = "Install OmAgents"
 primary_url = "/topics/install/"
-secondary_text = "View on GitHub"
-secondary_url = "https://github.com/omagents/omagents"
+secondary_text = "Explore Steward"
+secondary_url = "/topics/steward/"
+tertiary_text = "View both projects on GitHub"
+tertiary_url = "https://github.com/omagents"
 +++

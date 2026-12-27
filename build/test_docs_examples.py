@@ -1,11 +1,14 @@
 """Execute documented installation commands with recording stubs, never real hosts."""
 import json
 import os
+from html import unescape
+from html.parser import HTMLParser
 from pathlib import Path
 import re
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +25,65 @@ EXPECTED_COMMANDS = [
     ("dsh", ["plugin", "--profile", "web", "add", "@omagents/omagents-dsh"]),
     ("npx", ["@omagents/omagents-pi"]),
 ]
+HOME_PAGES = {
+    "en": "_index.md",
+    "zh": "zh-cn/_index.md",
+    "ja": "ja/_index.md",
+    "ko": "ko/_index.md",
+    "tr": "tr/_index.md",
+}
+HOME_ROUTES = {
+    "en": "index.html",
+    "zh": "zh-cn/index.html",
+    "ja": "ja/index.html",
+    "ko": "ko/index.html",
+    "tr": "tr/index.html",
+}
+HOME_LOCALES = {
+    "en": {"prefix": "", "available": "Available", "design": "Design phase", "runtime": "Runtime not implemented. The approved design, implementation plan, and runbooks are available now."},
+    "zh": {"prefix": "zh-cn-", "available": "已发布", "design": "设计阶段", "runtime": "运行时尚未实现。已批准的设计规格、实施计划与 runbooks 现已发布。"},
+    "ja": {"prefix": "ja-", "available": "利用可能", "design": "設計段階", "runtime": "ランタイムは未実装です。承認済みの設計仕様、実装計画、runbooks を公開しています。"},
+    "ko": {"prefix": "ko-", "available": "사용 가능", "design": "설계 단계", "runtime": "런타임은 아직 구현되지 않았습니다. 승인된 설계 사양, 구현 계획, runbooks를 지금 확인할 수 있습니다."},
+    "tr": {"prefix": "tr-", "available": "Kullanılabilir", "design": "Tasarım aşaması", "runtime": "Çalışma zamanı henüz uygulanmadı. Onaylanmış tasarım belirtimi, uygulama planı ve runbook'lar şimdi kullanılabilir."},
+}
+EXPECTED_QUICKSTART = """# OpenCode
+npx @omagents/omagents
+
+# Codex
+npx @omagents/omagents-codex
+
+# DeepSeek Harness
+dsh plugin --profile web add @omagents/omagents-dsh
+
+# Pi
+npx @omagents/omagents-pi"""
+
+
+def load_home_frontmatter(relative_path):
+    text = (ROOT / "content" / relative_path).read_text(encoding="utf-8")
+    return tomllib.loads(text.split("+++", 2)[1])["extra"]
+
+
+def data_shape(value):
+    if isinstance(value, dict):
+        return {key: data_shape(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [data_shape(item) for item in value]
+    return type(value).__name__
+
+
+def assert_nonempty_data(testcase, value, path="extra"):
+    if isinstance(value, dict):
+        for key, item in value.items():
+            assert_nonempty_data(testcase, item, f"{path}.{key}")
+    elif isinstance(value, list):
+        testcase.assertTrue(value, f"{path} must not be empty")
+        for index, item in enumerate(value):
+            assert_nonempty_data(testcase, item, f"{path}[{index}]")
+    elif isinstance(value, str):
+        testcase.assertTrue(value.strip(), f"{path} must not be empty")
+
+
 TOPIC_PAIRS = {
     "install": ["install", "zh-cn-install", "ja-install", "ko-install", "tr-install"],
     "hosts": ["hosts", "zh-cn-hosts", "ja-hosts", "ko-hosts", "tr-hosts"],
@@ -71,6 +133,34 @@ TOPIC_PAIRS = {
 
 def shell_blocks(text):
     return re.findall(r"^```(?:bash|sh)\n(.*?)^```", text, re.MULTILINE | re.DOTALL)
+
+
+class DocumentIds(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = []
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if "id" in values:
+            self.ids.append(values["id"])
+
+
+def scoped_element(document, *, element_id=None, class_name=None):
+    if element_id is not None:
+        pattern = rf'<(section|article|figure|div)\b[^>]*\bid="{re.escape(element_id)}"[^>]*>.*?</\1>'
+    else:
+        pattern = rf'<section\b[^>]*\bclass="[^"]*\b{re.escape(class_name)}\b[^"]*"[^>]*>.*?</section>'
+    match = re.search(pattern, document, re.DOTALL)
+    return match.group(0) if match else None
+
+
+def visible_text(fragment):
+    return " ".join(unescape(re.sub(r"<[^>]+>", " ", fragment)).split())
+
+
+def generated_home(lang):
+    return (ROOT / "public" / HOME_ROUTES[lang]).read_text(encoding="utf-8")
 
 
 class InstallationDocumentationTests(unittest.TestCase):
@@ -176,7 +266,7 @@ class InstallationDocumentationTests(unittest.TestCase):
                     f"H2 count mismatch across languages for {canonical}: {counts}",
                 )
 
-    def test_homepages_have_localized_descriptions_and_no_legacy_keys(self):
+    def test_homepages_have_localized_descriptions_and_unified_ecosystem(self):
         homes = [
             ROOT / "content/_index.md",
             ROOT / "content/zh-cn/_index.md",
@@ -188,8 +278,134 @@ class InstallationDocumentationTests(unittest.TestCase):
             with self.subTest(home=str(home.relative_to(ROOT))):
                 text = home.read_text(encoding="utf-8")
                 self.assertIn("description = ", text)
-                self.assertIn("[extra.hosts_runtime]", text)
+                self.assertIn("[extra.ecosystem]", text)
+                self.assertNotIn("[extra.release]", text)
+                self.assertNotIn("[[extra.release_cards]]", text)
+                self.assertNotIn("[extra.why]", text)
+                self.assertNotIn("hero_slides", text)
                 self.assertNotIn("kubernetes", text)
+
+    def test_unified_homepage_frontmatter_contract(self):
+        reference = data_shape(load_home_frontmatter(HOME_PAGES["en"]))
+        for lang, relative_path in HOME_PAGES.items():
+            with self.subTest(lang=lang, contract="shape and values"):
+                extra = load_home_frontmatter(relative_path)
+                locale = HOME_LOCALES[lang]
+                prefix = locale["prefix"]
+                self.assertEqual(data_shape(extra), reference)
+                assert_nonempty_data(self, extra)
+
+                self.assertIn("hero", extra)
+                self.assertIn("omagents", extra)
+                self.assertIn("steward", extra)
+                hero = extra["hero"]
+                omagents = extra["omagents"]
+                steward = extra["steward"]
+                self.assertEqual(hero["primary_url"], f"/topics/{prefix}install/")
+                self.assertEqual(hero["secondary_url"], f"/topics/{prefix}steward/")
+                self.assertEqual(omagents["status"], locale["available"])
+                self.assertEqual(steward["status"], locale["design"])
+                self.assertEqual(steward["status_note"], locale["runtime"])
+                self.assertEqual(omagents["version"], "0.29.0")
+                self.assertEqual(omagents["quickstart_command"], EXPECTED_QUICKSTART)
+                self.assertTrue(omagents["quickstart_eyebrow"].strip())
+
+                for product, prefixes in {
+                    "omagents": ["quickstart_link", "install_link", "hosts_link", "releases_link", "repository_link"],
+                    "steward": ["overview_link", "design_link", "plan_link", "runbooks_link", "repository_link"],
+                }.items():
+                    for action in prefixes:
+                        self.assertTrue(extra[product][f"{action}_text"].strip())
+                        self.assertTrue(extra[product][f"{action}_url"].strip())
+                self.assertEqual(omagents["install_link_url"], f"/topics/{prefix}install/")
+                self.assertEqual(omagents["quickstart_link_url"], f"/topics/{prefix}install/")
+                self.assertEqual(omagents["hosts_link_url"], f"/topics/{prefix}hosts/")
+                self.assertEqual(steward["overview_link_url"], f"/topics/{prefix}steward/")
+                self.assertNotEqual(omagents["install_link_text"], omagents["quickstart_link_text"])
+
+                self.assertEqual(len(extra["capabilities"]), 4)
+                self.assertEqual(len(extra["hosts_runtime_cards"]), 4)
+                self.assertEqual(len(extra["steward_steps"]), 5)
+                self.assertEqual(len(extra["steward_safeguards"]), 4)
+                self.assertEqual(len(extra["shared_principles"]), 3)
+                self.assertEqual(len(extra["provider_cards"]), 3)
+                self.assertEqual(len(extra["documentation_cards"]), 4)
+                self.assertEqual(steward["providers"], ["GitHub", "Gitea", "GitLab"])
+                self.assertIn("Pi", hero["map_caption"])
+
+                steward_text = repr({
+                    "steward": steward,
+                    "steps": extra["steward_steps"],
+                    "safeguards": extra["steward_safeguards"],
+                    "providers": extra["provider_cards"],
+                }).lower()
+                for forbidden in ("pip install steward", "npx steward", "$ steward --status", "steward is built on omagents", "@omagents/omagents-pi"):
+                    self.assertNotIn(forbidden, steward_text)
+                if lang != "en":
+                    self.assertNotEqual(hero["title"], load_home_frontmatter(HOME_PAGES["en"])["hero"]["title"])
+                    self.assertNotEqual(hero["description"], load_home_frontmatter(HOME_PAGES["en"])["hero"]["description"])
+
+    def test_unified_homepage_generated_structure(self):
+        for lang in HOME_ROUTES:
+            with self.subTest(lang=lang, contract="generated structure"):
+                document = generated_home(lang)
+                extra = load_home_frontmatter(HOME_PAGES[lang])
+                locale = HOME_LOCALES[lang]
+                parser = DocumentIds()
+                parser.feed(document)
+                self.assertEqual(len(parser.ids), len(set(parser.ids)), "duplicate HTML IDs")
+                self.assertEqual(len(re.findall(r"<h1\b", document)), 1)
+                self.assertNotIn("data-hero-slider", document)
+                self.assertNotIn("hero_slides", document)
+
+                hero = scoped_element(document, class_name="home-hero")
+                self.assertIsNotNone(hero)
+                self.assertIn("home-system-map", hero)
+                self.assertIn("home-product-track-omagents", hero)
+                self.assertIn("home-product-track-steward", hero)
+                hero_text = visible_text(hero)
+                self.assertIn("OmAgents", hero_text)
+                self.assertIn("Steward", hero_text)
+                self.assertIn(locale["available"], hero_text)
+                self.assertIn(locale["design"], hero_text)
+                self.assertNotIn('role="tabpanel"', hero)
+                self.assertNotIn("<template", hero)
+
+                section_ids = ["projects", "capabilities", "maintenance-loop", "principles", "ecosystem", "documentation"]
+                positions = []
+                for section_id in section_ids:
+                    position = document.find(f'id="{section_id}"')
+                    self.assertGreaterEqual(position, 0, f"missing #{section_id}")
+                    positions.append(position)
+                self.assertEqual(positions, sorted(positions))
+                self.assertLess(document.find('class="home-hero"'), positions[0])
+                self.assertEqual(document.count('id="run-with-installers"'), 1)
+
+                omagents = scoped_element(document, element_id="omagents")
+                steward = scoped_element(document, element_id="steward")
+                maintenance = scoped_element(document, element_id="maintenance-loop")
+                self.assertIsNotNone(omagents)
+                self.assertIsNotNone(steward)
+                self.assertIsNotNone(maintenance)
+                for command in EXPECTED_QUICKSTART.splitlines():
+                    if command and not command.startswith("#"):
+                        self.assertIn(command, visible_text(omagents))
+                self.assertIn(extra["omagents"]["install_link_url"], omagents)
+                self.assertIn(extra["omagents"]["hosts_link_url"], omagents)
+                self.assertIn(extra["omagents"]["releases_link_url"], omagents)
+                self.assertIn(extra["omagents"]["repository_link_url"], omagents)
+                self.assertIn(extra["steward"]["overview_link_url"], steward)
+                self.assertIn(extra["steward"]["design_link_url"], steward)
+                self.assertIn(extra["steward"]["plan_link_url"], steward)
+                self.assertIn(extra["steward"]["runbooks_link_url"], steward)
+                self.assertIn(extra["steward"]["repository_link_url"], steward)
+                self.assertIn(locale["runtime"], visible_text(steward))
+
+                loop = re.search(r'<ol\b[^>]*\bclass="[^"]*\bhome-steward-loop\b[^"]*"[^>]*>(.*?)</ol>', maintenance, re.DOTALL)
+                self.assertIsNotNone(loop)
+                steps = re.findall(r"<li\b[^>]*>(.*?)</li>", loop.group(1), re.DOTALL)
+                self.assertEqual(len(steps), 5)
+                self.assertIn(extra["steward_steps"][-1]["title"], visible_text(steps[-1]))
 
 
 if __name__ == "__main__":

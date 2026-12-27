@@ -1,36 +1,39 @@
 +++
 title = "OmAgents"
-description = "OmAgents는 OpenCode, Codex, DeepSeek Harness, Pi를 31개 skills, MCP 통합, 영구 백그라운드 작업, Loop Engineering, 적응형 Deep Research, 공유 LSP로 확장합니다."
+description = "OmAgents와 Steward: 멀티 호스트 skills, MCP, 영구 백그라운드 작업, Deep Research, 사람이 제어하는 멀티 리포지토리 유지보수를 위한 개방형 agent 인프라."
 template = "index.html"
 [extra]
 body_class = "homepage"
 sectionid = "homepage"
 
 [extra.hero]
-eyebrow = "오픈 소스 멀티 호스트 agent 툴킷"
-subtitle = "OpenCode, Codex, DeepSeek Harness, Pi를 위한 31개 skills, MCP, 영구 백그라운드 작업, Deep Research"
-description = "OmAgents는 MIT 라이선스 툴킷으로, 네 개의 agent 호스트를 네이티브 도구, subagents, 인터페이스를 대체하지 않고 확장합니다. 공유 Core 패키지가 skills, MCP 해석, Job Board 상태, 리서치, Python 도구를 일관되게 유지합니다."
-primary_button_text = "설치"
-primary_button_url = "/topics/ko-install/"
-secondary_button_text = "호스트 및 지원 매트릭스"
-secondary_button_url = "/topics/ko-hosts/"
-tertiary_button_text = "문서 보기"
-tertiary_button_url = "/topics/ko/"
-badges = [
-  "MIT",
-  "31개 skills",
-  "4개 네이티브 호스트",
-  "영구 Job Board",
-  "MCP + Search Proxy",
-  "Deep Research",
-  "공유 LSP",
-]
+eyebrow = "OMAGENTS PROJECTS · 개방형 agent 인프라"
+title = "프롬프트를 넘어서는 agent."
+subtitle = "agent에는 역량을, 리포지토리에는 추진력을."
+description = "OmAgents는 OpenCode, Codex, DeepSeek Harness, Pi에 skills, MCP, 영구 작업, 리서치, 코드 인텔리전스를 확장합니다. Steward는 샌드박스 Pi worker, Draft 변경, 사람이 제어하는 제공을 중심으로 설계된 설계 단계의 자체 호스팅 유지보수 agent입니다."
+primary_text = "OmAgents 설치"
+primary_url = "/topics/ko-install/"
+secondary_text = "Steward 살펴보기"
+secondary_url = "/topics/ko-steward/"
+map_label = "시스템 개념도 · 실시간 telemetry 아님"
+map_caption = "독립적인 두 프로젝트, 하나의 엔지니어링 방향. Steward는 Pi를 직접 사용하도록 설계되었으며 OmAgents 패키지 종속성을 의미하지 않습니다."
 
-[extra.quickstart]
-eyebrow = "빠른 시작"
-title = "호스트에 맞게 OmAgents 설치"
-note = "사용하는 호스트의 패키지를 선택하세요. 모든 설치 프로그램은 호스트 위치 인자를 받지 않으며 @omagents/core는 의존성으로 자동 설치됩니다."
-command = '''# OpenCode
+[extra.projects]
+title = "두 프로젝트, 하나의 방향."
+description = "현재 사용하는 agent를 확장하거나 리포지토리를 위해 설계된 유지보수 시스템을 살펴보세요."
+
+[extra.omagents]
+name = "OmAgents"
+status = "사용 가능"
+kicker = "01 / 역량 플레인"
+title = "호스트는 그대로. 역량은 더 크게."
+description = "네 가지 agent 호스트의 네이티브 도구, subagents, 인터페이스를 대체하지 않고 확장하는 MIT 라이선스 툴킷입니다. 정렬된 하나의 Core가 skills, MCP 해석, Job Board 상태, 리서치, Python 도구를 일관되게 유지합니다."
+hosts = ["OpenCode", "Codex", "DeepSeek Harness", "Pi"]
+capabilities = ["31개 skills", "MCP", "영구 작업", "Deep Research", "공유 LSP"]
+quickstart_eyebrow = "빠른 시작"
+quickstart_title = "호스트에 맞게 OmAgents 설치"
+quickstart_note = "사용하는 호스트의 패키지를 선택하세요. 모든 설치 프로그램은 호스트 위치 인자를 받지 않으며 @omagents/core는 의존성으로 자동 설치됩니다."
+quickstart_command = '''# OpenCode
 npx @omagents/omagents
 
 # Codex
@@ -41,42 +44,43 @@ dsh plugin --profile web add @omagents/omagents-dsh
 
 # Pi
 npx @omagents/omagents-pi'''
-endpoint_note = "Node.js ^24.22.3 || >=26.13.1(DSH) · Python 기반 skills에는 PATH에 Python 3.11+ 필요"
-link_text = "설치 가이드"
-link_url = "/topics/ko-install/"
+quickstart_endpoint_note = "Node.js ^24.22.3 || >=26.13.1(DSH) · Python 기반 skills에는 PATH에 Python 3.11+ 필요"
+quickstart_link_text = "설치 가이드"
+quickstart_link_url = "/topics/ko-install/"
+install_link_text = "OmAgents 설치"
+install_link_url = "/topics/ko-install/"
+hosts_link_text = "호스트 및 지원 매트릭스"
+hosts_link_url = "/topics/ko-hosts/"
+releases_link_text = "릴리스"
+releases_link_url = "https://github.com/omagents/omagents/releases"
+repository_link_text = "OmAgents GitHub"
+repository_link_url = "https://github.com/omagents/omagents"
+version = "0.29.0"
 
-[extra.release]
-title = "최신 릴리스"
-heading = "OmAgents의 새로운 기능"
-description = "다섯 패키지는 하나의 버전으로 정렬되어 함께 릴리스됩니다. 호스트 격리, 타입이 지정된 Job Board 결과, 공유 LSP, 적응형 Deep Research가 현재 가이드에 문서화되어 있습니다."
-link_text = "릴리스 보기"
-link_url = "https://github.com/omagents/omagents/releases"
-
-[[extra.release_cards]]
-eyebrow = "Skills 및 MCP"
-title = "31개 skills와 공유 MCP 카탈로그"
-description = "16개의 OmAgents skills와 15개의 고정 Superpowers skills, 네이티브 카탈로그의 온디맨드 로딩, 내장 Search Proxy와 로컬·원격 MCP 서버."
-link_text = "Skills 및 라우팅"
-link_url = "/topics/ko-skills/"
-
-[[extra.release_cards]]
-eyebrow = "백그라운드 작업"
-title = "네이티브 수명 주기 기반 영구 Job Board"
-description = "OpenCode, DSH, Pi는 호스트 네이티브 subagents를 유지하면서 범위 지정 artifact, 정직한 취소, 타입이 지정된 결과, 재시작 조정을 추가합니다."
-link_text = "백그라운드 작업과 Job Board"
-link_url = "/topics/ko-parallel-jobs/"
-
-[[extra.release_cards]]
-eyebrow = "리서치 및 인텔리전스"
-title = "적응형 Deep Research와 공유 LSP"
-description = "경계가 설정된 리서치 모드, lease 안전 dispatch, 결정론적 증거 감사, 미리보기 우선 편집을 제공하는 공유 LSP 엔진(안전한 변경은 Linux 전용)."
-link_text = "Deep Research"
-link_url = "/topics/ko-deep-research/"
+[extra.steward]
+name = "Steward"
+status = "설계 단계"
+kicker = "02 / 유지보수 플레인"
+title = "리포지토리에 지속적인 추진력을."
+description = "GitHub, Gitea, GitLab에서 명시적으로 허용된 리포지토리를 위해 설계된 자체 호스팅 단일 머신 유지보수 agent입니다. 샌드박스 Pi worker가 변경을 준비하고 신뢰된 Publisher가 모든 쓰기를 검증하며, 승인과 병합 권한은 사람이 유지합니다."
+status_note = "런타임은 아직 구현되지 않았습니다. 승인된 설계 사양, 구현 계획, runbooks를 지금 확인할 수 있습니다."
+providers = ["GitHub", "Gitea", "GitLab"]
+workflow_summary = ["샌드박스 Pi worker", "신뢰된 Publisher", "Draft PR/MR", "사람 검토"]
+overview_link_text = "Steward 개요 읽기"
+overview_link_url = "/topics/ko-steward/"
+design_link_text = "설계 사양"
+design_link_url = "https://github.com/omagents/steward/blob/main/docs/specs/2026-12-27-steward-design.md"
+plan_link_text = "구현 계획"
+plan_link_url = "https://github.com/omagents/steward/blob/main/docs/plans/2026-12-27-steward-implementation.md"
+runbooks_link_text = "Runbooks"
+runbooks_link_url = "https://github.com/omagents/steward/tree/main/docs/runbooks"
+repository_link_text = "Steward GitHub"
+repository_link_url = "https://github.com/omagents/steward"
 
 [extra.capabilities_intro]
-eyebrow = "기능"
+eyebrow = "OMAGENTS · 사용 가능"
 title = "실제 agent 작업을 위한 인프라"
-description = "OmAgents는 방법론 계층에 개입하지 않고 모든 호스트에 동일한 결정론적 기반을 제공합니다."
+description = "OmAgents는 방법론 계층에 개입하지 않고 모든 호스트에 동일한 결정론적 기반 요소를 제공합니다."
 
 [[extra.capabilities]]
 eyebrow = "Skills"
@@ -99,7 +103,7 @@ link_url = "/topics/ko-hosts/"
 [[extra.capabilities]]
 eyebrow = "병렬 실행"
 title = "검사할 수 있는 백그라운드 작업"
-description = "호스트 네이티브 subagents가 범위 지정 Job Board에 연결되어 취소 승인, 타입이 지정된 다중 작업 결과, 제한된 artifact 읽기, 재시작 복구를 제공합니다."
+description = "네이티브 subagents가 범위 지정 Job Board에 연결되어 취소 승인, 타입이 지정된 다중 작업 결과, 제한된 artifact 읽기, 재시작 복구를 제공합니다."
 highlights = ["/ps, parallel_status, cancel_task", "타입 결과 + 64 KiB 읽기"]
 icon = "jobs"
 link_text = "Job Board 가이드"
@@ -114,27 +118,71 @@ icon = "research"
 link_text = "Deep Research 가이드"
 link_url = "/topics/ko-deep-research/"
 
-[extra.why_intro]
-eyebrow = "OmAgents를 선택하는 이유"
-title = "두 번째 agent loop 없는 역량 확장"
-description = "기본은 네이티브, 중요한 곳은 결정론적, 상주 프롬프트는 작게."
+[extra.maintenance]
+eyebrow = "STEWARD · 설계 단계"
+title = "제동 장치를 내장한 유지보수 루프."
+description = "승인된 설계는 worker를 신뢰하지 않고 CI를 git 플랫폼에 유지하며 게시를 fail-closed로 처리합니다. 자동화는 변경을 준비하고 검토 준비 상태로 전환할 수 있지만 승인하거나 병합할 수는 없습니다."
+workflow_label = "설계된 워크플로"
 
-[[extra.why]]
-title = "기본은 네이티브"
-description = "호스트 도구, subagents, 인터페이스가 주도권을 유지합니다. OmAgents는 상태, skills, MCP, 가드레일을 추가하지만 두 번째 agent loop, 두 번째 router, 강제 방법론은 추가하지 않습니다."
+[[extra.steward_steps]]
+title = "승인"
+description = "검증된 리포지토리 writer 또는 maintainer가 구성된 label을 적용합니다. 작업 전에 승인과 콘텐츠 출처를 다시 확인하는 설계입니다."
 
-[[extra.why]]
-title = "중요한 곳은 결정론적으로"
-description = "코드가 상태, 예산, 리스, 검증, 타입이 지정된 결과, fail-closed 검사를 담당하고 모델은 의미, 서술, 리뷰 품질을 판단합니다."
+[[extra.steward_steps]]
+title = "샌드박스에서 작업"
+description = "Pi RPC worker가 SCM token, daemon 비밀, 실제 모델 자격 증명 없이 범위가 제한된 patch를 준비합니다."
 
-[[extra.why]]
-title = "프롬프트 부피 없이 역량 확장"
-description = "간결한 가이드 라우팅과 Board/상태 컨텍스트만 작게 유지합니다. 전체 skills와 대규모 MCP schemas는 온디맨드로 로드되며, 매 턴 내용은 캐시된 기록 접두사를 깨지 않습니다."
+[[extra.steward_steps]]
+title = "검증 후 Draft 게시"
+description = "daemon 측 Publisher가 새로 검증을 수행하고 Draft 변경 요청을 생성하거나 업데이트합니다."
 
-[extra.hosts_runtime]
-eyebrow = "런타임"
-title = "하나의 Core, 네 개의 명시적 호스트 통합"
-description = "호스트 패키지는 정렬된 Core 패키지에만 의존하며 다른 호스트에 의존하지 않습니다. 이미 사용하는 호스트를 선택하고 네이티브 워크플로를 유지하세요."
+[[extra.steward_steps]]
+title = "플랫폼 CI 관찰"
+description = "네이티브 플랫폼 CI는 외부에서 실행됩니다. 결과와 로그를 읽고 동일 브랜치에서 범위가 제한된 수정만 허용하는 설계입니다."
+
+[[extra.steward_steps]]
+title = "사람의 검토 및 병합"
+description = "최신 검사가 통과하고 ready validator가 승인하면 검토 준비 상태로 전환할 수 있습니다. 승인과 병합은 사람이 수행합니다."
+
+[[extra.steward_safeguards]]
+title = "신뢰되지 않은 worker, 신뢰된 Publisher"
+description = "worker는 신뢰되지 않은 patch를 준비하며, daemon 측 Publisher만 새로운 검증 후 push하거나 쓰기 API를 호출할 수 있습니다."
+
+[[extra.steward_safeguards]]
+title = "플랫폼 CI는 외부에 유지"
+description = "GitHub Actions, GitLab CI, Gitea Actions가 리포지토리 CI를 실행합니다. Steward는 CI를 통합하거나 실행하지 않습니다."
+
+[[extra.steward_safeguards]]
+title = "Fail-closed 게시"
+description = "불확실성, 오래된 head, 잘못된 diff, 누락된 로그 또는 사용할 수 없는 스캐너가 있으면 추측하지 않고 자동화를 중지합니다."
+
+[[extra.steward_safeguards]]
+title = "Draft 전용, 사람이 병합"
+description = "Steward는 승인하거나 병합하지 않습니다. 검사와 ready validator가 통과할 때까지 변경 요청은 Draft 상태로 유지됩니다."
+
+[extra.shared_intro]
+eyebrow = "공유 엔지니어링 원칙"
+title = "경계는 달라도 원칙은 같습니다."
+description = "두 개의 독립 코드베이스가 네이티브 워크플로, 검사 가능한 상태, 결정론적 guardrail을 공유합니다."
+
+[[extra.shared_principles]]
+title = "중요한 곳에서는 네이티브"
+description = "OmAgents는 호스트 도구와 인터페이스를 보존하며, Steward는 Pi와 git 플랫폼의 네이티브 변경 요청 및 CI 표면을 사용하도록 설계되었습니다."
+
+[[extra.shared_principles]]
+title = "검사 가능한 상태"
+description = "OmAgents는 지원되는 호스트에서 영구적이고 범위가 지정된 작업 상태를 제공하며, Steward는 work-key ticket, 멱등성, 복구를 사용하도록 설계되었습니다."
+
+[[extra.shared_principles]]
+title = "결정론적 guardrail"
+description = "코드가 예산, 검증, 상태 전환을 담당합니다. 불확실하거나 승인되지 않은 Steward 게시는 추측하지 않고 중지됩니다."
+
+[extra.ecosystem]
+eyebrow = "생태계"
+title = "사용 중인 호스트와 git 플랫폼을 그대로."
+description = "OmAgents는 네 가지 agent 호스트에서 사용할 수 있습니다. Steward는 리포지토리별 명시적 허용 목록과 외부 플랫폼 CI를 전제로 세 가지 provider API를 대상으로 설계되었습니다."
+hosts_title = "사용 가능한 호스트 통합"
+providers_title = "설계된 provider 통합 · 런타임 미구현"
 
 [[extra.hosts_runtime_cards]]
 title = "OpenCode"
@@ -152,48 +200,54 @@ description = "타입이 지정된 Host와 네이티브 React Web Client: 프로
 title = "Pi"
 description = "실제 pi 자식 세션, parent Session별 영구 Board, subagent_log, wait_for_jobs 조인, wake-on-idle, 조용한 시작, 선택적 파일 기록."
 
-[extra.hosts_runtime_cta]
-title = "호스트용 설치 프로그램으로 시작하세요"
-description = "정확한 명령, 버전 요구 사항, 업데이트 동작은 설치 가이드를 참조하세요."
-primary_text = "설치 가이드"
-primary_url = "/topics/ko-install/"
-secondary_text = "호스트 지원 매트릭스"
-secondary_url = "/topics/ko-hosts/"
+[[extra.provider_cards]]
+title = "GitHub"
+description = "Draft PR, 네이티브 Actions 검사와 로그, 신뢰된 리뷰, fail-closed 게시를 지원하도록 설계되었습니다. 런타임은 구현되지 않았습니다."
+
+[[extra.provider_cards]]
+title = "Gitea"
+description = "WIP/Draft PR 처리, 네이티브 상태 검사, 명시적 WIP 접두사, provider별 검증을 지원하도록 설계되었습니다. 런타임은 구현되지 않았습니다."
+
+[[extra.provider_cards]]
+title = "GitLab"
+description = "Draft MR, 네이티브 파이프라인, quick action 무력화, fail-closed 게시를 지원하도록 설계되었습니다. 런타임은 구현되지 않았습니다."
 
 [extra.documentation]
 eyebrow = "문서"
-title = "모든 호스트를 위한 운영 가이드"
-description = "설치, 호스트 차이, 기능, 리서치, LSP, Python, 보안, 릴리스 검사를 다룹니다."
+title = "다음 레이어 선택"
+description = "사용 가능한 호스트 통합으로 시작하거나 agent 역량을 살펴보거나 Steward의 승인된 설계와 운영 경계를 확인하세요."
 
 [[extra.documentation_cards]]
-title = "문서"
-description = "설치, 호스트, skills, MCP, 병렬 작업, Loop Engineering, Deep Research, LSP, Python, 보안, 개발의 모든 항목을 탐색하세요."
-button_text = "주제별 문서"
-button_url = "/topics/ko/"
-
-[[extra.documentation_cards]]
-title = "호스트와 설치"
-description = "OpenCode, Codex, DeepSeek Harness, Pi에 맞는 패키지를 선택하고 각 통합이 설치하는 내용을 확인하세요."
+title = "OmAgents 설치 및 호스트"
+description = "OpenCode, Codex, DeepSeek Harness, Pi에 적합한 패키지를 선택하고 각 통합이 무엇을 설치하는지 확인하세요."
 button_text = "설치 가이드"
 button_url = "/topics/ko-install/"
 
 [[extra.documentation_cards]]
-title = "Job Board와 MCP"
-description = "백그라운드 작업을 검사하고 안전하게 취소하며 범위 지정 artifact를 읽고, 내장 MCP 카탈로그와 Search Proxy 폴백을 이해합니다."
-button_text = "백그라운드 작업"
-button_url = "/topics/ko-parallel-jobs/"
+title = "Agent 역량 및 리서치"
+description = "Skills, MCP, 병렬 작업, Loop Engineering, Deep Research, LSP, Python 도구, 개발 가이드를 살펴보세요."
+button_text = "주제별 문서"
+button_url = "/topics/ko/"
 
 [[extra.documentation_cards]]
-title = "보안과 개발"
-description = "신뢰 경계, Linux 전용 안전 읽기와 변경, 릴리스에 사용하는 오프라인 검증 게이트를 검토하세요."
+title = "Steward 개요 및 승인된 설계"
+description = "운영 모델과 안전 경계를 읽고 정식 설계 사양, 구현 계획, runbooks, 리포지토리로 이동하세요."
+button_text = "Steward 살펴보기"
+button_url = "/topics/ko-steward/"
+
+[[extra.documentation_cards]]
+title = "보안 및 운영 경계"
+description = "신뢰 경계, Linux 전용 안전한 읽기와 변경, 릴리스에 사용되는 오프라인 검증 게이트를 확인하세요."
 button_text = "보안 가이드"
 button_url = "/topics/ko-security/"
 
 [extra.cta]
-title = "호스트를 확장할 준비가 되셨나요?"
-description = "OpenCode, Codex, DeepSeek Harness, Pi 패키지를 설치한 뒤 가이드와 GitHub 소스를 살펴보세요."
-primary_text = "설치 가이드"
+title = "지금 작업 중인 곳에서 시작하세요."
+description = "터미널의 agent를 확장하고, 리포지토리를 위해 설계된 유지보수 시스템을 살펴보거나, GitHub에서 두 프로젝트를 팔로우하세요."
+primary_text = "OmAgents 설치"
 primary_url = "/topics/ko-install/"
-secondary_text = "GitHub에서 보기"
-secondary_url = "https://github.com/omagents/omagents"
+secondary_text = "Steward 살펴보기"
+secondary_url = "/topics/ko-steward/"
+tertiary_text = "GitHub에서 두 프로젝트 보기"
+tertiary_url = "https://github.com/omagents"
 +++
