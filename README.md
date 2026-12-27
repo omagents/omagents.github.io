@@ -1,6 +1,6 @@
 # OmAgents Website
 
-Source for the [omagents.github.io](https://omagents.github.io) documentation website. The site is built with [Zola](https://www.getzola.org/) 0.23. Its dark homepage and documentation layout follow the same visual system as the OpenStor website, while remaining on Zola templates and Markdown content here. Search is built in CI with [Pagefind](https://pagefind.app/) using the extended binary for Chinese, Japanese, Korean, and Thai segmentation.
+Source for the [omagents.github.io](https://omagents.github.io) documentation website (`omagents/omagents.github.io`). The site is built with [Zola](https://www.getzola.org/) 0.23. Its dark homepage and documentation layout follow the same visual system as the OpenStor website, while remaining on Zola templates and Markdown content here. Search is built in CI with [Pagefind](https://pagefind.app/) using the extended binary for Chinese, Japanese, Korean, and Thai segmentation.
 
 This repository is the canonical home for user-facing OmAgents documentation across the project:
 

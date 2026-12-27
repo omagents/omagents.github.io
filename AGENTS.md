@@ -1,6 +1,6 @@
 # OmAgents Website Engineering Guide
 
-This repository hosts the user-facing documentation and public website for the OmAgents project.
+This repository (`omagents/omagents.github.io`) hosts the user-facing documentation and public website for the OmAgents project.
 
 ## Scope
 
