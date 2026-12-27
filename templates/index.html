@@ -118,15 +118,15 @@
     </div>
   </section>
 
-  <section class="home-section home-section-kubernetes">
+  <section class="home-section home-section-hosts">
     <div class="site-container">
       <div class="home-section-head">
-        <p class="eyebrow eyebrow-emerald">{{ section.extra.kubernetes.eyebrow }}</p>
-        <h2>{{ section.extra.kubernetes.title }}</h2>
-        <p class="home-section-lede">{{ section.extra.kubernetes.description }}</p>
+        <p class="eyebrow eyebrow-emerald">{{ section.extra.hosts_runtime.eyebrow }}</p>
+        <h2>{{ section.extra.hosts_runtime.title }}</h2>
+        <p class="home-section-lede">{{ section.extra.hosts_runtime.description }}</p>
       </div>
       <div class="home-grid home-grid-4">
-        {% for item in section.extra.kubernetes_cards %}
+        {% for item in section.extra.hosts_runtime_cards %}
         <article class="home-card home-card-emerald-border">
           <p class="eyebrow eyebrow-emerald">{{ item.title }}</p>
           <p>{{ item.description }}</p>
@@ -135,12 +135,12 @@
       </div>
       <div class="home-cta-banner home-cta-banner-emerald">
         <div>
-          <h3>{{ section.extra.kubernetes_cta.title }}</h3>
-          <p>{{ section.extra.kubernetes_cta.description }}</p>
+          <h3>{{ section.extra.hosts_runtime_cta.title }}</h3>
+          <p>{{ section.extra.hosts_runtime_cta.description }}</p>
         </div>
         <div class="home-actions">
-          <a class="btn btn-emerald" href="{{ section.extra.kubernetes_cta.primary_url }}">{{ section.extra.kubernetes_cta.primary_text }}</a>
-          <a class="btn btn-emerald-outline" href="{{ section.extra.kubernetes_cta.secondary_url }}">{{ section.extra.kubernetes_cta.secondary_text }}</a>
+          <a class="btn btn-emerald" href="{{ section.extra.hosts_runtime_cta.primary_url }}">{{ section.extra.hosts_runtime_cta.primary_text }}</a>
+          <a class="btn btn-emerald-outline" href="{{ section.extra.hosts_runtime_cta.secondary_url }}">{{ section.extra.hosts_runtime_cta.secondary_text }}</a>
         </div>
       </div>
     </div>

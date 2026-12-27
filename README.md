@@ -63,7 +63,7 @@ If a check was not run, report it as "not verified", never as "passed".
 
 ## Deployment
 
-Every push to `main` builds the site and deploys it to GitHub Pages with the custom domain `omagents.github.io`. Pull requests run the build and checks without deploying.
+Every push to `main` builds the site and deploys it to GitHub Pages at `omagents.github.io`. Pull requests run the build and checks without deploying.
 
 ## License and provenance
 

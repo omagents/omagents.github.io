@@ -21,7 +21,7 @@ OmAgents의 OpenCode 플러그인은 OpenCode의 플러그인 업데이트 규�
   { "plugins": ["@omagents/omagents@latest"] }
   ```
 
-  `@omagents/omagents@^0.17`과 같은 버전 범위는 범위 내에서만 이동합니다. 항목을 편집한 후 OpenCode를 다시 시작하세요.
+  `@omagents/omagents@^0.27`과 같은 버전 범위는 범위 내에서만 이동합니다. 항목을 편집한 후 OpenCode를 다시 시작하세요.
 
 - Codex, DSH, Pi는 각 설치 프로그램을 재실행하여 업데이트합니다: `npx @omagents/omagents-codex`는 복사된 Search Proxy와 provider/자격 증명 스냅샷을 새로 고치고, `dsh plugin --profile web add @omagents/omagents-dsh`는 DSH 번들 행을 새로 고치며, `npx @omagents/omagents-pi`는 `~/.pi/agent/settings.json`의 Pi 패키지 항목을 새로 고칩니다.
 

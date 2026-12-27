@@ -21,7 +21,7 @@ OmAgents'ın OpenCode eklentisi OpenCode'un eklenti güncelleme kurallarını iz
   { "plugins": ["@omagents/omagents@latest"] }
   ```
 
-  `@omagents/omagents@^0.17` gibi bir sürüm aralığı yalnızca aralık içindeki sürümlere geçer. Girdiyi düzenledikten sonra OpenCode'u yeniden başlatın.
+  `@omagents/omagents@^0.27` gibi bir sürüm aralığı yalnızca aralık içindeki sürümlere geçer. Girdiyi düzenledikten sonra OpenCode'u yeniden başlatın.
 
 - Codex, DSH ve Pi, kendi yükleyicilerini yeniden çalıştırarak güncellenir: `npx @omagents/omagents-codex` kopyalanan Search Proxy'yi ve sağlayıcı/kimlik bilgisi anlık görüntüsünü tazeler, `dsh plugin --profile web add @omagents/omagents-dsh` DSH paket satırını tazeler ve `npx @omagents/omagents-pi` ise `~/.pi/agent/settings.json` içindeki Pi paket girdisini tazeler.
 

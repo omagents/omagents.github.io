@@ -3,7 +3,7 @@ title = "Loop Engineering"
 description = "공유 Loop Engineering 인프라: 대규모 캠페인을 위한 영구 큐, 예산, 재시도, 구조화된 실패, 증거 기반 완료, fail-closed 검증."
 +++
 
-Loop Engineering은 31개 카탈로그 skills 중 하나가 아니라 공유 인프라입니다. `packages/core/skills/_shared/scripts/loop_engine.py`의 공유 엔진이 Deep Research와 선택적 대규모 캠페인 계획에 영구 큐, 재시도, 예산, 검증을 제공합니다. 작고 범위가 명확한 작업은 직접 수행합니다.
+Loop Engineering은 31개 카탈로그 skills 중 하나가 아니라 공유 인프라입니다. `packages/core/skills/_shared/scripts/loop_engine.py`의 공유 엔진이 [Deep Research](/topics/ko-deep-research/)와 선택적 대규모 캠페인 계획에 영구 큐, 재시도, 예산, 검증을 제공합니다. 작고 범위가 명확한 작업은 직접 수행합니다.
 
 ## 큐와 캠페인
 

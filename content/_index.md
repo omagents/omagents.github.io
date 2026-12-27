@@ -1,5 +1,6 @@
 +++
 title = "OmAgents"
+description = "OmAgents extends OpenCode, Codex, DeepSeek Harness, and Pi with 31 skills, MCP integrations, durable background jobs, Loop Engineering, adaptive Deep Research, and shared LSP."
 template = "index.html"
 [extra]
 body_class = "homepage"
@@ -40,7 +41,7 @@ dsh plugin --profile web add @omagents/omagents-dsh
 
 # Pi
 npx @omagents/omagents-pi'''
-endpoint_note = "Node.js ^24.22.3 || >=26.13.1 · Python 3.11+ on PATH for Python-backed skills"
+endpoint_note = "Node.js ^24.22.3 || >=26.13.1 (DSH) · Python 3.11+ on PATH for Python-backed skills"
 link_text = "Installation guide"
 link_url = "/topics/install/"
 
@@ -80,7 +81,7 @@ description = "OmAgents stays out of the methodology layer and gives every host 
 [[extra.capabilities]]
 eyebrow = "Skills"
 title = "31 language-neutral skills"
-description = "OmAgents and Superpowers skills share one catalog on all five host targets, with compact guided routing and on-demand bodies."
+description = "OmAgents and Superpowers skills share one catalog across all four hosts (including OpenCode 1.x and 2.x), with compact guided routing and on-demand bodies."
 highlights = ["16 OmAgents + 15 Superpowers", "Language-neutral routing"]
 icon = "skills"
 link_text = "Read the skills guide"
@@ -130,28 +131,28 @@ description = "Code owns state, budgets, leases, validation, typed results, and 
 title = "Capability without prompt sprawl"
 description = "Compact guided routing and Board/state context stay small. Full skills and large MCP schemas load on demand, and per-turn content avoids invalidating the cached history prefix."
 
-[extra.kubernetes]
+[extra.hosts_runtime]
 eyebrow = "Runtime"
 title = "One Core, four explicit host integrations"
 description = "Host packages depend only on the aligned Core package, never on another host. Choose the host you already use and keep its native workflow."
 
-[[extra.kubernetes_cards]]
+[[extra.hosts_runtime_cards]]
 title = "OpenCode"
 description = "Dual V1/V2 plugin entry, native background task and subagent interception, /ps, Board tools, and a self-repo dedup guard. OpenCode 1.x support is frozen through 2027-05-01."
 
-[[extra.kubernetes_cards]]
+[[extra.hosts_runtime_cards]]
 title = "Codex"
 description = "Standalone installer generates skills, MCP configuration, hooks, and the optional LSP server copy. Native Codex subagents remain untouched."
 
-[[extra.kubernetes_cards]]
+[[extra.hosts_runtime_cards]]
 title = "DeepSeek Harness"
 description = "Typed Host and native React Web Client: process-local Board, authorized Remote watch stream, on-demand MCP loading, lazy native skill providers, and /ps."
 
-[[extra.kubernetes_cards]]
+[[extra.hosts_runtime_cards]]
 title = "Pi"
 description = "Real pi child sessions with a persistent per-parent Session Board, subagent_log, wait_for_jobs joins, wake-on-idle, quiet startup, and opt-in file history."
 
-[extra.kubernetes_cta]
+[extra.hosts_runtime_cta]
 title = "Start with the installer for your host"
 description = "Read the installation guide for exact commands, version requirements, and updating behavior."
 primary_text = "Installation guide"
@@ -166,7 +167,7 @@ description = "Guides cover installation, host differences, capabilities, resear
 
 [[extra.documentation_cards]]
 title = "Documentation"
-description = "Browse every topic: installation, hosts, skills, MCP, parallel jobs, Deep Research, LSP, Python, security, and development."
+description = "Browse every topic: installation, hosts, skills, MCP, parallel jobs, Loop Engineering, Deep Research, LSP, Python, security, and development."
 button_text = "Documentation by topic"
 button_url = "/topics/"
 

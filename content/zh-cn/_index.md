@@ -1,5 +1,6 @@
 +++
 title = "OmAgents"
+description = "OmAgents 为 OpenCode、Codex、DeepSeek Harness 与 Pi 扩展 31 个 skills、MCP 集成、持久后台任务、循环工程、自适应 Deep Research 与共享 LSP。"
 template = "index.html"
 [extra]
 body_class = "homepage"
@@ -40,7 +41,7 @@ dsh plugin --profile web add @omagents/omagents-dsh
 
 # Pi
 npx @omagents/omagents-pi'''
-endpoint_note = "Node.js ^24.22.3 || >=26.13.1 · Python 驱动的 skills 需要 PATH 中有 Python 3.11+"
+endpoint_note = "Node.js ^24.22.3 || >=26.13.1（DSH）· Python 驱动的 skills 需要 PATH 中有 Python 3.11+"
 link_text = "安装指南"
 link_url = "/topics/zh-cn-install/"
 
@@ -80,7 +81,7 @@ description = "OmAgents 不定义方法论，而是为每个宿主提供相同�
 [[extra.capabilities]]
 eyebrow = "Skills"
 title = "31 个语言中立的 skills"
-description = "OmAgents 与 Superpowers skills 在五种宿主目标上共享同一目录，保留紧凑引导路由并按需加载完整正文。"
+description = "OmAgents 与 Superpowers skills 在全部四个宿主（含 OpenCode 1.x 与 2.x）上共享同一目录，保留紧凑引导路由并按需加载完整正文。"
 highlights = ["16 个 OmAgents + 15 个 Superpowers", "语言中立路由"]
 icon = "skills"
 link_text = "阅读 Skills 指南"
@@ -130,28 +131,28 @@ description = "代码负责状态、预算、租约、验证、类型化结果�
 title = "能力扩展，不让提示词膨胀"
 description = "紧凑的引导路由与 Board/状态上下文保持精简。完整 skills 与大型 MCP schemas 按需加载，每轮内容也不会破坏已缓存的历史前缀。"
 
-[extra.kubernetes]
+[extra.hosts_runtime]
 eyebrow = "运行时"
 title = "一个 Core，四个明确的宿主集成"
 description = "宿主软件包只依赖统一版本的 Core 包，互不依赖。选择你正在使用的宿主，保留其原生工作流。"
 
-[[extra.kubernetes_cards]]
+[[extra.hosts_runtime_cards]]
 title = "OpenCode"
 description = "双 V1/V2 plugin 入口、原生后台 task 与 subagent 拦截、/ps、Board 工具和自仓库去重守卫。OpenCode 1.x 支持冻结至 2027-05-01。"
 
-[[extra.kubernetes_cards]]
+[[extra.hosts_runtime_cards]]
 title = "Codex"
 description = "独立安装器生成 skills、MCP 配置、hooks 及可选的 LSP server 副本。Codex 原生 subagents 保持不变。"
 
-[[extra.kubernetes_cards]]
+[[extra.hosts_runtime_cards]]
 title = "DeepSeek Harness"
 description = "类型化 Host 与原生 React Web Client：进程内 Board、经授权的 Remote watch 流、按需 MCP 加载、惰性原生 skill providers 和 /ps。"
 
-[[extra.kubernetes_cards]]
+[[extra.hosts_runtime_cards]]
 title = "Pi"
 description = "真实 pi 子会话、按 parent Session 持久化的 Board、subagent_log、wait_for_jobs join、wake-on-idle、静默启动，以及可选的文件历史。"
 
-[extra.kubernetes_cta]
+[extra.hosts_runtime_cta]
 title = "从对应宿主的安装器开始"
 description = "阅读安装指南，了解准确命令、版本要求与更新行为。"
 primary_text = "安装指南"
@@ -166,7 +167,7 @@ description = "指南覆盖安装、宿主差异、核心能力、研究、LSP�
 
 [[extra.documentation_cards]]
 title = "文档"
-description = "浏览全部主题：安装、宿主、skills、MCP、并行任务、Deep Research、LSP、Python、安全与开发。"
+description = "浏览全部主题：安装、宿主、skills、MCP、并行任务、循环工程、Deep Research、LSP、Python、安全与开发。"
 button_text = "按主题浏览文档"
 button_url = "/topics/zh-cn/"
 

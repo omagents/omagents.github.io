@@ -1,11 +1,11 @@
 +++
 title = "Security and trust boundaries"
-description = "Reporting policy, host trust boundaries, scoped authorization, fail-closed trusted reads, and container or credential precautions."
+description = "Reporting policy, host trust boundaries, scoped authorization, fail-closed trusted reads, and platform, child-environment, and credential rules."
 +++
 
 ## Supported versions and reporting
 
-Supported release lines and the disclosure process are maintained in [SECURITY.md](https://github.com/omagents/omagents/blob/main/SECURITY.md). Do not open a public GitHub issue for a vulnerability. Report it privately through GitHub Security Advisories or security@omagents.dev with a description, reproduction steps, affected versions, impact, and any suggested fix.
+Supported release lines and the disclosure process are maintained in [SECURITY.md](https://github.com/omagents/omagents/blob/main/SECURITY.md). Do not open a public GitHub issue for a vulnerability. Report it privately through GitHub Security Advisories or [security@omagents.dev](mailto:security@omagents.dev) with a description, reproduction steps, affected versions, impact, and any suggested fix.
 
 ## Trust boundaries and authorization
 
@@ -15,6 +15,6 @@ User-defined MCP configuration and higher-priority user or trusted-project skill
 
 ## Platform and credential rules
 
-Trusted research reads that pin evidence through descriptor-relative ancestor reads and LSP secure document reads or mutation are Linux-only (`/proc/self/fd`). On macOS and Windows those operations return `unsupported` instead of falling back to pathname checks. Child environments are built from an allowlist that rejects loader and interpreter injection variables. Codex snapshots provider and credential configuration at install time and stores secret-bearing plugin files with private POSIX modes (`0700` directories, `0600` files) where the platform supports them.
+Trusted [Deep Research](/topics/deep-research/) reads that pin evidence through descriptor-relative ancestor reads and [LSP](/topics/lsp/) secure document reads or mutation are Linux-only (`/proc/self/fd`). On macOS and Windows those operations return `unsupported` instead of falling back to pathname checks. Child environments are built from an allowlist that rejects loader and interpreter injection variables. Codex snapshots provider and credential configuration at install time and stores secret-bearing plugin files with private POSIX modes (`0700` directories, `0600` files) where the platform supports them.
 
 Report security issues privately and follow responsible disclosure. Never weaken a fail-closed contract to clear a test or audit finding.

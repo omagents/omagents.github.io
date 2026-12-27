@@ -6,10 +6,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     setUpInstance('default');
 
-    // Not compact, so the button has a visible "Search" label, not only an icon. Pagefind's default
-    // label is its lowercase "search" keyboard hint.
+    // Use the localized search label from the header container (from _data/nav.yml).
     const trigger = document.createElement('pagefind-modal-trigger');
-    trigger.setAttribute('placeholder', 'Search');
+    trigger.setAttribute('placeholder', slot.dataset.searchLabel || 'Search');
     keepScrollPositionOnClose(trigger);
     slot.append(trigger);
     // The modal goes on <body>, inside the nav it would be hidden while the mobile menu is closed.
@@ -30,9 +29,6 @@ function setUpInstance(name) {
         // Values based on git-scm.com's Pagefind setup.
         ranking: {
             pageLength: 0.1, termFrequency: 0.1, termSaturation: 2, termSimilarity: 9,
-            // Boost pages whose keywords in _data/search.toml match the search. Pagefind boosts
-            // title matches by 5 by default.
-            metaWeights: { keywords: 10 },
         },
     });
     const instance = window.PagefindComponents.getInstanceManager().getInstance(name);
@@ -41,21 +37,6 @@ function setUpInstance(name) {
     return instance;
 }
 
-// Pushes each search to Google Tag Manager's data layer as a "search" event: the query
-// (search_term), how many results match it (search_results, 0 for a miss), and where it was
-// searched (search_location, "modal" or "page"). Pagefind's results come after <pagefind-input>'s
-// debounce, so this counts searches once typing pauses rather than every key, and the same query
-// isn't counted twice in a row.
-//
-// Pagefind matches loosely, so even a made-up word returns a few results, scoring about 0.001.
-// Only results scoring at least MIN_MATCH_SCORE count as matches. Real searches, typos included,
-// score 2 or more, so a search whose results all score below it is a miss.
-//
-// The site loads Google Analytics through the Linux Foundation's Tag Manager container, so the
-// event only reaches Analytics through a Custom Event trigger for "search" and a GA4 event tag set
-// up there. Analytics runs only if the visitor's consent allows it, through the site's consent
-// manager. Queries that look like an email address aren't sent, since search boxes sometimes get
-// personal details pasted into them.
 // The search page, templates/search.html. /search/?q=<query> searches for <query>, and q follows
 // what's typed, so the address can be shared. Pagefind's search event comes after <pagefind-input>
 // stops for its debounce, so the address changes once typing pauses, not on every key.
@@ -96,8 +77,7 @@ function addBreadcrumbsToResults(instance) {
 //
 // The Component UI has no public hook for changing results, so this wraps the search function of
 // its private Pagefind instance, which exists once the instance has loaded. A Pagefind upgrade can
-// rename __load__ or __pagefind__. build/check-search-ranking.py fails if it does: without __load__
-// the site has no search button, and without __pagefind__ exact titles stop going first.
+// rename __load__ or __pagefind__; verify modal search and exact title ranking after upgrading.
 function putExactTitleMatchesFirst(instance) {
     const load = instance.__load__.bind(instance);
     instance.__load__ = async function() {
@@ -112,7 +92,7 @@ function putExactTitleMatchesFirst(instance) {
             const term = typedTerm?.replace(/-/g, ' ');
             if (!term) return search(typedTerm, options);
             const exactTitle = term.trim().toLowerCase().replace(/\s+/g, ' ');
-            // Titles keep their hyphens, such as CLIENT NO-EVICT, so match the title as typed too.
+            // Titles may keep hyphens (for example, deep-research), so match the title as typed too.
             const typedTitle = typedTerm.trim().toLowerCase().replace(/\s+/g, ' ');
             // With no term, a search returns every page the filter matches.
             const searchTitles = function(titles) {

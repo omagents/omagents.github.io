@@ -5,7 +5,7 @@ description = "Depo yapısı, derleme ve test komutları, çevrimdışı cache v
 
 ## Geliştirme
 
-Depo; `packages/core`, `packages/opencode`, `packages/codex`, `packages/dsh` ve `packages/pi` paketlerini içeren özel bir npm-workspaces köküdür. Depodaki `.opencode/plugins/index.js` yalnızca bir geliştirme yeniden dışa aktarımıdır; ürün kodu paketlerin içinde yer alır. Derin araştırma şablonları `packages/core/skills/deep-research/templates/` altında kalır.
+[`omagents/omagents`](https://github.com/omagents/omagents) deposu; `packages/core`, `packages/opencode`, `packages/codex`, `packages/dsh` ve `packages/pi` paketlerini içeren özel bir npm-workspaces köküdür. Depodaki `.opencode/plugins/index.js` yalnızca bir geliştirme yeniden dışa aktarımıdır; ürün kodu paketlerin içinde yer alır. Derin araştırma şablonları `packages/core/skills/deep-research/templates/` altında kalır.
 
 ```bash
 # Tüm kök ve çalışma alanı testleri

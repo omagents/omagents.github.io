@@ -1,6 +1,7 @@
 {%- block head -%}{%- endblock -%}
 {%- set name_prefix = "OmAgents" %}
 {%- if frontmatter_title is defined and frontmatter_title %}{% set page_name = frontmatter_title %}{% set name_prefix = "OmAgents Documentation" %}
+{%- elif custom_title is defined and custom_title %}{% set page_name = custom_title %}
 {%- elif page is defined and page.title %}{% set page_name = page.title %}
 {%- elif section is defined and section.title %}{% set page_name = section.title %}
 {%- else %}{% set page_name = "" %}{% endif -%}
@@ -40,6 +41,11 @@
   {%- if page is defined and page.extra?.sectionid -%} id="{{ page.extra.sectionid }}"{%- endif -%}
   {% if page is defined and page.extra?.body_class %} class="{{ page.extra.body_class }}"{% endif %}
   {% if section is defined and section.extra?.body_class %} class="{{ section.extra.body_class }}"{% endif %}
+  data-copy-label="{{ ui.copy }}"
+  data-copied-label="{{ ui.copied }}"
+  data-copy-aria="{{ ui.copy_code }}"
+  data-copied-status="{{ ui.copied_status }}"
+  data-copy-failed="{{ ui.copy_failed }}"
   >
   <div id="lang-banner" class="lang-banner" hidden></div>
   <header class="site-header">
@@ -60,6 +66,26 @@
             <div class="site-nav-panel">
               {%- for section in nav.sections %}
                 {%- if section.id == "get-started" or section.id == "capabilities" %}
+                  {%- set group_title = section.titles | get(key=current_lang, default=section.titles | get(key="en")) %}
+              <p class="site-nav-group-label">{{ group_title }}</p>
+                  {%- for topic in section.topics %}
+                    {%- set topic_slug = topic | get(key=current_lang, default=topic.en) %}
+                    {%- set topic_page = get_page(path="topics/" ~ topic_slug ~ ".md") %}
+              <a href="{{ topic_page.path }}">{{ topic_page.title }}</a>
+                  {%- endfor %}
+                {%- endif %}
+              {%- endfor %}
+            </div>
+          </details>
+
+          <details class="site-nav-dropdown">
+            <summary class="site-nav-link">
+              {{ ui.research }}
+              <svg class="site-nav-caret" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
+            </summary>
+            <div class="site-nav-panel">
+              {%- for section in nav.sections %}
+                {%- if section.id == "intelligence" %}
                   {%- for topic in section.topics %}
                     {%- set topic_slug = topic | get(key=current_lang, default=topic.en) %}
                     {%- set topic_page = get_page(path="topics/" ~ topic_slug ~ ".md") %}
@@ -77,7 +103,7 @@
             </summary>
             <div class="site-nav-panel">
               {%- for section in nav.sections %}
-                {%- if section.id == "intelligence" or section.id == "operations" %}
+                {%- if section.id == "operations" %}
                   {%- for topic in section.topics %}
                     {%- set topic_slug = topic | get(key=current_lang, default=topic.en) %}
                     {%- set topic_page = get_page(path="topics/" ~ topic_slug ~ ".md") %}
@@ -88,11 +114,11 @@
             </div>
           </details>
 
-          <a class="site-nav-link" href="https://github.com/omagents/omagents/releases" target="_blank" rel="noopener noreferrer">{{ ui.download }}</a>
+          <a class="site-nav-link" href="https://github.com/omagents/omagents/releases" target="_blank" rel="noopener noreferrer">{{ ui.releases }}</a>
         </div>
 
         <div class="site-nav-actions">
-          <div id="site-search"></div>
+          <div id="site-search" data-search-label="{{ ui.search }}"></div>
           {% include "includes/search-modal.html" %}
           <details class="lang-switch">
             <summary aria-label="{{ ui.switch_language }}">
@@ -148,8 +174,8 @@
             <p class="site-footer-heading">{{ ui.footer_project }}</p>
             <a href="{{ config.extra.github_org }}" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://github.com/omagents/omagents" target="_blank" rel="noopener noreferrer">OmAgents</a>
-            <a href="https://github.com/omagents/omagents.github.io" target="_blank" rel="noopener noreferrer">Website</a>
-            <a href="https://github.com/omagents/omagents/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+            <a href="https://github.com/omagents/omagents.github.io" target="_blank" rel="noopener noreferrer">{{ ui.footer_website }}</a>
+            <a href="https://github.com/omagents/omagents/releases" target="_blank" rel="noopener noreferrer">{{ ui.footer_releases }}</a>
           </div>
         </div>
       </div>

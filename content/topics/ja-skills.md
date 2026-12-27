@@ -9,9 +9,9 @@ description = "共有31 skillsカタログ、言語中立の説明、ホスト�
 
 [ルーティングと証拠のガイド](https://github.com/omagents/omagents/blob/main/docs/skill-routing.md)では、構造的なOffice編集（`officecli`）と明示的なPythonワークフローまたは未対応の評価（`agents-python-tools`）、読み取り専用auditとrefactoring/deletion/cleanup、要件探索とplanning/execution、review依頼と受領済みfeedback、release gateとcompletion check、コードdebuggingとSuperpowers session diagnosisを区別します。
 
-静的corpus検証は宣言を確認するもので、モデル動作の証拠ではありません。live observationにはfresh session、実際のskill-load event、active path/hashの証拠が必要です。元の事象は再現されなかったため、因果的なルーティング改善は主張しません。Piのshadow warningはCoreコピーがinactiveであることを示すだけで、優先されたuserコピーがmissingまたはstaleという意味ではなく、user skillの変更を許可するものでもありません。
+静的corpus検証は宣言を確認するもので、モデル動作の証拠ではなく、それ自体で因果的なルーティング改善を証明するものではありません。live observationにはfresh session、実際のskill-load event、active path/hashの証拠が必要です（証拠基準と事象の記録は上記のルーティングと証拠のガイドを参照してください）。Piのshadow warningはCoreコピーがinactiveであることを示すだけで、優先されたuserコピーがmissingまたはstaleという意味ではなく、user skillの変更を許可するものでもありません。
 
-## SkillsとMCP Servers
+## 組み込み Skills と診断
 
 16個のOmAgents skillsは次のとおりです。
 
@@ -21,15 +21,4 @@ description = "共有31 skillsカタログ、言語中立の説明、ホスト�
 
 Superpowersはさらに15個のプロセスskillsを提供します。Coreは`opencode-v1`、`opencode-v2`、`codex`、`dsh`、`pi`向けに共有skillsをレンダリングし、制御フローが異なる場合は完全なホスト別overrideを使用します。Superpowers skillsでは、`docs/superpowers`をルートとするドキュメントパスをすべて`docs`をルートとするパスにレンダリングし、後続のディレクトリ（例：`docs/specs/`や`docs/plans/`）を保持します。レンダリングされたすべてのSuperpowers skillにはドキュメントパスに関する注意書きも付きます。フラット化以前の移行対象外ディレクトリツリーは読み取り専用の履歴として扱われ、新しいドキュメントは必ずフラット化後の`docs/`パスに保存されます。既存のドキュメントが自動的に移行・移動・削除されることはありません。OpenCode V2、DSH、Piは、いずれも`background`引数を付けないネイティブ`subagent`セマンティクスを使用します。
 
-<!-- prettier-ignore -->
-| MCP                   | 種類                                          | 動作                                                                                                           |
-| :-------------------- | :-------------------------------------------- | :------------------------------------------------------------------------------------------------------------- |
-| `agentmemory`         | ローカル                                      | Session memoryとaudit                                                                                          |
-| `codegraph`           | ローカル                                      | コードベースsymbol graphと探索                                                                                 |
-| `context7`            | ローカル                                      | `@upstash/context7-mcp`によるドキュメント検索                                                                  |
-| `websearch`           | `auto`ではローカル、明示的な`exa`ではリモート | 自動`Exa → Keenable → You.com` Proxy、または匿名/`EXA_API_KEY`認証の直接ホスト型Exa MCP                        |
-| `keenable` | リモート                                      | `keenable` provider選択時はキー付きプライベートMCPまたはキー不要の公開エンドポイントを利用                     |
-| `youdotcom`           | リモート                                      | `youcom` provider選択時はキー付き`https://api.you.com/mcp`またはキー不要の`https://api.you.com/mcp/free`を利用 |
-| `github` / `grep_app` | リモート                                      | tokenがある場合はGitHub Copilot MCP、ない場合は`mcp.grep.app`で公開コード検索                                  |
-
-ユーザー定義のMCP設定は組み込み登録より優先されます。
+組み込みMCPサーバーカタログ（`agentmemory`、`codegraph`、`context7`、`websearch`、`keenable`、`youdotcom`、`github`/`grep_app`）、Search Proxyのフェイルオーバー、オプションのproviderキーについては[MCP サーバーと検索](/topics/ja-mcp/)を参照してください。ユーザー定義のMCP設定は組み込み登録より優先されます。

@@ -1,6 +1,6 @@
 +++
-title = "OmAgents Belgeleri"
-description = "Kurulum, host'lar, 31 beceri, MCP sunucuları, kalıcı arka plan işleri, Derin Araştırma, LSP, Python ortamları, güvenlik ve geliştirme için işletim kılavuzları."
+title = "Belgeler"
+description = "Kurulum, host'lar, 31 beceri, MCP sunucuları, kalıcı arka plan işleri, Loop Engineering, Derin Araştırma, LSP, Python ortamları, güvenlik ve geliştirme için işletim kılavuzları."
 template = "docs.html"
 [extra]
 breadcrumb = "Belgeler"

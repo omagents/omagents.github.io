@@ -5,7 +5,7 @@ description = "Repository layout, build and test commands, offline cache and pac
 
 ## Development
 
-The repository is a private npm-workspaces root containing `packages/core`, `packages/opencode`, `packages/codex`, `packages/dsh`, and `packages/pi`. The repository `.opencode/plugins/index.js` is only a development re-export; product code lives in the packages. Deep-research templates remain under `packages/core/skills/deep-research/templates/`.
+The [`omagents/omagents`](https://github.com/omagents/omagents) repository is a private npm-workspaces root containing `packages/core`, `packages/opencode`, `packages/codex`, `packages/dsh`, and `packages/pi`. The repository's `.opencode/plugins/index.js` is only a development re-export; product code lives in the packages. Deep-research templates remain under `packages/core/skills/deep-research/templates/`.
 
 ```bash
 # All root and workspace tests

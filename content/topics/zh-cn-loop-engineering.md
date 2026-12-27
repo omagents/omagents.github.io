@@ -3,7 +3,7 @@ title = "循环工程（Loop Engineering）"
 description = "共享 Loop Engineering 基础设施：为大型任务活动提供持久队列、预算、重试、结构化失败、证据绑定完成与 fail-closed 验证。"
 +++
 
-循环工程（Loop Engineering）是共享基础设施，不是 31 个目录 skills 之一。位于 `packages/core/skills/_shared/scripts/loop_engine.py` 的共享引擎为 Deep Research 和可选的大型任务活动计划提供持久队列、重试、预算与验证；小型或有界任务保持直接执行。
+循环工程（Loop Engineering）是共享基础设施，不是 31 个目录 skills 之一。位于 `packages/core/skills/_shared/scripts/loop_engine.py` 的共享引擎为 [Deep Research](/topics/zh-cn-deep-research/) 和可选的大型任务活动计划提供持久队列、重试、预算与验证；小型或有界任务保持直接执行。
 
 ## 队列与任务活动
 

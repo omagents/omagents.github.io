@@ -861,10 +861,15 @@
   }
 }
 
-// Keep Chinese headings from looking too tightly tracked.
-[lang^="zh"] .docs-page-title,
-[lang^="zh"] .docs-prose h2,
-[lang^="zh"] .docs-prose h3,
-[lang^="zh"] .docs-index-hero h1 {
-  letter-spacing: 0;
+// Keep CJK headings from looking too tightly tracked.
+:is([lang^="zh"], [lang^="ja"], [lang^="ko"]) {
+  .docs-page-title,
+  .docs-prose h2,
+  .docs-prose h3,
+  .docs-index-hero h1,
+  .home-hero-title,
+  .home-hero-subtitle,
+  .home-section-head h2 {
+    letter-spacing: 0;
+  }
 }

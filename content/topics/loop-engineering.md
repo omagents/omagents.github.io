@@ -3,7 +3,7 @@ title = "Loop Engineering"
 description = "Shared Loop Engineering infrastructure: durable queues, budgets, retries, structured failures, evidence-bound completion, and fail-closed verification for large campaigns."
 +++
 
-Loop Engineering is shared infrastructure, not one of the 31 catalog skills. The shared engine at `packages/core/skills/_shared/scripts/loop_engine.py` supplies durable queues, retries, budgets, and verification to Deep Research and to optional large campaign plans; small or bounded tasks stay direct.
+Loop Engineering is shared infrastructure, not one of the 31 catalog skills. The shared engine at `packages/core/skills/_shared/scripts/loop_engine.py` supplies durable queues, retries, budgets, and verification to [Deep Research](/topics/deep-research/) and to optional large campaign plans; small or bounded tasks stay direct.
 
 ## Queues and campaigns
 

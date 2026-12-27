@@ -1,5 +1,6 @@
 +++
 title = "OmAgents"
+description = "OmAgents는 OpenCode, Codex, DeepSeek Harness, Pi를 31개 skills, MCP 통합, 영구 백그라운드 작업, Loop Engineering, 적응형 Deep Research, 공유 LSP로 확장합니다."
 template = "index.html"
 [extra]
 body_class = "homepage"
@@ -40,7 +41,7 @@ dsh plugin --profile web add @omagents/omagents-dsh
 
 # Pi
 npx @omagents/omagents-pi'''
-endpoint_note = "Node.js ^24.22.3 || >=26.13.1 · Python 기반 skills에는 PATH에 Python 3.11+ 필요"
+endpoint_note = "Node.js ^24.22.3 || >=26.13.1(DSH) · Python 기반 skills에는 PATH에 Python 3.11+ 필요"
 link_text = "설치 가이드"
 link_url = "/topics/ko-install/"
 
@@ -80,7 +81,7 @@ description = "OmAgents는 방법론 계층에 개입하지 않고 모든 호스
 [[extra.capabilities]]
 eyebrow = "Skills"
 title = "31개 언어 중립적 skills"
-description = "OmAgents와 Superpowers skills는 다섯 호스트 대상에서 하나의 카탈로그를 공유하며, 간결한 가이드 라우팅과 온디맨드 본문을 제공합니다."
+description = "OmAgents와 Superpowers skills는 네 호스트 전체(OpenCode 1.x/2.x 포함)에서 하나의 카탈로그를 공유하며, 간결한 가이드 라우팅과 온디맨드 본문을 제공합니다."
 highlights = ["OmAgents 16 + Superpowers 15", "언어 중립 라우팅"]
 icon = "skills"
 link_text = "Skills 가이드 읽기"
@@ -130,28 +131,28 @@ description = "코드가 상태, 예산, 리스, 검증, 타입이 지정된 결
 title = "프롬프트 부피 없이 역량 확장"
 description = "간결한 가이드 라우팅과 Board/상태 컨텍스트만 작게 유지합니다. 전체 skills와 대규모 MCP schemas는 온디맨드로 로드되며, 매 턴 내용은 캐시된 기록 접두사를 깨지 않습니다."
 
-[extra.kubernetes]
+[extra.hosts_runtime]
 eyebrow = "런타임"
 title = "하나의 Core, 네 개의 명시적 호스트 통합"
 description = "호스트 패키지는 정렬된 Core 패키지에만 의존하며 다른 호스트에 의존하지 않습니다. 이미 사용하는 호스트를 선택하고 네이티브 워크플로를 유지하세요."
 
-[[extra.kubernetes_cards]]
+[[extra.hosts_runtime_cards]]
 title = "OpenCode"
 description = "이중 V1/V2 plugin 진입점, 네이티브 백그라운드 task와 subagent 가로채기, /ps, Board 도구, 자체 저장소 중복 방지 가드. OpenCode 1.x 지원은 2027-05-01까지 동결됩니다."
 
-[[extra.kubernetes_cards]]
+[[extra.hosts_runtime_cards]]
 title = "Codex"
 description = "독립 설치 프로그램이 skills, MCP 구성, hooks, 선택적 LSP 서버 복사본을 생성합니다. Codex 네이티브 subagents는 그대로 유지됩니다."
 
-[[extra.kubernetes_cards]]
+[[extra.hosts_runtime_cards]]
 title = "DeepSeek Harness"
 description = "타입이 지정된 Host와 네이티브 React Web Client: 프로세스 내 Board, 권한 있는 Remote watch 스트림, 온디맨드 MCP 로딩, 지연 네이티브 skill provider, /ps."
 
-[[extra.kubernetes_cards]]
+[[extra.hosts_runtime_cards]]
 title = "Pi"
 description = "실제 pi 자식 세션, parent Session별 영구 Board, subagent_log, wait_for_jobs 조인, wake-on-idle, 조용한 시작, 선택적 파일 기록."
 
-[extra.kubernetes_cta]
+[extra.hosts_runtime_cta]
 title = "호스트용 설치 프로그램으로 시작하세요"
 description = "정확한 명령, 버전 요구 사항, 업데이트 동작은 설치 가이드를 참조하세요."
 primary_text = "설치 가이드"
@@ -166,7 +167,7 @@ description = "설치, 호스트 차이, 기능, 리서치, LSP, Python, 보안,
 
 [[extra.documentation_cards]]
 title = "문서"
-description = "설치, 호스트, skills, MCP, 병렬 작업, Deep Research, LSP, Python, 보안, 개발의 모든 항목을 탐색하세요."
+description = "설치, 호스트, skills, MCP, 병렬 작업, Loop Engineering, Deep Research, LSP, Python, 보안, 개발의 모든 항목을 탐색하세요."
 button_text = "주제별 문서"
 button_url = "/topics/ko/"
 

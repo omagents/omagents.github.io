@@ -1,5 +1,6 @@
 +++
 title = "OmAgents"
+description = "OmAgents; OpenCode, Codex, DeepSeek Harness ve Pi'yi 31 beceri, MCP entegrasyonları, kalıcı arka plan işleri, Loop Engineering, uyarlanabilir Derin Araştırma ve paylaşılan LSP ile genişletir."
 template = "index.html"
 [extra]
 body_class = "homepage"
@@ -40,7 +41,7 @@ dsh plugin --profile web add @omagents/omagents-dsh
 
 # Pi
 npx @omagents/omagents-pi'''
-endpoint_note = "Node.js ^24.22.3 || >=26.13.1 · Python tabanlı beceriler için PATH'te Python 3.11+"
+endpoint_note = "Node.js ^24.22.3 || >=26.13.1 (DSH) · Python tabanlı beceriler için PATH'te Python 3.11+"
 link_text = "Kurulum kılavuzu"
 link_url = "/topics/tr-install/"
 
@@ -80,7 +81,7 @@ description = "OmAgents metodoloji katmanına karışmaz ve her host'a aynı det
 [[extra.capabilities]]
 eyebrow = "Beceriler"
 title = "31 dilden bağımsız beceri"
-description = "OmAgents ve Superpowers becerileri beş host hedefinde tek kataloğu paylaşır; kompakt rehberli yönlendirme ve isteğe bağlı gövde yükleme sunar."
+description = "OmAgents ve Superpowers becerileri dört host'un tamamında (OpenCode 1.x ve 2.x dahil) tek kataloğu paylaşır; kompakt rehberli yönlendirme ve isteğe bağlı gövde yükleme sunar."
 highlights = ["16 OmAgents + 15 Superpowers", "Dilden bağımsız yönlendirme"]
 icon = "skills"
 link_text = "Beceri kılavuzunu oku"
@@ -130,28 +131,28 @@ description = "Kod; durum, bütçe, kira, doğrulama, tipli sonuç ve fail-close
 title = "İstem şişmesi olmadan yetenek"
 description = "Kompakt rehberli yönlendirme ve Board/durum bağlamı küçük kalır. Tam beceriler ve büyük MCP şemaları isteğe bağlı yüklenir; tur içeriği önbelleğe alınmış geçmiş önekini geçersiz kılmaz."
 
-[extra.kubernetes]
+[extra.hosts_runtime]
 eyebrow = "Çalışma zamanı"
 title = "Tek Core, dört açık host entegrasyonu"
 description = "Host paketleri yalnızca hizalanmış Core paketine bağlıdır, asla başka bir host'a bağlı değildir. Zaten kullandığınız host'u seçin ve yerel iş akışını koruyun."
 
-[[extra.kubernetes_cards]]
+[[extra.hosts_runtime_cards]]
 title = "OpenCode"
 description = "Çift V1/V2 plugin girişi, yerel arka plan task ve subagent yakalama, /ps, Board araçları ve kendi depo çift kayıt koruması. OpenCode 1.x desteği 2027-05-01'e kadar dondurulmuştur."
 
-[[extra.kubernetes_cards]]
+[[extra.hosts_runtime_cards]]
 title = "Codex"
 description = "Bağımsız kurulum programı becerileri, MCP yapılandırmasını, hook'ları ve isteğe bağlı LSP sunucu kopyasını üretir. Codex yerel subagent'ları değişmeden kalır."
 
-[[extra.kubernetes_cards]]
+[[extra.hosts_runtime_cards]]
 title = "DeepSeek Harness"
 description = "Tipli Host ve yerel React Web Client: süreç içi Board, yetkili Remote watch akışı, isteğe bağlı MCP yükleme, gecikmeli yerel skill sağlayıcıları ve /ps."
 
-[[extra.kubernetes_cards]]
+[[extra.hosts_runtime_cards]]
 title = "Pi"
 description = "Gerçek pi alt süreç oturumları, parent Session başına kalıcı Board, subagent_log, wait_for_jobs birleştirme, wake-on-idle, sessiz başlangıç ve isteğe bağlı dosya geçmişi."
 
-[extra.kubernetes_cta]
+[extra.hosts_runtime_cta]
 title = "Host'unuzun kurulum programıyla başlayın"
 description = "Kesin komutlar, sürüm gereksinimleri ve güncelleme davranışı için kurulum kılavuzunu okuyun."
 primary_text = "Kurulum kılavuzu"
@@ -166,7 +167,7 @@ description = "Kılavuzlar kurulum, host farkları, yetenekler, araştırma, LSP
 
 [[extra.documentation_cards]]
 title = "Belgeler"
-description = "Tüm konulara göz atın: kurulum, host'lar, beceriler, MCP, paralel işler, Derin Araştırma, LSP, Python, güvenlik ve geliştirme."
+description = "Tüm konulara göz atın: kurulum, host'lar, beceriler, MCP, paralel işler, Loop Engineering, Derin Araştırma, LSP, Python, güvenlik ve geliştirme."
 button_text = "Konuya göre belgeler"
 button_url = "/topics/tr/"
 

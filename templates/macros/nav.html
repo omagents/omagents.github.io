@@ -150,7 +150,7 @@
             {%- set_global hreflang_url = target_page.permalink -%}
         {%- endif -%}
     {%- endif -%}
-    {%- if exact -%}
+    {%- if exact and hreflang_url != "" -%}
         {%- set alternate = {"code": entry.code, "html_lang": entry.html_lang, "url": hreflang_url} -%}
         {%- set_global alternates_out = [...alternates_out, alternate] -%}
     {%- endif -%}

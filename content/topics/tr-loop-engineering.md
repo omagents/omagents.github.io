@@ -1,9 +1,9 @@
 +++
-title = "Döngü Mühendisliği"
+title = "Loop Engineering"
 description = "Paylaşılan Loop Engineering altyapısı: büyük kampanyalar için kalıcı kuyruklar, bütçeler, yeniden denemeler, yapılandırılmış hatalar, kanıta bağlı tamamlama ve fail-closed doğrulama."
 +++
 
-Loop Engineering, 31 katalog becerisinden biri değil paylaşılan altyapıdır. `packages/core/skills/_shared/scripts/loop_engine.py` içindeki paylaşılan motor Deep Research ve isteğe bağlı büyük kampanya planlarına kalıcı kuyruklar, yeniden denemeler, bütçeler ve doğrulama sağlar; küçük veya sınırlı görevler doğrudan yürütülür.
+Loop Engineering, 31 katalog becerisinden biri değil paylaşılan altyapıdır. `packages/core/skills/_shared/scripts/loop_engine.py` içindeki paylaşılan motor [Derin Araştırma](/topics/tr-deep-research/) ve isteğe bağlı büyük kampanya planlarına kalıcı kuyruklar, yeniden denemeler, bütçeler ve doğrulama sağlar; küçük veya sınırlı görevler doğrudan yürütülür.
 
 ## Kuyruklar ve kampanyalar
 

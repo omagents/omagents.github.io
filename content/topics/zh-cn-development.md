@@ -5,7 +5,7 @@ description = "仓库结构、构建与测试命令、离线 cache 与打包安�
 
 ## 开发
 
-本仓库是私有 npm-workspaces 根，包含 `packages/core`、`packages/opencode`、`packages/codex`、`packages/dsh` 和 `packages/pi`。仓库中的 `.opencode/plugins/index.js` 仅是开发用 re-export；产品代码位于各软件包中。Deep Research 模板保留在 `packages/core/skills/deep-research/templates/`。
+[`omagents/omagents`](https://github.com/omagents/omagents) 仓库是私有 npm-workspaces 根，包含 `packages/core`、`packages/opencode`、`packages/codex`、`packages/dsh` 和 `packages/pi`。仓库中的 `.opencode/plugins/index.js` 仅是开发用 re-export；产品代码位于各软件包中。Deep Research 模板保留在 `packages/core/skills/deep-research/templates/`。
 
 ```bash
 # 所有根测试和 workspace 测试

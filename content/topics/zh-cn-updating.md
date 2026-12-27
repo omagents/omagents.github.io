@@ -21,7 +21,7 @@ OmAgents 的 OpenCode 插件遵循 OpenCode 的插件更新规则。
   { "plugins": ["@omagents/omagents@latest"] }
   ```
 
-  版本范围（如 `@omagents/omagents@^0.17`）只在范围内移动。编辑该条目后请重启 OpenCode。
+  版本范围（如 `@omagents/omagents@^0.27`）只在范围内移动。编辑该条目后请重启 OpenCode。
 
 - Codex、DSH 和 Pi 通过重新运行各自的安装器更新：`npx @omagents/omagents-codex` 会刷新复制的 Search Proxy 和 provider/凭据快照，`dsh plugin --profile web add @omagents/omagents-dsh` 会刷新 DSH bundle 行，`npx @omagents/omagents-pi` 会刷新 `~/.pi/agent/settings.json` 中的 Pi 软件包条目。
 

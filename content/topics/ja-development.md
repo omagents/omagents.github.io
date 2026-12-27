@@ -5,7 +5,7 @@ description = "リポジトリ構成、ビルドとテストのコマンド、�
 
 ## 開発
 
-このリポジトリは、`packages/core`、`packages/opencode`、`packages/codex`、`packages/dsh`、`packages/pi`を含む非公開npm-workspacesルートです。リポジトリの`.opencode/plugins/index.js`は開発専用のre-exportだけで、製品コードは各パッケージにあります。Deep Researchテンプレートは`packages/core/skills/deep-research/templates/`にあります。
+[`omagents/omagents`](https://github.com/omagents/omagents) リポジトリは、`packages/core`、`packages/opencode`、`packages/codex`、`packages/dsh`、`packages/pi`を含む非公開npm-workspacesルートです。リポジトリの`.opencode/plugins/index.js`は開発専用のre-exportだけで、製品コードは各パッケージにあります。Deep Researchテンプレートは`packages/core/skills/deep-research/templates/`にあります。
 
 ```bash
 # すべてのルート・workspaceテスト

@@ -5,7 +5,7 @@ description = "리포지토리 구조, 빌드 및 테스트 명령, 오프라인
 
 ## 개발
 
-이 저장소는 `packages/core`, `packages/opencode`, `packages/codex`, `packages/dsh`, `packages/pi`를 포함하는 비공개 npm-workspaces 루트입니다. 저장소의 `.opencode/plugins/index.js`는 개발 전용 re-export이며 제품 코드는 각 패키지에 있습니다. Deep Research 템플릿은 `packages/core/skills/deep-research/templates/`에 있습니다.
+[`omagents/omagents`](https://github.com/omagents/omagents) 저장소는 `packages/core`, `packages/opencode`, `packages/codex`, `packages/dsh`, `packages/pi`를 포함하는 비공개 npm-workspaces 루트입니다. 저장소의 `.opencode/plugins/index.js`는 개발 전용 re-export이며 제품 코드는 각 패키지에 있습니다. Deep Research 템플릿은 `packages/core/skills/deep-research/templates/`에 있습니다.
 
 ```bash
 # 모든 루트 및 workspace 테스트

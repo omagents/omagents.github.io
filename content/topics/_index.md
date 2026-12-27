@@ -1,6 +1,6 @@
 +++
 title = "Documentation"
-description = "Operational guides for installation, hosts, 31 skills, MCP servers, durable background jobs, Deep Research, LSP, Python environments, security, and development."
+description = "Operational guides for installation, hosts, 31 skills, MCP servers, durable background jobs, Loop Engineering, Deep Research, LSP, Python environments, security, and development."
 template = "docs.html"
 page_template = "docs-page.html"
 aliases = ["/docs/", "/docs/topics/"]

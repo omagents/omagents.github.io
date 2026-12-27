@@ -1,11 +1,11 @@
 +++
 title = "Güvenlik ve güven sınırları"
-description = "Bildirim politikası, host güven sınırları, kapsamlı yetkilendirme, kapalı başarısız güvenilen okumalar ve kapsayıcı ya da kimlik bilgisi önlemleri."
+description = "Bildirim politikası, host güven sınırları, kapsamlı yetkilendirme, kapalı başarısız güvenilen okumalar ve platform, alt süreç ortamı ve kimlik bilgisi kuralları."
 +++
 
 ## Desteklenen sürümler ve bildirim
 
-Desteklenen sürüm hatları ve açıklama süreci [SECURITY.md](https://github.com/omagents/omagents/blob/main/SECURITY.md) içinde tutulur. Bir güvenlik açığı için herkese açık GitHub issue açmayın. GitHub Security Advisories veya security@omagents.dev üzerinden açıklama, yeniden üretim adımları, etkilenen sürümler, etki ve önerilen düzeltme ile özel olarak bildirin.
+Desteklenen sürüm hatları ve açıklama süreci [SECURITY.md](https://github.com/omagents/omagents/blob/main/SECURITY.md) içinde tutulur. Bir güvenlik açığı için herkese açık GitHub issue açmayın. GitHub Security Advisories veya [security@omagents.dev](mailto:security@omagents.dev) üzerinden açıklama, yeniden üretim adımları, etkilenen sürümler, etki ve önerilen düzeltme ile özel olarak bildirin.
 
 ## Güven sınırları ve yetkilendirme
 
@@ -15,6 +15,6 @@ Kullanıcı tanımlı MCP yapılandırması ve daha yüksek öncelikli kullanıc
 
 ## Platform ve kimlik bilgisi kuralları
 
-Kanıtı descriptor-göreli ata okumalarıyla sabitleyen güvenilen araştırma okumaları ile LSP güvenli belge okuma veya değişikliği yalnızca Linux'ta (`/proc/self/fd`) çalışır. macOS ve Windows'ta bu işlemler yol adı denetimine geri dönmek yerine `unsupported` döndürür. Alt süreç ortamları yükleyici ve yorumlayıcı enjeksiyon değişkenlerini reddeden bir izin listesinden oluşturulur. Codex, sağlayıcı ve kimlik bilgisi yapılandırmasını kurulum anında sabitler ve platform destekliyorsa sır içeren eklenti dosyalarını özel POSIX modlarıyla (dizinler `0700`, dosyalar `0600`) saklar.
+Kanıtı descriptor-göreli ata okumalarıyla sabitleyen güvenilen [Derin Araştırma](/topics/tr-deep-research/) okumaları ile [LSP](/topics/tr-lsp/) güvenli belge okuma veya değişikliği yalnızca Linux'ta (`/proc/self/fd`) çalışır. macOS ve Windows'ta bu işlemler yol adı denetimine geri dönmek yerine `unsupported` döndürür. Alt süreç ortamları yükleyici ve yorumlayıcı enjeksiyon değişkenlerini reddeden bir izin listesinden oluşturulur. Codex, sağlayıcı ve kimlik bilgisi yapılandırmasını kurulum anında sabitler ve platform destekliyorsa sır içeren eklenti dosyalarını özel POSIX modlarıyla (dizinler `0700`, dosyalar `0600`) saklar.
 
 Güvenlik sorunlarını özel olarak bildirin ve sorumlu açıklama sürecini izleyin. Bir testi veya denetim bulgusunu temizlemek için fail-closed sözleşmesini asla zayıflatmayın.

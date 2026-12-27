@@ -42,7 +42,7 @@
     {%- set_global docs_index_path = lang_index.path -%}
   {%- endif -%}
 {%- endfor -%}
-<nav class="docs-breadcrumbs" aria-label="{% if page_lang == 'zh' %}面包屑导航{% else %}Breadcrumb{% endif %}">
+<nav class="docs-breadcrumbs" aria-label="{{ ui.breadcrumb_label }}">
     <a href="{{ docs_index_path }}">{{ ui.breadcrumb }}</a>
     {% if section_title %}<span aria-hidden="true">/</span><span>{{ section_title }}</span>{% endif %}
     <span aria-hidden="true">/</span><span class="docs-breadcrumb-current">{{ page.title }}</span>

@@ -9,9 +9,9 @@ All 31 skills keep the same capability boundaries on every host; no locale-suffi
 
 The [routing and evidence guide](https://github.com/omagents/omagents/blob/main/docs/skill-routing.md) separates structural Office edits (`officecli`) from explicit Python workflows or unsupported evaluation (`agents-python-tools`), read-only audits from refactoring/deletion/cleanup, requirements discovery from planning and execution, review requests from received feedback, release gates from completion checks, and code debugging from Superpowers session diagnosis.
 
-Static corpus validation checks declarations, not model behavior. Live observations require fresh sessions, actual skill-load events, and active path/hash evidence. The original incident was not reproduced, so no causal routing improvement is claimed. Pi shadow warnings mean the Core copy is inactive—not that the winning user copy is missing or stale—and never authorize user-skill mutation.
+Static corpus validation checks declarations, not model behavior, and does not by itself prove causal routing improvements; live observations require fresh sessions, actual skill-load events, and active path/hash evidence (see the routing and evidence guide for the evidence standard and incident record). Pi shadow warnings mean the Core copy is inactive—not that the winning user copy is missing or stale—and never authorize user-skill mutation.
 
-## Skills and MCP Servers
+## Built-in Skills and Diagnostics
 
 The 16 OmAgents skills are:
 
@@ -21,15 +21,4 @@ Diagnostics use deterministic standalone doctor/health CLIs: `omagents-doctor` f
 
 Superpowers contributes 15 additional process skills. Core renders shared skills for `opencode-v1`, `opencode-v2`, `codex`, `dsh`, and `pi`, using complete host-specific overrides where control flow differs. For Superpowers skills, every `docs/superpowers` documentation root is rendered as `docs`, preserving all following directories (for example, `docs/specs/` and `docs/plans/`). Every rendered Superpowers skill also carries a documentation-path note: a legacy pre-flattening tree in a project is read-only history, so new documents always go under the flattened `docs/` paths. Existing documents are never migrated, moved, or deleted automatically. OpenCode V2, DSH, and Pi use native `subagent` semantics without a `background` argument.
 
-<!-- prettier-ignore -->
-| MCP                   | Type                                      | Behavior                                                                                                      |
-| :-------------------- | :---------------------------------------- | :------------------------------------------------------------------------------------------------------------ |
-| `agentmemory`         | Local                                     | Session memory and audit                                                                                      |
-| `codegraph`           | Local                                     | Codebase symbol graph and exploration                                                                         |
-| `context7`            | Local                                     | Documentation search through `@upstash/context7-mcp`                                                          |
-| `websearch`           | Local in `auto`; remote in explicit `exa` | Automatic `Exa → Keenable → You.com` Proxy, or direct hosted Exa anonymously/authenticated with `EXA_API_KEY` |
-| `keenable` | Remote                                    | With the `keenable` provider, keyed private MCP or the keyless public endpoint                                |
-| `youdotcom`           | Remote                                    | With the `youcom` provider, keyed `https://api.you.com/mcp` or keyless `https://api.you.com/mcp/free`         |
-| `github` / `grep_app` | Remote                                    | GitHub Copilot MCP with a token; otherwise public code search through `mcp.grep.app`                          |
-
-User-defined MCP configuration takes precedence over built-in registrations.
+For the built-in MCP server catalog (`agentmemory`, `codegraph`, `context7`, `websearch`, `keenable`, `youdotcom`, and `github`/`grep_app`), Search Proxy failover, and optional provider keys, see [MCP servers and search](/topics/mcp/). User-defined MCP configuration takes precedence over built-in registrations.

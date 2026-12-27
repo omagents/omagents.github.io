@@ -3,7 +3,7 @@ title = "Loop Engineering"
 description = "共有Loop Engineeringインフラ：大規模キャンペーン向けの永続キュー、予算、リトライ、構造化された失敗、証拠に結び付いた完了、フェイルクローズ検証。"
 +++
 
-Loop Engineering は 31 個のカタログ skills のひとつではなく共有インフラストラクチャです。`packages/core/skills/_shared/scripts/loop_engine.py` の共有エンジンが Deep Research とオプションの大規模キャンペーン計画に永続キュー、リトライ、予算、検証を提供します。小さく有界なタスクは直接実行します。
+Loop Engineering は 31 個のカタログ skills のひとつではなく共有インフラストラクチャです。`packages/core/skills/_shared/scripts/loop_engine.py` の共有エンジンが [Deep Research](/topics/ja-deep-research/) とオプションの大規模キャンペーン計画に永続キュー、リトライ、予算、検証を提供します。小さく有界なタスクは直接実行します。
 
 ## キューとキャンペーン
 

@@ -9,9 +9,9 @@ description = "Paylaşılan 31 beceri kataloğu, dilden bağımsız açıklamala
 
 [Yönlendirme ve kanıt kılavuzu](https://github.com/omagents/omagents/blob/main/docs/skill-routing.md); yapısal Office düzenlemelerini (`officecli`) açık Python iş akışlarından veya desteklenmeyen değerlendirmeden (`agents-python-tools`), salt okunur audit'i refactoring/deletion/cleanup işlemlerinden, gereksinim keşfini planning/execution aşamalarından, review istemeyi alınmış feedback'ten, release gate'leri completion check'lerden ve kod debugging'i Superpowers session diagnosis'ten ayırır.
 
-Statik corpus doğrulaması bildirimleri denetler, model davranışının kanıtı değildir. Live observation için fresh session, gerçek skill-load event'leri ve active path/hash kanıtı gerekir. Özgün olay yeniden üretilemediği için nedensel bir yönlendirme iyileşmesi iddia edilmez. Pi shadow warning yalnızca Core kopyasının inactive olduğunu belirtir; öncelikli user kopyasının missing veya stale olduğu anlamına gelmez ve user skill değişikliğine izin vermez.
+Statik corpus doğrulaması bildirimleri denetler, model davranışının kanıtı değildir ve tek başına nedensel yönlendirme iyileşmesi kanıtlamaz; live observation için fresh session, gerçek skill-load event'leri ve active path/hash kanıtı gerekir (kanıt standardı ve olay kaydı için yukarıdaki yönlendirme ve kanıt kılavuzuna bakın). Pi shadow warning yalnızca Core kopyasının inactive olduğunu belirtir; öncelikli user kopyasının missing veya stale olduğu anlamına gelmez ve user skill değişikliğine izin vermez.
 
-## Beceriler ve MCP Sunucuları
+## Yerleşik Beceriler ve Tanılama
 
 16 OmAgents becerisi şunlardır:
 
@@ -21,15 +21,4 @@ Tanılamada deterministik bağımsız doctor/health CLI'leri kullanılır: OpenC
 
 Superpowers, 15 ek süreç becerisi sunar. Core; kontrol akışının farklılaştığı yerlerde ortama özel tam geçersiz kılmalar kullanarak paylaşılan becerileri `opencode-v1`, `opencode-v2`, `codex`, `dsh` ve `pi` için işler. Superpowers becerileri için her `docs/superpowers` dokümantasyon kökü, sonraki tüm dizinler korunarak `docs` olarak işlenir (örneğin `docs/specs/` ve `docs/plans/`). İşlenen her Superpowers becerisine bir dokümantasyon yolu notu da eklenir: düzleştirme öncesi eski dizin ağacı salt okunur geçmiş sayılır ve yeni belgeler her zaman düzleştirilmiş `docs/` yollarına yazılır. Mevcut belgeler asla otomatik olarak yeni yapıya geçirilmez, taşınmaz veya silinmez. OpenCode V2, DSH ve Pi, `background` argümanı olmadan yerel `subagent` semantiğini kullanır.
 
-<!-- prettier-ignore -->
-| MCP                   | Tür                                           | Davranış                                                                                                             |
-| :-------------------- | :-------------------------------------------- | :------------------------------------------------------------------------------------------------------------------- |
-| `agentmemory`         | Yerel                                         | Oturum belleği ve denetim                                                                                            |
-| `codegraph`           | Yerel                                         | Kod tabanı sembol grafiği ve keşif                                                                                   |
-| `context7`            | Yerel                                         | `@upstash/context7-mcp` üzerinden dokümantasyon araması                                                              |
-| `websearch`           | `auto` modunda yerel; açık `exa` modunda uzak | Otomatik `Exa → Keenable → You.com` Proxy veya `EXA_API_KEY` ile anonim/kimlik doğrulamalı doğrudan barındırılan Exa |
-| `keenable` | Uzak                                          | `keenable` sağlayıcısı ile anahtarlı özel MCP veya anahtarsız genel uç nokta                                         |
-| `youdotcom`           | Uzak                                          | `youcom` sağlayıcısı ile anahtarlı `https://api.you.com/mcp` veya anahtarsız `https://api.you.com/mcp/free`          |
-| `github` / `grep_app` | Uzak                                          | Token ile GitHub Copilot MCP; aksi hâlde `mcp.grep.app` üzerinden genel kod araması                                  |
-
-Kullanıcı tanımlı MCP yapılandırması, yerleşik kayıtlara göre öncelik alır.
+Yerleşik MCP sunucu kataloğu (`agentmemory`, `codegraph`, `context7`, `websearch`, `keenable`, `youdotcom` ve `github`/`grep_app`), Search Proxy yük devretmesi ve isteğe bağlı sağlayıcı anahtarları için [MCP sunucuları ve arama](/topics/tr-mcp/) kılavuzuna bakın. Kullanıcı tanımlı MCP yapılandırması, yerleşik kayıtlara göre öncelik alır.

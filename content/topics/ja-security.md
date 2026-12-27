@@ -1,11 +1,11 @@
 +++
 title = "セキュリティと信頼境界"
-description = "報告ポリシー、ホストの信頼境界、スコープ付き認可、フェイルクローズの信頼済み読み取り、コンテナと認証情報の注意事項。"
+description = "報告ポリシー、ホストの信頼境界、スコープ付き認可、フェイルクローズの信頼済み読み取り、プラットフォーム・子プロセス環境・認証情報の規則。"
 +++
 
 ## サポート対象バージョンと報告
 
-サポート対象のリリースラインと開示手順は [SECURITY.md](https://github.com/omagents/omagents/blob/main/SECURITY.md) に維持されています。脆弱性について公開 GitHub issue を作成しないでください。GitHub Security Advisories または security@omagents.dev を通じて、説明、再現手順、影響するバージョン、影響、修正案を非公開で報告してください。
+サポート対象のリリースラインと開示手順は [SECURITY.md](https://github.com/omagents/omagents/blob/main/SECURITY.md) に維持されています。脆弱性について公開 GitHub issue を作成しないでください。GitHub Security Advisories または [security@omagents.dev](mailto:security@omagents.dev) を通じて、説明、再現手順、影響するバージョン、影響、修正案を非公開で報告してください。
 
 ## 信頼境界と認可
 
@@ -15,6 +15,6 @@ OmAgents はホストネイティブのツールを拡張し、権限をホス�
 
 ## プラットフォームと認証情報の規則
 
-descriptor 相対の祖先読み取りで証拠を固定する信頼済み research 読み取り、および LSP の安全な文書読み取りと変更は Linux 限定（`/proc/self/fd`）です。macOS と Windows では、パス名チェックへフォールバックせずに `unsupported` を返します。子プロセスの環境は、ローダーやインタープリターの注入変数を拒否する許可リストから構築されます。Codex は provider と認証情報の設定をインストール時に固定し、プラットフォームが対応する場合は秘密を含む plugin ファイルを私有 POSIX モード（ディレクトリ `0700`、ファイル `0600`）で保存します。
+descriptor 相対の祖先読み取りで証拠を固定する信頼済み [Deep Research](/topics/ja-deep-research/) 読み取り、および [LSP](/topics/ja-lsp/) の安全な文書読み取りと変更は Linux 限定（`/proc/self/fd`）です。macOS と Windows では、パス名チェックへフォールバックせずに `unsupported` を返します。子プロセスの環境は、ローダーやインタープリターの注入変数を拒否する許可リストから構築されます。Codex は provider と認証情報の設定をインストール時に固定し、プラットフォームが対応する場合は秘密を含む plugin ファイルを私有 POSIX モード（ディレクトリ `0700`、ファイル `0600`）で保存します。
 
 セキュリティ問題は非公開で報告し、責任ある開示に従ってください。テストや監査の指摘を通すためにフェイルクローズ契約を弱めてはなりません。

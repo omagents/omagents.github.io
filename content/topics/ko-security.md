@@ -1,11 +1,11 @@
 +++
 title = "보안 및 신뢰 경계"
-description = "보고 정책, 호스트 신뢰 경계, 범위 지정 권한 부여, fail-closed 신뢰된 읽기, 컨테이너 및 자격 증명 주의 사항."
+description = "보고 정책, 호스트 신뢰 경계, 범위 지정 권한 부여, fail-closed 신뢰된 읽기, 플랫폼·자식 환경·자격 증명 규칙."
 +++
 
 ## 지원 버전 및 보고
 
-지원되는 릴리스 라인과 공개 절차는 [SECURITY.md](https://github.com/omagents/omagents/blob/main/SECURITY.md)에 유지됩니다. 취약점에 대해 공개 GitHub issue를 열지 마세요. GitHub Security Advisories 또는 security@omagents.dev를 통해 설명, 재현 단계, 영향받는 버전, 영향, 제안 수정을 비공개로 보고하세요.
+지원되는 릴리스 라인과 공개 절차는 [SECURITY.md](https://github.com/omagents/omagents/blob/main/SECURITY.md)에 유지됩니다. 취약점에 대해 공개 GitHub issue를 열지 마세요. GitHub Security Advisories 또는 [security@omagents.dev](mailto:security@omagents.dev)를 통해 설명, 재현 단계, 영향받는 버전, 영향, 제안 수정을 비공개로 보고하세요.
 
 ## 신뢰 경계와 권한 부여
 
@@ -15,6 +15,6 @@ OmAgents는 호스트 네이티브 도구를 확장하고 권한을 호스트 �
 
 ## 플랫폼 및 자격 증명 규칙
 
-descriptor 상대 조상 읽기로 증거를 고정하는 신뢰된 research 읽기와 LSP 보안 문서 읽기 및 변경은 Linux 전용(`/proc/self/fd`)입니다. macOS와 Windows에서는 경로명 검사로 폴백하지 않고 `unsupported`를 반환합니다. 자식 환경은 로더 및 인터프리터 주입 변수를 거부하는 허용 목록으로 구성됩니다. Codex는 설치 시 provider와 자격 증명 구성을 고정하고, 플랫폼이 지원하면 비밀이 포함된 plugin 파일을 비공개 POSIX 모드(디렉터리 `0700`, 파일 `0600`)로 저장합니다.
+descriptor 상대 조상 읽기로 증거를 고정하는 신뢰된 [Deep Research](/topics/ko-deep-research/) 읽기와 [LSP](/topics/ko-lsp/) 보안 문서 읽기 및 변경은 Linux 전용(`/proc/self/fd`)입니다. macOS와 Windows에서는 경로명 검사로 폴백하지 않고 `unsupported`를 반환합니다. 자식 환경은 로더 및 인터프리터 주입 변수를 거부하는 허용 목록으로 구성됩니다. Codex는 설치 시 provider와 자격 증명 구성을 고정하고, 플랫폼이 지원하면 비밀이 포함된 plugin 파일을 비공개 POSIX 모드(디렉터리 `0700`, 파일 `0600`)로 저장합니다.
 
 보안 문제는 비공개로 보고하고 책임 있는 공개 절차를 따르세요. 테스트나 감사 발견을 해결하기 위해 fail-closed 계약을 약화하지 마세요.

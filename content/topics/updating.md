@@ -21,7 +21,7 @@ OmAgents for OpenCode follows OpenCode's plugin update rules.
   { "plugins": ["@omagents/omagents@latest"] }
   ```
 
-  A version range such as `@omagents/omagents@^0.17` follows matching versions only. Restart OpenCode after editing the entry.
+  A version range such as `@omagents/omagents@^0.27` follows matching versions only. Restart OpenCode after editing the entry.
 
 - Codex, DSH, and Pi are updated by rerunning their installers: `npx @omagents/omagents-codex` refreshes the copied Search Proxy and the provider/credential snapshot, `dsh plugin --profile web add @omagents/omagents-dsh` refreshes the DSH bundle row, and `npx @omagents/omagents-pi` refreshes the Pi package entry in `~/.pi/agent/settings.json`.
 

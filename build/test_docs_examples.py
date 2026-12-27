@@ -151,6 +151,45 @@ class InstallationDocumentationTests(unittest.TestCase):
                         headings.append(line)
                 self.assertEqual(headings, [], f"{path.name} has a top-level H1")
 
+    def test_topic_h2_structure_matches_across_languages(self):
+        topics = ROOT / "content/topics"
+        for canonical, variants in TOPIC_PAIRS.items():
+            counts = {}
+            for slug in variants:
+                text = (topics / f"{slug}.md").read_text(encoding="utf-8")
+                body = text.split("+++", 2)[2]
+                in_fence = False
+                h2_count = 0
+                for line in body.splitlines():
+                    if line.startswith("```"):
+                        in_fence = not in_fence
+                        continue
+                    if not in_fence and line.startswith("## "):
+                        h2_count += 1
+                counts[slug] = h2_count
+            with self.subTest(canonical=canonical):
+                self.assertGreater(counts[canonical], 0, f"{canonical} must have at least one H2")
+                self.assertEqual(
+                    len(set(counts.values())),
+                    1,
+                    f"H2 count mismatch across languages for {canonical}: {counts}",
+                )
+
+    def test_homepages_have_localized_descriptions_and_no_legacy_keys(self):
+        homes = [
+            ROOT / "content/_index.md",
+            ROOT / "content/zh-cn/_index.md",
+            ROOT / "content/ja/_index.md",
+            ROOT / "content/ko/_index.md",
+            ROOT / "content/tr/_index.md",
+        ]
+        for home in homes:
+            with self.subTest(home=str(home.relative_to(ROOT))):
+                text = home.read_text(encoding="utf-8")
+                self.assertIn("description = ", text)
+                self.assertIn("[extra.hosts_runtime]", text)
+                self.assertNotIn("kubernetes", text)
+
 
 if __name__ == "__main__":
     unittest.main()
