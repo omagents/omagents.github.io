@@ -1,0 +1,168 @@
+{%- block head -%}{%- endblock -%}
+{%- set name_prefix = "OmAgents" %}
+{%- if frontmatter_title is defined and frontmatter_title %}{% set page_name = frontmatter_title %}{% set name_prefix = "OmAgents Documentation" %}
+{%- elif page is defined and page.title %}{% set page_name = page.title %}
+{%- elif section is defined and section.title %}{% set page_name = section.title %}
+{%- else %}{% set page_name = "" %}{% endif -%}
+{%- set breadcrumb = "" %}
+{%- if search_breadcrumb is defined and search_breadcrumb %}{% set breadcrumb = search_breadcrumb %}
+{%- elif page is defined and page.extra?.breadcrumb %}{% set breadcrumb = page.extra.breadcrumb %}
+{%- elif section is defined and section.extra?.breadcrumb %}{% set breadcrumb = section.extra.breadcrumb %}
+{%- endif -%}
+{%- set page_slug = "" -%}
+{%- set page_path = "" -%}
+{%- set page_permalink = "/" -%}
+{%- set page_url_path = "/" -%}
+{%- if page is defined -%}
+  {%- set page_slug = page.slug | default(value="") -%}
+  {%- set page_path = page.relative_path | default(value="") -%}
+  {%- set page_permalink = page.permalink | default(value="/") -%}
+  {%- set page_url_path = page.path | default(value="/") -%}
+{%- elif section is defined -%}
+  {%- set page_slug = section.slug | default(value="") -%}
+  {%- set page_path = section.relative_path | default(value="") -%}
+  {%- set page_permalink = section.permalink | default(value="/") -%}
+  {%- set page_url_path = section.path | default(value="/") -%}
+{%- endif -%}
+{%- set lang_json %}{{< language_context slug={page_slug} path={page_path} permalink={page_permalink} url_path={page_url_path} />}}{% endset -%}
+{%- set lang_ctx = load_data(literal=lang_json, format="json") -%}
+{%- set current_lang = lang_ctx.current -%}
+{%- set nav = load_data(path="_data/nav.yml", format="yaml") -%}
+{%- set ui = nav.ui | get(key=current_lang) -%}
+{%- set_global current_short = current_lang -%}
+{%- for entry in lang_ctx.languages -%}
+  {%- if entry.code == current_lang -%}{%- set_global current_short = entry.short -%}{%- endif -%}
+{%- endfor -%}
+<!DOCTYPE html>
+<html lang="{{ lang_ctx.html_lang }}" data-lang="{{ current_lang }}">
+{% include "includes/head.html" %}
+<body
+  {%- if page is defined and page.extra?.sectionid -%} id="{{ page.extra.sectionid }}"{%- endif -%}
+  {% if page is defined and page.extra?.body_class %} class="{{ page.extra.body_class }}"{% endif %}
+  {% if section is defined and section.extra?.body_class %} class="{{ section.extra.body_class }}"{% endif %}
+  >
+  <div id="lang-banner" class="lang-banner" hidden></div>
+  <header class="site-header">
+    <div class="site-container site-header-inner">
+      <a href="{{ lang_ctx.home }}" class="site-brand" aria-label="OmAgents">
+        <img src="/img/omagents-mark.svg" alt="" width="44" height="44" class="site-brand-mark"/>
+        <span class="site-brand-name">OmAgents</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="{{ ui.main_nav }}">
+        <div class="site-nav-links">
+          <a class="site-nav-link" href="{{ lang_ctx.docs_url }}">{{ ui.docs }}</a>
+
+          <details class="site-nav-dropdown">
+            <summary class="site-nav-link">
+              {{ ui.guides }}
+              <svg class="site-nav-caret" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
+            </summary>
+            <div class="site-nav-panel">
+              {%- for section in nav.sections %}
+                {%- if section.id == "get-started" or section.id == "capabilities" %}
+                  {%- for topic in section.topics %}
+                    {%- set topic_slug = topic | get(key=current_lang, default=topic.en) %}
+                    {%- set topic_page = get_page(path="topics/" ~ topic_slug ~ ".md") %}
+              <a href="{{ topic_page.path }}">{{ topic_page.title }}</a>
+                  {%- endfor %}
+                {%- endif %}
+              {%- endfor %}
+            </div>
+          </details>
+
+          <details class="site-nav-dropdown">
+            <summary class="site-nav-link">
+              {{ ui.operations }}
+              <svg class="site-nav-caret" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
+            </summary>
+            <div class="site-nav-panel">
+              {%- for section in nav.sections %}
+                {%- if section.id == "intelligence" or section.id == "operations" %}
+                  {%- for topic in section.topics %}
+                    {%- set topic_slug = topic | get(key=current_lang, default=topic.en) %}
+                    {%- set topic_page = get_page(path="topics/" ~ topic_slug ~ ".md") %}
+              <a href="{{ topic_page.path }}">{{ topic_page.title }}</a>
+                  {%- endfor %}
+                {%- endif %}
+              {%- endfor %}
+            </div>
+          </details>
+
+          <a class="site-nav-link" href="https://github.com/omagents/omagents/releases" target="_blank" rel="noopener noreferrer">{{ ui.download }}</a>
+        </div>
+
+        <div class="site-nav-actions">
+          <div id="site-search"></div>
+          {% include "includes/search-modal.html" %}
+          <details class="lang-switch">
+            <summary aria-label="{{ ui.switch_language }}">
+              <span>{{ current_short }}</span>
+              <svg class="lang-switch-caret" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
+            </summary>
+            <div class="lang-switch-menu">
+              {%- for entry in lang_ctx.languages %}
+              {%- if entry.code != current_lang %}
+              <a href="{{ entry.url }}" lang="{{ entry.html_lang }}" hreflang="{{ entry.html_lang }}" data-lang="{{ entry.code }}"
+                 title="{{ entry.label }}">{{ entry.label }}</a>
+              {%- endif %}
+              {%- endfor %}
+            </div>
+          </details>
+          <a class="site-icon-link" href="{{ config.extra.github_org }}" target="_blank" rel="noopener noreferrer" aria-label="OmAgents on GitHub" title="GitHub">
+            {% include "includes/github-icon.html" %}
+          </a>
+        </div>
+      </nav>
+      <button type="button" class="site-nav-toggle" onclick="window.toggleHeaderMenu();" aria-label="{{ ui.open_menu }}">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  {%- if page_name %}{% set search_title = page_name %}{% else %}{% set search_title = name_prefix %}{% endif %}
+  <div class="body" data-pagefind-meta="title:{{ search_title }}">
+      <span hidden data-pagefind-filter="exact_title:{{ search_title | lower }}"></span>
+      {%- if breadcrumb %}<span hidden data-pagefind-filter="breadcrumb:{{ breadcrumb }}"></span>{% endif %}
+      {% block content %}{% endblock %}
+  </div>
+  <footer class="site-footer">
+    <div class="site-container site-footer-inner">
+      <div class="site-footer-top">
+        <div class="site-footer-brand">
+          <a href="{{ lang_ctx.home }}" class="site-brand" aria-label="OmAgents">
+            <img src="/img/omagents-mark.svg" alt="" width="40" height="40" class="site-brand-mark"/>
+            <span class="site-brand-name">OmAgents</span>
+          </a>
+          <p>{{ ui.footer_blurb }}</p>
+        </div>
+        <div class="site-footer-links">
+          <div class="site-footer-group">
+            <p class="site-footer-heading">{{ ui.footer_docs }}</p>
+            <a href="{{ lang_ctx.docs_url }}">{{ ui.docs_menu_title }}</a>
+            {%- for section in nav.sections %}
+              {%- set landing_slug = section.landing | get(key=current_lang, default=section.landing | get(key="en")) %}
+              {%- set landing_page = get_page(path="topics/" ~ landing_slug ~ ".md") %}
+            <a href="{{ landing_page.path }}">{{ landing_page.title }}</a>
+            {%- endfor %}
+          </div>
+          <div class="site-footer-group">
+            <p class="site-footer-heading">{{ ui.footer_project }}</p>
+            <a href="{{ config.extra.github_org }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/omagents/omagents" target="_blank" rel="noopener noreferrer">OmAgents</a>
+            <a href="https://github.com/omagents/omagents.github.io" target="_blank" rel="noopener noreferrer">Website</a>
+            <a href="https://github.com/omagents/omagents/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+          </div>
+        </div>
+      </div>
+      <div class="site-footer-bottom">
+        <p>{{ ui.copyright }}</p>
+        <p>{{ ui.tagline }}</p>
+        <p class="site-footer-legal">
+          <a href="https://github.com/omagents/omagents/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">{{ ui.footer_license }}</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/omagents/omagents.github.io/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">{{ ui.footer_notice }}</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

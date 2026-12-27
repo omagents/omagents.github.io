@@ -1,0 +1,19 @@
+base_url = "https://omagents.github.io"
+title = "OmAgents"
+
+compile_sass = true
+
+generate_feeds = false
+
+ignored_content = ["*.example"]
+
+[markdown.highlighting]
+theme = "github-dark-default"
+
+[slugify]
+"paths" = "safe"
+
+[extra]
+github_org = "https://github.com/omagents"
+site_description = "OmAgents extends OpenCode, Codex, DeepSeek Harness, and Pi with 31 skills, MCP integrations, durable background jobs, adaptive Deep Research, and Python tooling."
+docs_edit_base = "https://github.com/omagents/omagents.github.io/edit/main/content/topics/"

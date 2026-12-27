@@ -1,0 +1,64 @@
+{% extends "default.html" %}
+
+{% block content %}
+{% block subhead_content %}{% endblock subhead_content %}
+{%- set nav = load_data(path="_data/nav.yml", format="yaml") -%}
+{%- set aside_slug = "" -%}
+{%- if page is defined -%}
+  {%- set aside_slug = page.slug | default(value="") -%}
+{%- elif section is defined -%}
+  {%- set aside_slug = section.slug | default(value="") -%}
+{%- endif -%}
+{%- set aside_lang = "en" -%}
+{%- for entry in nav.languages -%}
+  {%- if entry.slug_prefix != "" and (aside_slug == entry.slug_prefix or aside_slug is starting_with(pat=entry.slug_prefix ~ "-")) -%}
+    {%- set_global aside_lang = entry.code -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- set ui = nav.ui | get(key=aside_lang) -%}
+{%- set docs_index_path = "/topics/" -%}
+{%- for entry in nav.languages -%}
+  {%- if entry.code == aside_lang -%}
+    {%- if entry.index_path is ending_with(pat="_index.md") -%}
+      {%- set lang_index = get_section(path=entry.index_path) -%}
+    {%- else -%}
+      {%- set lang_index = get_page(path=entry.index_path) -%}
+    {%- endif -%}
+    {%- set_global docs_index_path = lang_index.path -%}
+  {%- endif -%}
+{%- endfor -%}
+<div class="docs-shell">
+    <div class="docs-layout">
+        <aside class="docs-sidebar-column">
+            <details class="docs-sidebar" open>
+                <summary>{{ ui.docs_menu }}</summary>
+                <div class="docs-sidebar-inner">
+                    <a class="docs-back-link" href="{{ docs_index_path }}">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                        {{ ui.back_docs }}
+                    </a>
+                    {% block related_content %}{% endblock related_content %}
+                </div>
+            </details>
+        </aside>
+        <main class="docs-main">
+            <div class="docs-main-inner">
+                {% block breadcrumbs %}{% endblock breadcrumbs %}
+                {% block main_content %}{% endblock main_content %}
+            </div>
+        </main>
+    </div>
+</div>
+<script>
+// Wide screens always show the menu. Narrow screens start with the menu closed.
+(function () {
+    var sidebar = document.querySelector('.docs-sidebar');
+    if (!sidebar) return;
+    var wide = window.matchMedia('(min-width: 900px)');
+    sidebar.open = wide.matches;
+    wide.addEventListener('change', function () {
+        sidebar.open = wide.matches;
+    });
+})();
+</script>
+{% endblock content %}

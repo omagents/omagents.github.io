@@ -1,0 +1,349 @@
+languages:
+  - code: en
+    html_lang: en
+    default: true
+    slug_prefix: ""
+    index_path: "topics/_index.md"
+    home_path: "_index.md"
+    matches:
+      - en
+    label: English
+    short: EN
+    prompt:
+      message: "Your browser language is English."
+      action_page: "Switch to English"
+      action_site: "Go to English documentation"
+      dismiss: "Dismiss language notice"
+  - code: zh
+    html_lang: zh-CN
+    default: false
+    slug_prefix: "zh-cn"
+    index_path: "topics/zh-cn.md"
+    home_path: "zh-cn/_index.md"
+    matches:
+      - zh
+    label: 简体中文
+    short: 中文
+    prompt:
+      message: "检测到您的浏览器语言为中文"
+      action_page: "前往中文页面"
+      action_site: "前往中文文档"
+      dismiss: "关闭语言切换提示"
+  - code: ja
+    html_lang: ja
+    default: false
+    slug_prefix: "ja"
+    index_path: "topics/ja.md"
+    home_path: "ja/_index.md"
+    matches:
+      - ja
+    label: 日本語
+    short: 日本語
+    prompt:
+      message: "ブラウザの言語は日本語です"
+      action_page: "日本語ページへ移動"
+      action_site: "日本語ドキュメントへ移動"
+      dismiss: "言語通知を閉じる"
+  - code: ko
+    html_lang: ko
+    default: false
+    slug_prefix: "ko"
+    index_path: "topics/ko.md"
+    home_path: "ko/_index.md"
+    matches:
+      - ko
+    label: 한국어
+    short: 한국어
+    prompt:
+      message: "브라우저 언어가 한국어입니다"
+      action_page: "한국어 페이지로 이동"
+      action_site: "한국어 문서로 이동"
+      dismiss: "언어 알림 닫기"
+  - code: tr
+    html_lang: tr
+    default: false
+    slug_prefix: "tr"
+    index_path: "topics/tr.md"
+    home_path: "tr/_index.md"
+    matches:
+      - tr
+    label: Türkçe
+    short: TR
+    prompt:
+      message: "Tarayıcı diliniz Türkçe."
+      action_page: "Türkçe sayfaya geç"
+      action_site: "Türkçe belgelere git"
+      dismiss: "Dil bildirimini kapat"
+
+ui:
+  en:
+    docs: "Docs"
+    documentation: "Documentation"
+    guides: "Guides"
+    operations: "Operations"
+    download: "Download"
+    main_nav: "Main"
+    switch_language: "Switch language"
+    open_menu: "Toggle navigation"
+    docs_menu: "Documentation menu"
+    docs_menu_title: "Documentation"
+    back_docs: "Back to Documentation"
+    previous: "Previous"
+    next: "Next"
+    pager_label: "Previous and next topics"
+    open_guide: "Open guide"
+    breadcrumb: "Documentation"
+    edit: "See an error? Update this Page on GitHub!"
+    search: "Search"
+    footer_blurb: "Multi-host agent toolkit for OpenCode, Codex, DeepSeek Harness, and Pi: 31 skills, MCP, durable background jobs, and Deep Research."
+    footer_docs: "Documentation"
+    footer_project: "Project"
+    footer_license: "License"
+    footer_notice: "Notice"
+    copyright: "© OmAgents contributors. MIT licensed."
+    tagline: "Less ceremony. More capability."
+  zh:
+    docs: "文档"
+    documentation: "文档"
+    guides: "指南"
+    operations: "运维"
+    download: "下载"
+    main_nav: "主导航"
+    switch_language: "切换语言"
+    open_menu: "打开导航菜单"
+    docs_menu: "文档目录"
+    docs_menu_title: "文档"
+    back_docs: "返回文档"
+    previous: "上一篇"
+    next: "下一篇"
+    pager_label: "上一篇与下一篇"
+    open_guide: "查看指南"
+    breadcrumb: "文档"
+    edit: "发现错误？在 GitHub 上更新此页面！"
+    search: "搜索"
+    footer_blurb: "面向 OpenCode、Codex、DeepSeek Harness 与 Pi 的多宿主 agent 工具包：31 个 skills、MCP、持久后台任务与 Deep Research。"
+    footer_docs: "文档"
+    footer_project: "项目"
+    footer_license: "许可证"
+    footer_notice: "声明"
+    copyright: "© OmAgents 贡献者。MIT 许可。"
+    tagline: "少一些仪式，多一些能力。"
+  ja:
+    docs: "ドキュメント"
+    documentation: "ドキュメント"
+    guides: "ガイド"
+    operations: "運用"
+    download: "ダウンロード"
+    main_nav: "メインナビゲーション"
+    switch_language: "言語を切り替える"
+    open_menu: "ナビゲーションを切り替え"
+    docs_menu: "ドキュメントメニュー"
+    docs_menu_title: "ドキュメント"
+    back_docs: "ドキュメントに戻る"
+    previous: "前へ"
+    next: "次へ"
+    pager_label: "前後のトピック"
+    open_guide: "ガイドを開く"
+    breadcrumb: "ドキュメント"
+    edit: "エラーを見つけましたか？GitHub でこのページを更新してください！"
+    search: "検索"
+    footer_blurb: "OpenCode、Codex、DeepSeek Harness、Pi 向けのマルチホスト agent ツールキット：31 skills、MCP、永続バックグラウンドジョブ、Deep Research。"
+    footer_docs: "ドキュメント"
+    footer_project: "プロジェクト"
+    footer_license: "ライセンス"
+    footer_notice: "通知"
+    copyright: "© OmAgents コントリビューター。MIT ライセンス。"
+    tagline: "儀式を減らし、能力を増やす。"
+  ko:
+    docs: "문서"
+    documentation: "문서"
+    guides: "가이드"
+    operations: "운영"
+    download: "다운로드"
+    main_nav: "메인 내비게이션"
+    switch_language: "언어 전환"
+    open_menu: "내비게이션 전환"
+    docs_menu: "문서 메뉴"
+    docs_menu_title: "문서"
+    back_docs: "문서로 돌아가기"
+    previous: "이전"
+    next: "다음"
+    pager_label: "이전 및 다음 항목"
+    open_guide: "가이드 열기"
+    breadcrumb: "문서"
+    edit: "오류를 발견하셨나요? GitHub에서 이 페이지를 업데이트해 주세요!"
+    search: "검색"
+    footer_blurb: "OpenCode, Codex, DeepSeek Harness, Pi를 위한 멀티 호스트 agent 툴킷: 31개 skills, MCP, 영구 백그라운드 작업, Deep Research."
+    footer_docs: "문서"
+    footer_project: "프로젝트"
+    footer_license: "라이선스"
+    footer_notice: "고지"
+    copyright: "© OmAgents 기여자. MIT 라이선스."
+    tagline: "의례는 줄이고, 능력은 더하다."
+  tr:
+    docs: "Belgeler"
+    documentation: "Belgeler"
+    guides: "Kılavuzlar"
+    operations: "İşlemler"
+    download: "İndir"
+    main_nav: "Ana gezinme"
+    switch_language: "Dili değiştir"
+    open_menu: "Gezinmeyi aç"
+    docs_menu: "Belge menüsü"
+    docs_menu_title: "Belgeler"
+    back_docs: "Belgelere dön"
+    previous: "Önceki"
+    next: "Sonraki"
+    pager_label: "Önceki ve sonraki konular"
+    open_guide: "Kılavuza git"
+    breadcrumb: "Belgeler"
+    edit: "Hata mı gördünüz? Bu sayfayı GitHub'da güncelleyin!"
+    search: "Ara"
+    footer_blurb: "OpenCode, Codex, DeepSeek Harness ve Pi için çoklu host agent araç seti: 31 beceri, MCP, kalıcı arka plan işleri ve Derin Araştırma."
+    footer_docs: "Belgeler"
+    footer_project: "Proje"
+    footer_license: "Lisans"
+    footer_notice: "Bildirim"
+    copyright: "© OmAgents katkıda bulunanlar. MIT lisanslıdır."
+    tagline: "Daha az tören. Daha çok yetenek."
+
+# Canonical documentation structure. Each topic pairs every localized slug.
+sections:
+  - id: get-started
+    titles:
+      en: "Get started"
+      zh: "入门"
+      ja: "はじめに"
+      ko: "시작하기"
+      tr: "Başlangıç"
+    summaries:
+      en: "Install OmAgents for OpenCode, Codex, DeepSeek Harness, or Pi, compare hosts, and understand updates and prompt-cache placement."
+      zh: "为 OpenCode、Codex、DeepSeek Harness 或 Pi 安装 OmAgents，对比宿主，并了解更新与 Prompt Cache 放置方式。"
+      ja: "OpenCode、Codex、DeepSeek Harness、Pi 向けに OmAgents をインストールし、各ホストの比較、アップデート、プロンプトキャッシュの配置を確認します。"
+      ko: "OpenCode, Codex, DeepSeek Harness, Pi용 OmAgents를 설치하고 호스트 비교, 업데이트, 프롬프트 캐시 배치를 이해합니다."
+      tr: "OpenCode, Codex, DeepSeek Harness veya Pi için OmAgents kurulumu, host karşılaştırması, güncellemeler ve istem önbelleği yerleşimi."
+    landing:
+      en: "install"
+      zh: "zh-cn-install"
+      ja: "ja-install"
+      ko: "ko-install"
+      tr: "tr-install"
+    topics:
+      - en: install
+        zh: zh-cn-install
+        ja: ja-install
+        ko: ko-install
+        tr: tr-install
+      - en: hosts
+        zh: zh-cn-hosts
+        ja: ja-hosts
+        ko: ko-hosts
+        tr: tr-hosts
+      - en: updating
+        zh: zh-cn-updating
+        ja: ja-updating
+        ko: ko-updating
+        tr: tr-updating
+
+  - id: capabilities
+    titles:
+      en: "Capabilities"
+      zh: "能力"
+      ja: "機能"
+      ko: "기능"
+      tr: "Yetenekler"
+    summaries:
+      en: "31 language-neutral skills, built-in MCP servers with an automatic Search Proxy, and durable background jobs on native host lifecycles."
+      zh: "31 个语言中立 skills、带自动 Search Proxy 的内置 MCP servers，以及基于宿主原生生命周期的持久后台任务。"
+      ja: "言語に中立な31個のskills、自動Search Proxy付きの組み込みMCPサーバー、ホストのネイティブライフサイクル上の永続バックグラウンドジョブ。"
+      ko: "언어 중립적 skills 31개, 자동 Search Proxy가 포함된 내장 MCP servers, 호스트 네이티브 수명 주기 기반의 영구 백그라운드 작업."
+      tr: "31 dilden bağımsız beceri, otomatik Search Proxy'li yerleşik MCP sunucuları ve yerel host yaşam döngüleri üzerinde kalıcı arka plan işleri."
+    landing:
+      en: "skills"
+      zh: "zh-cn-skills"
+      ja: "ja-skills"
+      ko: "ko-skills"
+      tr: "tr-skills"
+    topics:
+      - en: skills
+        zh: zh-cn-skills
+        ja: ja-skills
+        ko: ko-skills
+        tr: tr-skills
+      - en: mcp
+        zh: zh-cn-mcp
+        ja: ja-mcp
+        ko: ko-mcp
+        tr: tr-mcp
+      - en: parallel-jobs
+        zh: zh-cn-parallel-jobs
+        ja: ja-parallel-jobs
+        ko: ko-parallel-jobs
+        tr: tr-parallel-jobs
+
+  - id: intelligence
+    titles:
+      en: "Research and intelligence"
+      zh: "研究与智能"
+      ja: "リサーチとインテリジェンス"
+      ko: "리서치 및 인텔리전스"
+      tr: "Araştırma ve zeka"
+    summaries:
+      en: "Adaptive Deep Research with bounded evidence and a shared LSP engine for code intelligence."
+      zh: "带硬性预算证据的自适应 Deep Research，以及用于代码智能的共享 LSP 引擎。"
+      ja: "有界な証拠を備えた適応型Deep Researchと、コードインテリジェンスのための共有LSPエンジン。"
+      ko: "범위가 제한된 증거를 갖춘 적응형 Deep Research와 코드 인텔리전스를 위한 공유 LSP 엔진."
+      tr: "Sınırlı kanıta sahip uyarlanabilir Derin Araştırma ve kod zekası için paylaşılan LSP motoru."
+    landing:
+      en: "deep-research"
+      zh: "zh-cn-deep-research"
+      ja: "ja-deep-research"
+      ko: "ko-deep-research"
+      tr: "tr-deep-research"
+    topics:
+      - en: deep-research
+        zh: zh-cn-deep-research
+        ja: ja-deep-research
+        ko: ko-deep-research
+        tr: tr-deep-research
+      - en: lsp
+        zh: zh-cn-lsp
+        ja: ja-lsp
+        ko: ko-lsp
+        tr: tr-lsp
+
+  - id: operations
+    titles:
+      en: "Operations"
+      zh: "运维"
+      ja: "運用"
+      ko: "운영"
+      tr: "İşlemler"
+    summaries:
+      en: "Python environment management, security boundaries, and the repository build and release checks."
+      zh: "Python 环境管理、安全边界，以及仓库构建与发布检查。"
+      ja: "Python環境管理、セキュリティ境界、リポジトリのビルドとリリースチェック。"
+      ko: "Python 환경 관리, 보안 경계, 리포지토리 빌드 및 릴리스 검사."
+      tr: "Python ortam yönetimi, güvenlik sınırları ve depo derleme ile sürüm kontrolleri."
+    landing:
+      en: "python-environments"
+      zh: "zh-cn-python-environments"
+      ja: "ja-python-environments"
+      ko: "ko-python-environments"
+      tr: "tr-python-environments"
+    topics:
+      - en: python-environments
+        zh: zh-cn-python-environments
+        ja: ja-python-environments
+        ko: ko-python-environments
+        tr: tr-python-environments
+      - en: security
+        zh: zh-cn-security
+        ja: ja-security
+        ko: ko-security
+        tr: tr-security
+      - en: development
+        zh: zh-cn-development
+        ja: ja-development
+        ko: ko-development
+        tr: tr-development

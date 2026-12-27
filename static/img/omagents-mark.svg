@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" width="44" height="44" role="img" aria-label="OmAgents">
+  <rect x="2" y="2" width="40" height="40" rx="11" fill="#102c42" stroke="#3d789d" stroke-width="1.4"/>
+  <path d="M22 17V12M27 22h5M22 27v5M17 22h-5" fill="none" stroke="#5eb7ff" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="22" cy="10.5" r="2.4" fill="#5eb7ff"/>
+  <circle cx="33.5" cy="22" r="2.4" fill="#9ce2bf"/>
+  <circle cx="22" cy="33.5" r="2.4" fill="#5eb7ff"/>
+  <circle cx="10.5" cy="22" r="2.4" fill="#9ce2bf"/>
+  <circle cx="22" cy="22" r="4.2" fill="#0b1f33" stroke="#9ce2bf" stroke-width="2"/>
+  <circle cx="22" cy="22" r="1.5" fill="#9ce2bf"/>
+</svg>

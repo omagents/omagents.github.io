@@ -1,0 +1,87 @@
+{% extends "left-aside.html" %}
+
+{%- block head -%}
+{% set page_lang = "en" %}
+{% set nav = load_data(path="_data/nav.yml", format="yaml") %}
+{% for entry in nav.languages %}
+  {% if entry.slug_prefix != "" and (page.slug == entry.slug_prefix or page.slug is starting_with(pat=entry.slug_prefix ~ "-")) %}
+    {% set_global page_lang = entry.code %}
+  {% endif %}
+{% endfor %}
+{% set location_json %}{{< docs_topic_location slug={page.slug} locale={page_lang} />}}{% endset %}
+{% set location = load_data(literal=location_json, format="json") %}
+{% set section_title = location.title %}
+{% set section_id = location.section %}
+{% set ui = nav.ui | get(key=page_lang) %}
+{% set search_breadcrumb = ui.breadcrumb %}
+{% if section_title %}{% set search_breadcrumb = search_breadcrumb ~ " › " ~ section_title %}{% endif %}
+{%- endblock head -%}
+
+{% block breadcrumbs %}
+{%- set page_lang = "en" -%}
+{%- set nav = load_data(path="_data/nav.yml", format="yaml") -%}
+{%- for entry in nav.languages -%}
+  {%- if entry.slug_prefix != "" and (page.slug == entry.slug_prefix or page.slug is starting_with(pat=entry.slug_prefix ~ "-")) -%}
+    {%- set_global page_lang = entry.code -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- set ui = nav.ui | get(key=page_lang) -%}
+{%- set location_json %}{{< docs_topic_location slug={page.slug} locale={page_lang} />}}{% endset -%}
+{%- set location = load_data(literal=location_json, format="json") -%}
+{%- set section_title = location.title -%}
+{%- set section_id = location.section -%}
+{%- set en_docs_section = get_section(path="topics/_index.md") -%}
+{%- set docs_index_path = en_docs_section.path -%}
+{%- for entry in nav.languages -%}
+  {%- if entry.code == page_lang -%}
+    {%- if entry.index_path is ending_with(pat="_index.md") -%}
+      {%- set lang_index = get_section(path=entry.index_path) -%}
+    {%- else -%}
+      {%- set lang_index = get_page(path=entry.index_path) -%}
+    {%- endif -%}
+    {%- set_global docs_index_path = lang_index.path -%}
+  {%- endif -%}
+{%- endfor -%}
+<nav class="docs-breadcrumbs" aria-label="{% if page_lang == 'zh' %}面包屑导航{% else %}Breadcrumb{% endif %}">
+    <a href="{{ docs_index_path }}">{{ ui.breadcrumb }}</a>
+    {% if section_title %}<span aria-hidden="true">/</span><span>{{ section_title }}</span>{% endif %}
+    <span aria-hidden="true">/</span><span class="docs-breadcrumb-current">{{ page.title }}</span>
+</nav>
+{% endblock breadcrumbs %}
+
+{% block main_content %}
+{%- set page_lang = "en" -%}
+{%- set nav = load_data(path="_data/nav.yml", format="yaml") -%}
+{%- for entry in nav.languages -%}
+  {%- if entry.slug_prefix != "" and (page.slug == entry.slug_prefix or page.slug is starting_with(pat=entry.slug_prefix ~ "-")) -%}
+    {%- set_global page_lang = entry.code -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- set ui = nav.ui | get(key=page_lang) -%}
+{%- set location_json %}{{< docs_topic_location slug={page.slug} locale={page_lang} />}}{% endset -%}
+{%- set location = load_data(literal=location_json, format="json") -%}
+{%- set section_id = location.section -%}
+<h1 class="docs-page-title">{{ page.title }}</h1>
+<div class="docs-title-rule" aria-hidden="true"></div>
+<div class="docs-prose">
+{{ page.content | safe }}
+</div>
+<div class="edit_box">
+    <a href="{{ config.extra.docs_edit_base }}{{ page.slug }}.md">{{ ui.edit }}</a>
+</div>
+{{< docs_pager current={page.slug} locale={page_lang} />}}
+{% endblock main_content %}
+
+{% block related_content %}
+{%- set page_lang = "en" -%}
+{%- set nav = load_data(path="_data/nav.yml", format="yaml") -%}
+{%- for entry in nav.languages -%}
+  {%- if entry.slug_prefix != "" and (page.slug == entry.slug_prefix or page.slug is starting_with(pat=entry.slug_prefix ~ "-")) -%}
+    {%- set_global page_lang = entry.code -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- set location_json %}{{< docs_topic_location slug={page.slug} locale={page_lang} />}}{% endset -%}
+{%- set location = load_data(literal=location_json, format="json") -%}
+{%- set section_id = location.section -%}
+{{< docs_nav_sections current={page.slug} open={section_id} locale={page_lang} />}}
+{% endblock related_content %}

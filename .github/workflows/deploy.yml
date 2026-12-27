@@ -1,0 +1,68 @@
+name: Deploy Website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Zola
+        run: |
+          set -euo pipefail
+          curl -sSfL --retry 3 \
+            https://github.com/getzola/zola/releases/download/v0.23.6/zola-v0.23.6-x86_64-unknown-linux-gnu.tar.gz \
+            -o "$RUNNER_TEMP/zola.tar.gz"
+          tar -xzf "$RUNNER_TEMP/zola.tar.gz" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Build site
+        run: zola build
+      - name: Check links
+        run: python3 build/check_links.py
+      - name: Test documentation examples
+        run: python3 build/test_docs_examples.py
+      - name: Install Pagefind
+        env:
+          PAGEFIND_VERSION: v1.6.0
+          # The extended binary is required to segment Chinese/Japanese/Korean/Thai text.
+          PAGEFIND_SHA256: 20a992fd64af2ee4fbf39b99245a1135303b6813f79af7ac72a5e27247919b07
+        run: |
+          set -euo pipefail
+          curl -sSfL --retry 3 \
+            "https://github.com/Pagefind/pagefind/releases/download/${PAGEFIND_VERSION}/pagefind_extended-${PAGEFIND_VERSION}-x86_64-unknown-linux-musl.tar.gz" \
+            -o "$RUNNER_TEMP/pagefind.tar.gz"
+          echo "${PAGEFIND_SHA256}  $RUNNER_TEMP/pagefind.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/pagefind.tar.gz" -C "$RUNNER_TEMP" pagefind_extended
+          "$RUNNER_TEMP/pagefind_extended"
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

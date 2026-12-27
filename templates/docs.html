@@ -1,0 +1,59 @@
+{% extends "default.html" %}
+
+{% block content %}
+{%- set nav = load_data(path="_data/nav.yml", format="yaml") -%}
+{%- if page is defined -%}
+  {%- set docs_title = page.title -%}
+  {%- set docs_desc = page.description | default(value="") -%}
+  {%- set docs_content = page.content -%}
+  {%- set docs_slug = page.slug | default(value="") -%}
+  {%- set docs_path = page.relative_path | default(value="") -%}
+  {%- set docs_permalink = page.permalink | default(value="/") -%}
+  {%- set docs_url_path = page.path | default(value="/") -%}
+{%- else -%}
+  {%- set docs_title = section.title -%}
+  {%- set docs_desc = section.description | default(value="") -%}
+  {%- set docs_content = section.content -%}
+  {%- set docs_slug = section.slug | default(value="") -%}
+  {%- set docs_path = section.relative_path | default(value="") -%}
+  {%- set docs_permalink = section.permalink | default(value="/") -%}
+  {%- set docs_url_path = section.path | default(value="/") -%}
+{%- endif -%}
+{%- set lang_json %}{{< language_context slug={docs_slug} path={docs_path} permalink={docs_permalink} url_path={docs_url_path} />}}{% endset -%}
+{%- set lang_ctx = load_data(literal=lang_json, format="json") -%}
+{%- set page_lang = lang_ctx.current -%}
+{%- set ui = nav.ui | get(key=page_lang) -%}
+<main>
+<div class="docs-index-page">
+    <div class="docs-index-backdrop" aria-hidden="true"></div>
+    <div class="site-container docs-index-container">
+        <div class="docs-index-hero">
+            <h1>{{ docs_title }}</h1>
+            {% if docs_desc %}<p>{{ docs_desc }}</p>{% endif %}
+            <div class="docs-title-rule" aria-hidden="true"></div>
+        </div>
+        <div class="docs-index-grid">
+            {% for item in nav.sections %}
+            {% set section_title = item.titles | get(key=page_lang, default=item.titles | get(key="en")) %}
+            {% set section_summary = item.summaries | get(key=page_lang, default=item.summaries | get(key="en")) %}
+            {% set landing_slug = item.landing | get(key=page_lang, default=item.landing | get(key="en")) %}
+            {% set landing_page = get_page(path="topics/" ~ landing_slug ~ ".md") %}
+            <a class="docs-index-card" href="{{ landing_page.path }}">
+                <div class="docs-index-card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                </div>
+                <h2>{{ section_title }}</h2>
+                <p>{{ section_summary }}</p>
+                <span class="docs-index-card-link">{{ ui.open_guide }} <span aria-hidden="true">&rarr;</span></span>
+            </a>
+            {% endfor %}
+        </div>
+        {% if docs_content %}
+        <div class="docs-index-note">
+            {{ docs_content | safe }}
+        </div>
+        {% endif %}
+    </div>
+</div>
+</main>
+{% endblock content %}

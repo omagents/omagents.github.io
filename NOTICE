@@ -1,0 +1,17 @@
+OmAgents Website
+Copyright 2026 The OmAgents Authors
+
+Site templates, styles, and static assets in this repository are adapted from
+the OpenStor website (https://github.com/openstor/website), which adapted them
+from the valkey.io website (https://github.com/valkey-io/valkey-io.github.io),
+licensed under the BSD 3-Clause License. The original copyright and license
+text is retained in LICENSE-valkey-website.
+
+The dark homepage and documentation visual style follows the OpenStor website,
+which was inspired by the documentdb.github.io website
+(https://github.com/documentdb/documentdb.github.io).
+
+Documentation content under content/ is derived from the OmAgents repository
+(https://github.com/omagents/omagents) and its localized README files, and is
+MIT-licensed. The OmAgents brand mark and social preview assets were designed
+for this project in the same visual language.

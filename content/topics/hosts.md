@@ -1,0 +1,18 @@
++++
+title = "Hosts and support matrix"
+description = "Compare OpenCode, Codex, DeepSeek Harness, and Pi integration surfaces, installed capabilities, and recovery behavior."
++++
+
+## Support Matrix
+
+| Host or role                          | Package                    | Installation                                          | Skills                                          | Background execution and recovery                                                                                                                        | Management surface                                                                      |
+| :------------------------------------ | :------------------------- | :---------------------------------------------------- | :---------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------- |
+| **OpenCode 1.x and OpenCode 2.x**     | `@omagents/omagents`       | `npx @omagents/omagents`                              | **31**: 16 OmAgents + 15 Superpowers            | V1 uses `task(background: true)`; V2 uses native `subagent(...)`, which is always background. Process-local Core Job Board, completion delivery, and recovery. | `/ps`, `parallel_status`, `cancel_task`, parent-context results, and OpenCode TUI state |
+| **Codex**                             | `@omagents/omagents-codex` | `npx @omagents/omagents-codex`                        | **31**: 16 OmAgents + 15 Superpowers            | Codex-native subagents. The OpenCode parallel engine and DSH Web Job Board are not installed.                                                            | Codex-native interface and skills                                                       |
+| **DeepSeek Harness (DSH)**            | `@omagents/omagents-dsh`   | `dsh plugin --profile web add @omagents/omagents-dsh` | **31**: 16 OmAgents + 15 Superpowers            | Native asynchronous `subagent` lifecycle, process-local Board, cancellation, recovery, `/ps`, `parallel_status`, and `cancel_task`                         | Authorized Remote `watchJobs` stream plus a native React Web Job Board                  |
+| **Pi**                                | `@omagents/omagents-pi`    | `npx @omagents/omagents-pi`                           | **31**: 16 OmAgents + 15 Superpowers            | Real background `pi` child sessions through a Session-local Core Job Board, persisted at `sessions/<parentSessionId>/board.jsonl`, with cancellation and restart recovery | `/ps`, `parallel_status`, `cancel_task`, and parent-context outcomes                    |
+| **Shared library, not a host plugin** | `@omagents/core`           | Automatic dependency; no separate user install        | Shared skill definitions and Superpowers assets | Host-neutral execution state, persistence, MCP resolution, research assets, and Python environments                                                      | No standalone UI                                                                        |
+
+All host packages depend only on the aligned Core version, never on another host package.
+
+**OpenCode 1.x is frozen.** Upstream stopped shipping it (last release `v1.19.6`, 2026-11-17) and its installer now offers the upgrade to OpenCode 2, which cannot load V1 plugin code. OmAgents keeps the dual entry point only so 1.x users keep working, adds no V1-only features, and removes that support in the first release published on or after **2027-05-01**.
