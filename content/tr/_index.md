@@ -1,6 +1,6 @@
 +++
 title = "OmAgents"
-description = "OmAgents ve Steward: çoklu host becerileri, MCP, kalıcı arka plan işleri, Deep Research ve insan denetimli çoklu depo bakımı için açık agent altyapısı."
+description = "OmAgents, dört agent host'unu 31 beceri, MCP, kalıcı işler ve Deep Research ile genişletir; Steward, Tasarım aşamasındaki kendi kendine barındırılan bir çoklu depo bakım agent'ıdır."
 template = "index.html"
 [extra]
 body_class = "homepage"

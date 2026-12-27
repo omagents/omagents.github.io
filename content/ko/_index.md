@@ -1,6 +1,6 @@
 +++
 title = "OmAgents"
-description = "OmAgents와 Steward: 멀티 호스트 skills, MCP, 영구 백그라운드 작업, Deep Research, 사람이 제어하는 멀티 리포지토리 유지보수를 위한 개방형 agent 인프라."
+description = "OmAgents는 네 가지 agent 호스트에 31개 skills, MCP, 영구 작업, Deep Research를 확장하며, Steward는 설계 단계의 자체 호스팅 멀티 리포지토리 유지보수 agent입니다."
 template = "index.html"
 [extra]
 body_class = "homepage"

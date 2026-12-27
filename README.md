@@ -1,6 +1,6 @@
 # OmAgents Website
 
-Source for the [omagents.github.io](https://omagents.github.io) documentation website (`omagents/omagents.github.io`). The site is built with [Zola](https://www.getzola.org/) 0.23. Its dark homepage and documentation layout follow the same visual system as the OpenStor website, while remaining on Zola templates and Markdown content here. Search is built in CI with [Pagefind](https://pagefind.app/) using the extended binary for Chinese, Japanese, Korean, and Thai segmentation.
+Source for the [omagents.github.io](https://omagents.github.io) documentation website (`omagents/omagents.github.io`). The site is built with [Zola](https://www.getzola.org/) 0.23. Its unified OmAgents + Steward homepage uses a static, two-track system map and the same dark visual system as the OpenStor website, while remaining on Zola templates and Markdown content here. Search is built in CI with [Pagefind](https://pagefind.app/) using the extended binary for Chinese, Japanese, Korean, and Thai segmentation.
 
 This repository is the canonical home for user-facing OmAgents documentation across the project:
 
@@ -44,7 +44,7 @@ Search is built in CI after `zola build` with Pagefind's extended binary, which 
 
 ## Content layout
 
-- `content/_index.md`, `content/zh-cn/_index.md`, `content/ja/_index.md`, `content/ko/_index.md`, and `content/tr/_index.md` with `templates/index.html` — localized home pages.
+- `content/_index.md`, `content/zh-cn/_index.md`, `content/ja/_index.md`, `content/ko/_index.md`, and `content/tr/_index.md` with `templates/index.html` — localized unified home pages with OmAgents installation and Steward design-phase entry points.
 - `content/topics/` — documentation topics, including the Steward topic (`steward`, `zh-cn-steward`, `ja-steward`, `ko-steward`, `tr-steward`). English pages use bare slugs; localized pages use their language prefix (`zh-cn-`, `ja-`, `ko-`, `tr-`).
 - `_data/nav.yml` — languages, localized UI labels, documentation menu sections, and localized topic slug pairs.
 - `templates/` and `sass/` — site layout and dark theme shared with the OpenStor website visual system; base documentation utilities and fonts retain valkey.io provenance.
@@ -52,6 +52,8 @@ Search is built in CI after `zola build` with Pagefind's extended binary, which 
 - `static/assets/js/docs-sections.js` and `copy-code.js` — H2 section cards and code-block copy buttons on documentation pages.
 - `build/` — documentation checks run in CI.
 - `docs/plans/` — implementation plans for website changes (not published as site content).
+- `docs/specs/` — reviewed website design specifications, including the unified homepage direction.
+- `docs/reports/` — implementation verification reports with actual build, link, test, and browser evidence.
 
 ## Checks
 

@@ -1,6 +1,6 @@
 +++
 title = "OmAgents"
-description = "OmAgents 与 Steward：开放 Agent 基础设施，涵盖多宿主 skills、MCP、持久后台工作、Deep Research，以及人工可控的多仓库维护。"
+description = "OmAgents 为四个 Agent 宿主扩展 31 个 skills、MCP、持久任务与 Deep Research；Steward 是处于设计阶段的自托管多仓库维护 Agent。"
 template = "index.html"
 [extra]
 body_class = "homepage"

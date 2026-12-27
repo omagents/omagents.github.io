@@ -1,6 +1,6 @@
 +++
 title = "OmAgents"
-description = "OmAgents and Steward: open agent infrastructure for multi-host skills, MCP, durable background work, Deep Research, and human-controlled multi-repository maintenance."
+description = "OmAgents extends four agent hosts with 31 skills, MCP, durable jobs, and Deep Research; Steward is a Design phase self-hosted multi-repository maintenance agent."
 template = "index.html"
 [extra]
 body_class = "homepage"

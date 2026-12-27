@@ -30,6 +30,12 @@
 {%- set current_lang = lang_ctx.current -%}
 {%- set nav = load_data(path="_data/nav.yml", format="yaml") -%}
 {%- set ui = nav.ui | get(key=current_lang) -%}
+{%- for section in nav.sections %}
+  {%- if section.id == "steward" %}
+    {%- set steward_slug = section.landing | get(key=current_lang, default=section.landing | get(key="en")) %}
+    {%- set_global steward_page = get_page(path="topics/" ~ steward_slug ~ ".md") %}
+  {%- endif %}
+{%- endfor %}
 {%- set_global current_short = current_lang -%}
 {%- for entry in lang_ctx.languages -%}
   {%- if entry.code == current_lang -%}{%- set_global current_short = entry.short -%}{%- endif -%}
@@ -114,7 +120,19 @@
             </div>
           </details>
 
-          <a class="site-nav-link" href="https://github.com/omagents/omagents/releases" target="_blank" rel="noopener noreferrer">{{ ui.releases }}</a>
+          <details class="site-nav-dropdown site-nav-projects">
+            <summary class="site-nav-link">
+              {{ ui.projects }}
+              <svg class="site-nav-caret" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
+            </summary>
+            <div class="site-nav-panel">
+              <a href="{{ lang_ctx.home }}#omagents"><span>OmAgents</span><small>{{ ui.projects_available }}</small></a>
+              <a href="{{ steward_page.path }}"><span>Steward</span><small>{{ ui.projects_design_phase }}</small></a>
+              <a href="https://github.com/omagents/omagents/releases" target="_blank" rel="noopener noreferrer">{{ ui.releases }}</a>
+              <a href="https://github.com/omagents/omagents" target="_blank" rel="noopener noreferrer">OmAgents · GitHub</a>
+              <a href="https://github.com/omagents/steward" target="_blank" rel="noopener noreferrer">Steward · GitHub</a>
+            </div>
+          </details>
         </div>
 
         <div class="site-nav-actions">

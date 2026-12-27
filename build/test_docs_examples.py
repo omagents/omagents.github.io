@@ -6,6 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import re
 import subprocess
+import struct
 import sys
 import tempfile
 import tomllib
@@ -39,6 +40,13 @@ HOME_ROUTES = {
     "ko": "ko/index.html",
     "tr": "tr/index.html",
 }
+PROJECTS_LABELS = {
+    "en": "Projects",
+    "zh": "项目",
+    "ja": "プロジェクト",
+    "ko": "프로젝트",
+    "tr": "Projeler",
+}
 HOME_LOCALES = {
     "en": {"prefix": "", "available": "Available", "design": "Design phase", "runtime": "Runtime not implemented. The approved design, implementation plan, and runbooks are available now."},
     "zh": {"prefix": "zh-cn-", "available": "已发布", "design": "设计阶段", "runtime": "运行时尚未实现。已批准的设计规格、实施计划与 runbooks 现已发布。"},
@@ -59,9 +67,13 @@ dsh plugin --profile web add @omagents/omagents-dsh
 npx @omagents/omagents-pi"""
 
 
-def load_home_frontmatter(relative_path):
+def load_home_data(relative_path):
     text = (ROOT / "content" / relative_path).read_text(encoding="utf-8")
-    return tomllib.loads(text.split("+++", 2)[1])["extra"]
+    return tomllib.loads(text.split("+++", 2)[1])
+
+
+def load_home_frontmatter(relative_path):
+    return load_home_data(relative_path)["extra"]
 
 
 def data_shape(value):
@@ -448,6 +460,69 @@ class InstallationDocumentationTests(unittest.TestCase):
                     tag = match.group(0)
                     if 'rel="stylesheet"' in tag:
                         self.assertTrue(match.group(1).startswith("/"), match.group(1))
+
+    def test_unified_homepage_shell_and_social_contract(self):
+        nav_text = (ROOT / "_data/nav.yml").read_text(encoding="utf-8")
+        config = tomllib.loads((ROOT / "config.toml").read_text(encoding="utf-8"))
+        self.assertIn("OmAgents", config["extra"]["site_description"])
+        self.assertIn("Steward", config["extra"]["site_description"])
+        self.assertIn("design phase", config["extra"]["site_description"].lower().replace("-", " "))
+        self.assertNotIn("home-hero-slider.js", (ROOT / "templates/includes/head.html").read_text(encoding="utf-8"))
+
+        for lang in HOME_ROUTES:
+            with self.subTest(lang=lang, contract="shell and social"):
+                prefix = HOME_LOCALES[lang]["prefix"]
+                home_prefix = "/" if lang == "en" else f"/{lang}/"
+                if lang == "zh":
+                    home_prefix = "/zh-cn/"
+                self.assertIn("projects:", nav_text)
+                self.assertIn("footer_blurb:", nav_text)
+                description = load_home_data(HOME_PAGES[lang])["description"]
+                self.assertIn("OmAgents", description)
+                self.assertIn("Steward", description)
+                self.assertIn(HOME_LOCALES[lang]["design"], description)
+
+                for route in (HOME_ROUTES[lang], f"topics/{prefix}install/index.html"):
+                    document = (ROOT / "public" / route).read_text(encoding="utf-8")
+                    self.assertIn("site-nav-projects", document)
+                    self.assertIn(PROJECTS_LABELS[lang], document)
+                    self.assertIn(f'href="{home_prefix}#omagents"', document)
+                    self.assertIn(f'href="/topics/{prefix}steward/"', document)
+                    self.assertIn(HOME_LOCALES[lang]["design"], document)
+                    self.assertIn("https://github.com/omagents/omagents/releases", document)
+                    self.assertIn("https://github.com/omagents/omagents", document)
+                    self.assertIn("https://github.com/omagents/steward", document)
+                    footer = re.search(r"<footer\b[^>]*>(.*?)</footer>", document, re.DOTALL)
+                    self.assertIsNotNone(footer)
+                    footer_text = visible_text(footer.group(1))
+                    self.assertIn("OmAgents", footer_text)
+                    self.assertIn("Steward", footer_text)
+
+                document = generated_home(lang)
+                self.assertIn('property="og:image" content="https://omagents.github.io/img/omagents-banner.png"', document)
+                self.assertIn('property="og:image:type" content="image/png"', document)
+                self.assertIn('property="og:image:width" content="1200"', document)
+                self.assertIn('property="og:image:height" content="630"', document)
+                self.assertIn('name="twitter:card" content="summary_large_image"', document)
+                for property_name in ("og:image:alt", "twitter:image:alt"):
+                    match = re.search(rf'<meta\b[^>]*(?:property|name)="{re.escape(property_name)}"[^>]*content="([^"]+)"', document)
+                    self.assertIsNotNone(match, property_name)
+                    alt = unescape(match.group(1))
+                    self.assertIn("OmAgents", alt)
+                    self.assertIn("Steward", alt)
+
+        svg = (ROOT / "static/img/omagents-banner.svg").read_text(encoding="utf-8")
+        self.assertIn('width="1200"', svg)
+        self.assertIn('height="630"', svg)
+        self.assertIn('viewBox="0 0 1200 630"', svg)
+        self.assertIn("OmAgents", svg)
+        self.assertIn("Steward", svg)
+        self.assertIn("Build beyond the prompt.", svg)
+        png_path = ROOT / "static/img/omagents-banner.png"
+        self.assertTrue(png_path.is_file(), "missing social PNG")
+        png = png_path.read_bytes()
+        self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual(struct.unpack(">II", png[16:24]), (1200, 630))
 
 
 if __name__ == "__main__":
