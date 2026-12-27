@@ -65,6 +65,7 @@ TOPIC_PAIRS = {
         "ko-development",
         "tr-development",
     ],
+    "steward": ["steward", "zh-cn-steward", "ja-steward", "ko-steward", "tr-steward"],
 }
 
 

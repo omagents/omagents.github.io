@@ -397,3 +397,29 @@ sections:
         ja: ja-development
         ko: ko-development
         tr: tr-development
+
+  - id: steward
+    titles:
+      en: "Steward"
+      zh: "Steward"
+      ja: "Steward"
+      ko: "Steward"
+      tr: "Steward"
+    summaries:
+      en: "Self-hosted multi-repository maintenance agent for GitHub, Gitea, and GitLab with sandboxed Pi workers, draft change requests, and fail-closed publication."
+      zh: "面向 GitHub、Gitea 与 GitLab 的自托管多仓库维护 Agent，提供沙箱化 Pi worker、Draft 变更请求与 fail-closed 发布校验。"
+      ja: "GitHub、Gitea、GitLab 向けのセルフホスト型マルチリポジトリ保守エージェント。サンドボックス化された Pi worker、Draft 変更リクエスト、fail-closed 公開検証を備えます。"
+      ko: "GitHub, Gitea, GitLab을 위한 자체 호스팅 멀티 리포지토리 유지보수 에이전트. 샌드박스 Pi worker, Draft 변경 요청, fail-closed 게시 검증을 제공합니다."
+      tr: "GitHub, Gitea ve GitLab için kendi kendine barındırılan çoklu depo bakım ajanı; sandbox'lı Pi worker'ları, Draft değişiklik istekleri ve fail-closed yayın doğrulaması."
+    landing:
+      en: "steward"
+      zh: "zh-cn-steward"
+      ja: "ja-steward"
+      ko: "ko-steward"
+      tr: "tr-steward"
+    topics:
+      - en: steward
+        zh: zh-cn-steward
+        ja: ja-steward
+        ko: ko-steward
+        tr: tr-steward

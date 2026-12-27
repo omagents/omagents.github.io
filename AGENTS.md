@@ -4,9 +4,9 @@ This repository (`omagents/omagents.github.io`) hosts the user-facing documentat
 
 ## Scope
 
-- This repository is the canonical home for user-facing documentation of the OmAgents project family: the Core package and the OpenCode, Codex, DeepSeek Harness, and Pi host integrations.
-- The product repository [`omagents/omagents`](https://github.com/omagents/omagents) keeps code-coupled documents: `README.md` in all supported languages, `AGENTS.md`, `SECURITY.md`, `CONTRIBUTING.md`, specifications, plans, provenance, release records, and package READMEs.
-- Update documentation in this repository in the same change as the corresponding behavior change. During development, product repositories are checked out alongside this repository.
+- This repository is the canonical home for user-facing documentation of the OmAgents project family: the Core package and the OpenCode, Codex, DeepSeek Harness, and Pi host integrations, plus the sibling [`omagents/steward`](https://github.com/omagents/steward) maintenance agent.
+- The product repositories keep code-coupled documents: [`omagents/omagents`](https://github.com/omagents/omagents) holds the toolkit `README.md` in all supported languages, `AGENTS.md`, `SECURITY.md`, `CONTRIBUTING.md`, specifications, plans, provenance, release records, and package READMEs; [`omagents/steward`](https://github.com/omagents/steward) holds its five-language READMEs, `AGENTS.md`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, design spec, implementation plan, and runbooks.
+- Update documentation in this repository in the same change as the corresponding behavior change. During development, product repositories are checked out alongside this repository (`../omagents`, `../steward`, and `../.github`).
 
 ## Language
 
@@ -21,7 +21,7 @@ This repository (`omagents/omagents.github.io`) hosts the user-facing documentat
 - Add new pages to `_data/nav.yml` in the correct section and order, including every localized slug.
 - Internal links use site paths such as `/topics/hosts/` (or the localized path such as `/topics/zh-cn-hosts/`). External links use the canonical repository URL.
 - Keep documentation aligned with the implementation: fail-closed behavior, unsupported states, and safety restrictions must be documented as they exist.
-- Factual sources are the English and localized README files plus `AGENTS.md` and `SECURITY.md` in `omagents/omagents`. Do not invent capabilities, compatibility ranges, or platform support.
+- Factual sources are the English and localized README files plus `AGENTS.md` and `SECURITY.md` in `omagents/omagents` and `omagents/steward`, together with the Steward design spec, implementation plan, and runbooks. Do not invent capabilities, compatibility ranges, platform support, or implementation status.
 
 ## Build and verification
 

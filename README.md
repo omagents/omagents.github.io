@@ -9,8 +9,9 @@ This repository is the canonical home for user-facing OmAgents documentation acr
 - background Job Board behavior on OpenCode, DSH, and Pi
 - Loop Engineering, adaptive Deep Research, and shared LSP guides
 - Python environment, security, and development guides
+- Steward self-hosted multi-repository maintenance agent overview and safety model
 
-Code-coupled documents (`README.md`, `AGENTS.md`, `SECURITY.md`, `CONTRIBUTING.md`, specifications, plans, and package READMEs) remain in [`omagents/omagents`](https://github.com/omagents/omagents). Update user-facing documentation in this repository in the same change as the corresponding behavior change.
+Code-coupled documents (`README.md` in five languages, `AGENTS.md`, `SECURITY.md`, `CONTRIBUTING.md`, specifications, plans, and runbooks) remain in [`omagents/omagents`](https://github.com/omagents/omagents) and [`omagents/steward`](https://github.com/omagents/steward). Update user-facing documentation in this repository in the same change as the corresponding behavior change.
 
 ## Languages
 
@@ -44,7 +45,7 @@ Search is built in CI after `zola build` with Pagefind's extended binary, which 
 ## Content layout
 
 - `content/_index.md`, `content/zh-cn/_index.md`, `content/ja/_index.md`, `content/ko/_index.md`, and `content/tr/_index.md` with `templates/index.html` — localized home pages.
-- `content/topics/` — documentation topics. English pages use bare slugs; localized pages use their language prefix (`zh-cn-`, `ja-`, `ko-`, `tr-`).
+- `content/topics/` — documentation topics, including the Steward topic (`steward`, `zh-cn-steward`, `ja-steward`, `ko-steward`, `tr-steward`). English pages use bare slugs; localized pages use their language prefix (`zh-cn-`, `ja-`, `ko-`, `tr-`).
 - `_data/nav.yml` — languages, localized UI labels, documentation menu sections, and localized topic slug pairs.
 - `templates/` and `sass/` — site layout and dark theme shared with the OpenStor website visual system; base documentation utilities and fonts retain valkey.io provenance.
 - `static/assets/js/language.js` — header language dropdown, browser-language default, and saved preference across all five languages.
