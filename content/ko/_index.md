@@ -175,7 +175,7 @@ description = "OmAgents는 지원되는 호스트에서 영구적이고 범위�
 
 [[extra.shared_principles]]
 title = "결정론적 guardrail"
-description = "코드가 예산, 검증, 상태 전환을 담당합니다. 불확실하거나 승인되지 않은 Steward 게시는 추측하지 않고 중지됩니다."
+description = "코드가 예산, 검증, 상태 전환을 담당합니다. 불확실하거나 권한이 부여되지 않은 Steward 게시는 추측하지 않고 중지됩니다."
 
 [extra.ecosystem]
 eyebrow = "생태계"

@@ -175,7 +175,7 @@ description = "OmAgents は対応ホストで永続的かつスコープ付き�
 
 [[extra.shared_principles]]
 title = "決定論的な guardrail"
-description = "コードが予算、検証、状態遷移を管理します。不確実または承認されない Steward の公開は、推測せず停止します。"
+description = "コードが予算、検証、状態遷移を管理します。不確実または認可されていない Steward の公開は、推測せず停止します。"
 
 [extra.ecosystem]
 eyebrow = "エコシステム"

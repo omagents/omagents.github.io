@@ -32,16 +32,16 @@ Executed in this order after the final production change:
 
 ```text
 /tmp/omagents-zola-0.23.6/zola build
-→ Building site... Creating 70 pages (0 orphan) and 5 sections; Done in 100ms.
+→ Building site... Creating 70 pages (0 orphan) and 5 sections; Done in 101ms.
 
 python3 build/check_links.py
 → check_links: OK
 
 python3 build/test_docs_examples.py -v
-→ Ran 10 tests in 0.473s; OK
+→ Ran 10 tests in 0.454s; OK
 
 /tmp/omagents-pagefind-1.6.0/pagefind_extended --site public
-→ Pagefind v1.6.0 Extended; indexed 5 languages, 75 pages, 17,648 words, 10 filters.
+→ Pagefind v1.6.0 Extended; indexed 5 languages, 75 pages, 17,650 words, 10 filters.
 
 git diff --check
 → no errors
@@ -58,8 +58,8 @@ An earlier local checksum failure was a one-character transcription error in the
 ## Real-browser verification
 
 - **Engine:** Playwright Chromium `159.0.8154.6`
-- **Final result:** **337 checks, 0 failed checks, 0 console/page/resource failures**
-- **Evidence:** `.superpowers/sdd/2026-12-27-unified-homepage/browser-results.json`, `browser-run.log`, and 23 screenshots in the execution workspace. These are verification scratch files, not published site assets; the execution workspace is removed only after the final review is clean.
+- **Final result:** **338 checks, 0 failed checks, 0 console/page/resource failures**
+- **Evidence:** `/tmp/unified-homepage-final-browser/results.json`, `/tmp/unified-homepage-final-browser/green.log`, and 21 screenshots under `/tmp/unified-homepage-final-browser/`. These are verification scratch files, not published site assets; the execution workspace is removed only after the final review is clean.
 
 ### Layout matrix
 
@@ -104,7 +104,16 @@ All findings were resolved in one RED→GREEN pass:
 - Turkish uses `kapsamlandırılmış` for scoped Job Board/state instead of `kapsamlı` (comprehensive).
 - Generated workflow assertions use independent per-locale expected designed-workflow and human-review/merge strings, and assert both within `#maintenance-loop` instead of deriving the expected final title from the tested data alone.
 
-The expanded 337-check browser matrix and all repository gates passed after the fixes. No second reviewer was dispatched; the new regression tests and full green suite are the closure evidence.
+The expanded 337-check browser matrix and all repository gates passed after the first review fix pass. That pass did not dispatch a re-review; the new regression tests and full green suite were its closure evidence. A later user-requested internal final review is documented below.
+
+## Final internal re-review and residual fixes
+
+A separate fresh internal reviewer (`unified-homepage-final-review`, pi-5) independently verified the earlier clipping, no-JS, contrast, metadata, workflow-test, and localization fixes. It confirmed those closures and found two residual issues, recorded in `/tmp/unified-homepage-internal-final-review.md`:
+
+- The JA/KO shared-principle text still translated `unauthorized publication` as `承認されない` / `승인되지 않은` (unapproved), conflating work authorization with human change approval. It now uses `認可されていない` / `권한이 부여되지 않은`, with focused assertions that do not reject legitimate `承認済みの設計` / `승인된 설계` wording elsewhere.
+- Capability-card links, language-menu links, and the Pagefind trigger remained below 44px. They now have 4.4rem minimum dimensions, and the browser target assertion includes `.home-card-link`, `.lang-switch-menu a`, and `pagefind-modal-trigger`.
+
+The final expanded browser matrix is **338 checks with zero failures**, and all repository gates passed again. No `agy` result was used because its account quota remained unavailable; the independent agent-internal reviews and executable regression evidence are the final review record.
 
 ## Additional semantics and external-link evidence
 

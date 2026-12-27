@@ -352,12 +352,18 @@ class InstallationDocumentationTests(unittest.TestCase):
                     self.assertNotIn("telemetry", hero["map_label"].lower())
                     self.assertNotIn("承認", extra["steward_steps"][0]["title"])
                     self.assertIn("権限", extra["steward_steps"][0]["description"])
+                    principle = extra["shared_principles"][2]["description"]
+                    self.assertIn("認可されていない", principle)
+                    self.assertNotIn("承認されない", principle)
                 elif lang == "ko":
                     self.assertNotIn("PROJECTS", hero["eyebrow"])
                     self.assertNotIn("telemetry", hero["map_label"].lower())
                     final_description = extra["steward_steps"][-1]["description"]
                     self.assertIn("ready validator 검증을 통과하면", final_description)
                     self.assertNotIn("ready validator가 승인하면", final_description)
+                    principle = extra["shared_principles"][2]["description"]
+                    self.assertIn("권한이 부여되지 않은", principle)
+                    self.assertNotIn("승인되지 않은", principle)
                 elif lang == "tr":
                     scoped_text = repr({"capabilities": extra["capabilities"], "principles": extra["shared_principles"]})
                     self.assertNotIn("kapsamlı", scoped_text)
