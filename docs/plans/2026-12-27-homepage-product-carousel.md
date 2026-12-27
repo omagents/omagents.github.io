@@ -1,6 +1,6 @@
 # Homepage product carousel for OmAgents and Steward
 
-**Status:** Proposed, implementation not started.
+**Status:** Superseded; do not implement. See `docs/specs/2026-12-27-unified-homepage-design.md` for the unified, non-carousel direction.
 **Date:** 2026-12-27
 **Repository:** `omagents/omagents.github.io`
 **Design context:** The website already publishes a five-language Steward documentation topic and links to Steward from the footer and organization profile. The homepage currently presents only OmAgents in its hero and quickstart terminal.
