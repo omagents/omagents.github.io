@@ -368,6 +368,8 @@ a:hover {
     .site-nav-panel {
       position: static;
       width: 100%;
+      min-width: 0;
+      max-width: 100%;
       margin: 0.4rem 0 0;
       padding: 0 0 0.4rem 0.8rem;
       border: 0;
@@ -439,7 +441,9 @@ a:hover {
   left: 50%;
   z-index: 50;
   display: flex;
-  width: 24rem;
+  width: max-content;
+  min-width: 24rem;
+  max-width: min(32rem, calc(100vw - 3.2rem));
   flex-direction: column;
   margin-top: 1.2rem;
   padding: 0.6rem;
@@ -461,7 +465,8 @@ a:hover {
     font-size: 1.4rem;
     font-weight: 500;
     line-height: 1.4;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
 
     &:hover {
       background: var(--os-surface);
