@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Preserve exact OmAgents 0.29.0 install commands and approved Steward YAML; no fake CLI or runtime claim.
+- Preserve exact OmAgents 0.30.0 install commands and approved Steward YAML; no fake CLI or runtime claim.
 - Restore original OpenStor hero/section order and visual language; no abstract system map, 7/5 grid, or new frontend framework.
 - Autoplay every 7 seconds with independent pause on hover/focus/hidden and resume, and no timer under reduced motion. No Pause/Play control.
 - Dots indicate and select slides; keyboard and both terminal copy buttons work; no-JS exposes both slides and native dot anchors.

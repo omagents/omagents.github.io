@@ -370,6 +370,7 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertEqual(len(extra["provider_cards"]), 3)
                 self.assertEqual(len(extra["documentation_cards"]), 2)
                 self.assertEqual(len(extra["release_cards"]), 3)
+                self.assertEqual(extra["release_cards"][0]["title"], f'OmAgents {omagents["version"]}')
                 self.assertEqual(steward["providers"], ["GitHub", "Gitea", "GitLab"])
                 self.assertEqual(extra["maintenance"]["workflow_label"], locale["workflow"])
                 self.assertEqual(extra["steward_steps"][0]["title"], locale["authorize"])

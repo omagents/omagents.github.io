@@ -108,7 +108,7 @@ link_url = "https://github.com/omagents/omagents/releases"
 [[extra.release_cards]]
 id = "omagents"
 eyebrow = "OMAGENTS · 利用可能"
-title = "OmAgents 0.29.0"
+title = "OmAgents 0.30.0"
 description = "4つのネイティブ agent ホストに対応する 31 skills、MCP、永続ジョブ、適応型 Deep Research、共有 LSP。"
 link_text = "OmAgents リリース"
 link_url = "https://github.com/omagents/omagents/releases"

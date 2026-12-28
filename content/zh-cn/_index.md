@@ -108,7 +108,7 @@ link_url = "https://github.com/omagents/omagents/releases"
 [[extra.release_cards]]
 id = "omagents"
 eyebrow = "OMAGENTS · 已发布"
-title = "OmAgents 0.29.0"
+title = "OmAgents 0.30.0"
 description = "面向四个原生 Agent 宿主的 31 个 skills、MCP、持久任务、自适应 Deep Research 与共享 LSP。"
 link_text = "OmAgents 版本发布"
 link_url = "https://github.com/omagents/omagents/releases"

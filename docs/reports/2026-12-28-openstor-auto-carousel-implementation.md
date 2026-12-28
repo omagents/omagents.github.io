@@ -9,7 +9,7 @@
 ## Delivered result
 
 - Restored the original OpenStor-derived `home-hero-grid`: large product name, left copy/actions/badges, right quickstart terminal, and the original release/capabilities/why/runtime/documentation/CTA section rhythm.
-- OmAgents shows the exact four install commands at 0.29.0. Steward shows the approved `config/steward.yaml` shape with an explicit runtime-not-implemented badge, not a fake running session.
+- OmAgents shows the exact four install commands at 0.30.0. Steward shows the approved `config/steward.yaml` shape with an explicit runtime-not-implemented badge, not a fake running session.
 - Added automatic alternation every 7 seconds. OmAgents starts first, Steward follows, then OmAgents returns. Copy and terminal switch atomically.
 - Added two small dots with current-product indication and native anchor links. Clicking a dot selects the product directly. ArrowLeft, ArrowRight, Home, and End work without timed focus theft.
 - Autoplay pauses on hero hover and focus, resumes on mouseleave/focusout, and also pauses on document hide. It does not run under `prefers-reduced-motion`; manual selection still works.
@@ -25,16 +25,16 @@ Executed after the independent review fixes:
 
 ```text
 /tmp/omagents-zola-0.23.6/zola build
-→ Creating 70 pages (0 orphan) and 5 sections; done in 93ms
+→ Creating 70 pages (0 orphan) and 5 sections; done in 95ms
 
 python3 build/check_links.py
 → check_links: OK
 
 python3 build/test_docs_examples.py -v
-→ Ran 13 tests in 0.456s; OK
+→ Ran 13 tests in 0.454s; OK
 
 /tmp/omagents-pagefind-1.6.0/pagefind_extended --site public
-→ Indexed 5 languages, 75 pages, 17,293 words, 10 filters
+→ Indexed 5 languages, 75 pages, 17,288 words, 10 filters
 
 python3 /tmp/openstor-auto-carousel-browser-verify.py
 → 413 checks, 0 failed checks, 0 console/page/resource failures
@@ -81,3 +81,5 @@ git diff --check
 
 - No external social-crawler preview, dedicated NVDA/JAWS/VoiceOver session, independent native-language editorial review, Lighthouse/Web Vitals score, or search-relevance evaluation is claimed.
 - Independent internal review completed at `/tmp/openstor-auto-carousel-internal-review.md`. Its overlapping-pause, documentation-link, mobile-geometry, localization, region-name, and spec/plan findings were fixed with RED→GREEN regressions; the final browser matrix is 413/413.
+- Focused final re-review at `/tmp/openstor-auto-carousel-final-review.md` concluded **Ready to merge: Yes**, with no Critical, Important, or Minor findings. It independently ran 62 additional targeted Chromium checks.
+- The reviewed branch was rebased onto user commit `ca053ed` (`docs: update release candidate version to 0.30.0`). Homepage version badges and release cards now align with 0.30.0; all other user documentation edits remain untouched.

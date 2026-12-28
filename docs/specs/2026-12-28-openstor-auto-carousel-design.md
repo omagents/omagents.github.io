@@ -31,7 +31,7 @@ Each slide is a real `home-hero-grid`:
 - Description: the existing concise MIT/native-host explanation.
 - Actions: Install OmAgents, Hosts and support matrix, Documentation.
 - Badges: `31 skills`, `MCP`, `Durable jobs`, `Deep Research`, `Shared LSP`.
-- Terminal: `Quick start · INSTALL`, `OMAGENTS v0.29.0`, the exact four existing install commands and environment note.
+- Terminal: `Quick start · INSTALL`, `OMAGENTS v0.30.0`, the exact four existing install commands and environment note.
 
 ### Steward slide
 
@@ -60,7 +60,7 @@ Use one small controller, `static/assets/js/home-product-carousel.js`, replacing
 
 Retain the original OpenStor section order and visual classes:
 
-1. **Latest from the projects:** three cards—OmAgents 0.29.0 availability, Steward approved design, and the shared native integration direction.
+1. **Latest from the projects:** three cards—OmAgents 0.30.0 availability, Steward approved design, and the shared native integration direction.
 2. **Capabilities:** four cards mixing OmAgents skills/MCP/jobs/research/LSP with Steward sandboxed maintenance and fail-closed publication.
 3. **Why the OmAgents organization:** native workflows, inspectable state, and deterministic/human-controlled guardrails.
 4. **Runtime and integrations:** the four existing OmAgents host cards with an emerald banner linking Steward providers and docs.

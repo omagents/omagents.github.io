@@ -108,7 +108,7 @@ link_url = "https://github.com/omagents/omagents/releases"
 [[extra.release_cards]]
 id = "omagents"
 eyebrow = "OMAGENTS · KULLANILABİLİR"
-title = "OmAgents 0.29.0"
+title = "OmAgents 0.30.0"
 description = "Dört yerel agent host'u için 31 beceri, MCP, kalıcı işler, uyarlanabilir Deep Research ve paylaşılan LSP."
 link_text = "OmAgents sürümleri"
 link_url = "https://github.com/omagents/omagents/releases"
