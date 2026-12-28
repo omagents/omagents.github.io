@@ -20,7 +20,7 @@
         <a class="home-product-tab home-product-tab-omagents" id="product-tab-omagents" role="tab" href="#product-panel-omagents" aria-controls="product-panel-omagents" aria-selected="true" tabindex="0">
           <strong>OmAgents</strong><span>{{ om.status }}</span>
         </a>
-        <a class="home-product-tab home-product-tab-steward" id="product-tab-steward" role="tab" href="#product-panel-steward" aria-controls="product-panel-steward" aria-selected="false" tabindex="-1">
+        <a class="home-product-tab home-product-tab-steward" id="product-tab-steward" role="tab" href="#product-panel-steward" aria-controls="product-panel-steward" aria-selected="false">
           <strong>Steward</strong><span>{{ steward.status }}</span>
         </a>
       </div>
@@ -43,8 +43,8 @@
             </div>
             <div class="home-quickstart home-product-terminal">
               <div class="home-terminal-head">
-                <span class="pill pill-blue">{{ om.quickstart_eyebrow }}</span>
-                <span class="home-version">v{{ om.version }}</span>
+                <span class="pill pill-blue">{{ om.quickstart_eyebrow }} · {{ om.quickstart_kind }}</span>
+                <span class="home-version">OMAGENTS v{{ om.version }}</span>
               </div>
               <h3>{{ om.quickstart_title }}</h3>
               <p class="home-quickstart-note">{{ om.quickstart_note }}</p>
@@ -75,7 +75,7 @@
             <div class="home-quickstart home-product-terminal">
               <div class="home-terminal-head">
                 <span class="pill pill-emerald">{{ steward.quickstart_eyebrow }}</span>
-                <span class="home-version">{{ steward.status }}</span>
+                <span class="home-version">{{ steward.quickstart_status }}</span>
               </div>
               <h3>{{ steward.quickstart_title }}</h3>
               <p class="home-quickstart-note">{{ steward.quickstart_note }}</p>

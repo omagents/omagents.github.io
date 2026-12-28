@@ -32,19 +32,19 @@ Executed after the final production change:
 
 ```text
 /tmp/omagents-zola-0.23.6/zola build
-→ Creating 70 pages (0 orphan) and 5 sections; done in 109ms
+→ Creating 70 pages (0 orphan) and 5 sections; done in 99ms
 
 python3 build/check_links.py
 → check_links: OK
 
 python3 build/test_docs_examples.py -v
-→ Ran 12 tests in 0.457s; OK
+→ Ran 12 tests in 0.453s; OK
 
 /tmp/omagents-pagefind-1.6.0/pagefind_extended --site public
 → Indexed 5 languages, 75 pages, 17,340 words, 10 filters
 
 python3 /tmp/product-stage-browser-verify.py
-→ 415 checks, 0 failed checks, 0 console/page/resource failures
+→ 432 checks, 0 failed checks, 0 console/page/resource failures
 
 git diff --check
 → no errors
@@ -89,6 +89,17 @@ git diff --check
 - Documentation-split tests failed on the mixed index/sidebar before filtering. Implementation then exposed a per-section landing-value issue and a Tera loop-scope issue; computing `steward_landing` once with `set_global` fixed both.
 - Browser checks initially produced locator-arity errors and a link-text-versus-href assertion error. These were corrected as test bugs rather than production defects. The final matrix is fully green.
 - Both default OmAgents and settled Steward slides, plus the equal product panels, were opened as images and visually inspected.
+
+## Independent review findings and resolution
+
+An independent internal reviewer (`product-stage-review`, pi-6) reproduced all declared gates from a clean archive and returned **With fixes**. Four issues were corrected with focused RED→GREEN evidence:
+
+- The static Steward tab had `tabindex="-1"`, making it unreachable without JavaScript. That static attribute was removed; the controller still applies roving values during enhancement. A no-JS keyboard test now tabs to Steward and activates it with Enter.
+- Product slides had no anchor offset, so the sticky header obscured the destination title. Slides now use `scroll-margin-top: 9rem`, and both direct-hash and no-JS activation assert that the H2 starts below the actual header bottom.
+- Inactive enhanced slides contributed their natural height to the mobile grid, producing avoidable whitespace. Below 1024px, inactive enhanced slides are `display: none` while the active slide is `display: block`. No-JS still shows both. Mobile assertions now require the container to match the active slide's natural height after each switch.
+- Terminal badges drifted from the approved labels. OmAgents now renders localized `quickstart_eyebrow + quickstart_kind` and `OMAGENTS v0.29.0`; Steward renders a dedicated localized `quickstart_status` rather than reusing the design-phase badge.
+
+No deferred minors remain. The final expanded matrix is **432 checks with zero failures**, including the new keyboard, anchor-position, mobile-height, and rendered-label assertions. The full review is preserved at `/tmp/product-stage-internal-review.md`.
 
 ## Not verified / remaining limits
 

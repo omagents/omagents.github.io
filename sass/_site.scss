@@ -1447,6 +1447,7 @@ a:hover {
 
 .home-product-slide {
   min-width: 0;
+  scroll-margin-top: 9rem;
 }
 
 .js .home-product-slides {
@@ -1773,8 +1774,13 @@ html[data-lang="ja"] .home-hero-title {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .home-product-slide {
+  .js .home-product-slide {
+    display: none;
     height: auto;
+  }
+
+  .js .home-product-slide.is-active {
+    display: block;
   }
 }
 

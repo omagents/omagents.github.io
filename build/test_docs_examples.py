@@ -334,6 +334,8 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertEqual(omagents["version"], "0.29.0")
                 self.assertEqual(omagents["quickstart_command"], EXPECTED_QUICKSTART)
                 self.assertTrue(omagents["quickstart_eyebrow"].strip())
+                self.assertTrue(omagents["quickstart_kind"].strip())
+                self.assertTrue(steward["quickstart_status"].strip())
 
                 for product, prefixes in {
                     "omagents": ["quickstart_link", "install_link", "hosts_link", "releases_link", "repository_link"],
@@ -434,6 +436,11 @@ class InstallationDocumentationTests(unittest.TestCase):
                         self.assertIn(command, visible_text(omagents_panel))
                 self.assertIn(extra["omagents"]["install_link_url"], omagents_panel)
                 self.assertIn(extra["omagents"]["hosts_link_url"], omagents_panel)
+                self.assertIn("quickstart_kind", extra["omagents"])
+                self.assertIn("quickstart_status", extra["steward"])
+                self.assertIn(f'{extra["omagents"]["quickstart_eyebrow"]} · {extra["omagents"]["quickstart_kind"]}', visible_text(omagents_panel))
+                self.assertIn(f'OMAGENTS v{extra["omagents"]["version"]}', visible_text(omagents_panel))
+                self.assertIn(extra["steward"]["quickstart_status"], visible_text(steward_panel))
                 for line in EXPECTED_STEWARD_QUICKSTART.splitlines():
                     if line.strip() and not line.startswith("#"):
                         self.assertIn(line.strip(), visible_text(steward_panel))
