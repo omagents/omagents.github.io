@@ -7,7 +7,7 @@ description = "GitHub, Gitea, GitLab을 위한 자체 호스팅 멀티 리포지
 
 [Steward](https://github.com/omagents/steward)는 자체 호스팅 단일 머신용 GitHub / Gitea / GitLab 멀티 리포지토리 유지보수 에이전트입니다. 프로바이더 URL, 유형, token, 명시적 리포지토리 허용 목록을 구성하면 Issue 구현, Issue 응답 / triage(`steward:reply`), 횟수 제한이 있는 플랫폼 CI 수정, Ready for review 전환, 신뢰할 수 있는 PR/MR 리뷰, 보안 업데이트, 주기적 janitor 정리, 검토된 retro 제안을 처리합니다.
 
-**프로젝트 상태:** Steward는 현재 설계 및 구현 계획 단계입니다. 승인된 설계 사양, 구현 계획, 런북은 리포지토리에 게시되어 있지만 런타임 코드는 아직 구현되지 않았습니다. 구현은 구현 계획의 Task 1부터 시작합니다.
+**프로젝트 상태:** 구현된 MVP · 미공개. MVP 런타임, CLI, 오프라인 테스트가 구현되었지만 아직 미공개이며 pilot은 완료되지 않았습니다. 프로덕션 draft-pr 쓰기에는 real-Podman, 적대적 수용 검사, openstor go/no-go 체크리스트가 필요합니다.
 
 ## 안전 모델
 

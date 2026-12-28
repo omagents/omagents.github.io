@@ -48,6 +48,13 @@ HOME_LOCALES = {
     "ko": {"prefix": "ko-", "available": "사용 가능", "design": "설계 단계", "runtime": "런타임은 아직 구현되지 않았습니다. 승인된 설계 사양, 구현 계획, runbooks를 지금 확인할 수 있습니다.", "authorize": "권한 부여", "workflow": "설계된 워크플로", "human": "사람의 검토 및 병합", "job_board": "Job Board 상태와 복구 의미는 호스트에 따라 다릅니다", "overbroad_job_board": "영구 Job Board 상태", "jobs_badge": "호스트 네이티브 작업", "release": "0.31.0 RC는 Deep Research plan brief, 한 단계 evidence 완료 helper, Pi 라이브 도구 스트립을 추가하며 31개 skills, MCP, 호스트 네이티브 작업, 공유 LSP를 제공합니다."},
     "tr": {"prefix": "tr-", "available": "Kullanılabilir", "design": "Tasarım aşaması", "runtime": "Çalışma zamanı henüz uygulanmadı. Onaylanmış tasarım belirtimi, uygulama planı ve runbook'lar şimdi kullanılabilir.", "authorize": "Yetkilendir", "workflow": "Tasarlanmış iş akışı", "human": "İnsan incelemesi ve birleştirme", "job_board": "Job Board durumu ve kurtarma anlamı host'a göre değişir", "overbroad_job_board": "kalıcı Job Board durumu", "jobs_badge": "Host'a özgü işler", "release": "0.31.0 RC; Deep Research plan brief'leri, tek adımlı evidence tamamlama yardımcısı ve Pi canlı araç şeridi ekler; 31 beceri, MCP, host'a özgü işler ve paylaşılan LSP sunar."},
 }
+STEWARD_STATUS = {
+    "en": {"status": "Implemented MVP · unreleased", "status_note": "Implemented MVP runtime, CLI, and offline tests; unreleased and pre-pilot. Production draft-pr writes still require real-Podman, adversarial acceptance, and the openstor go/no-go checklist.", "quickstart_status": "Pre-pilot", "workflow": "Implemented workflow", "legacy_design": "Design phase", "legacy_runtime": "runtime not implemented"},
+    "zh": {"status": "已实现 MVP · 未发布", "status_note": "MVP 运行时、CLI 与离线测试已实现；尚未发布，也尚未通过 pilot。生产 draft-pr 写入仍需 real-Podman、对抗性验收与 openstor go/no-go 清单。", "quickstart_status": "尚未通过 pilot", "workflow": "已实现工作流", "legacy_design": "设计阶段", "legacy_runtime": "运行时尚未实现"},
+    "ja": {"status": "実装済み MVP · 未公開", "status_note": "MVP ランタイム、CLI、オフライン tests は実装済みですが、未公開かつ pilot 未完了です。本番 draft-pr 書き込みには real-Podman、敵対的受入れ検査、openstor go/no-go チェックリストが必要です。", "quickstart_status": "pilot 未完了", "workflow": "実装済みワークフロー", "legacy_design": "設計段階", "legacy_runtime": "ランタイムは未実装"},
+    "ko": {"status": "구현된 MVP · 미공개", "status_note": "MVP 런타임, CLI, 오프라인 테스트가 구현되었지만 아직 미공개이며 pilot은 완료되지 않았습니다. 프로덕션 draft-pr 쓰기에는 real-Podman, 적대적 수용 검사, openstor go/no-go 체크리스트가 필요합니다.", "quickstart_status": "pilot 미완료", "workflow": "구현된 워크플로", "legacy_design": "설계 단계", "legacy_runtime": "런타임은 아직 구현되지 않았습니다"},
+    "tr": {"status": "Uygulanmış MVP · Yayımlanmamış", "status_note": "MVP çalışma zamanı, CLI ve çevrimdışı testler uygulandı; ancak yayımlanmadı ve pilot tamamlanmadı. Üretim draft-pr yazmaları için real-Podman, adversarial kabul ve openstor go/no-go listesi gerekir.", "quickstart_status": "Pilot tamamlanmadı", "workflow": "Uygulanmış iş akışı", "legacy_design": "Tasarım aşaması", "legacy_runtime": "çalışma zamanı henüz uygulanmadı"},
+}
 EXPECTED_QUICKSTART = """# OpenCode
 npx @omagents/omagents
 
@@ -59,25 +66,27 @@ dsh plugin --profile web add @omagents/omagents-dsh
 
 # Pi
 npx @omagents/omagents-pi"""
-EXPECTED_STEWARD_QUICKSTART = """# config/steward.yaml · approved design
-version: 1
+EXPECTED_STEWARD_QUICKSTART = """# Source install (Python 3.12+)
+git clone https://github.com/omagents/steward.git
+cd steward
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
 
-agent:
-  runtime: pi-rpc
-  sandbox: podman
-
-repos:
-  - url: https://github.com/openstor/openstor
-    provider: github
-    mode: draft-pr
-    required_checks: [test]
-    review: true"""
+# Observe-only preflight
+export STEWARD_CONFIG="$HOME/.config/steward/config.yaml"
+export STEWARD_GITHUB_TOKEN='<your-token>'
+export STEWARD_MODEL_API_KEY='<your-model-key>'
+steward validate-config
+steward db migrate
+steward doctor
+steward scan --once --kind issue"""
 EXPECTED_STEWARD_BADGES = {
-    "en": ["Design phase", "Self-hosted", "Podman sandbox", "GitHub / Gitea / GitLab", "Draft PR/MR", "Human review"],
-    "zh": ["设计阶段", "自托管", "Podman 沙箱", "GitHub / Gitea / GitLab", "Draft PR/MR", "人工评审"],
-    "ja": ["設計段階", "セルフホスト", "Podman サンドボックス", "GitHub / Gitea / GitLab", "Draft PR/MR", "人間によるレビュー"],
-    "ko": ["설계 단계", "자체 호스팅", "Podman 샌드박스", "GitHub / Gitea / GitLab", "Draft PR/MR", "사람 검토"],
-    "tr": ["Tasarım aşaması", "Kendi kendine barındırılan", "Podman sandbox", "GitHub / Gitea / GitLab", "Draft PR/MR", "İnsan incelemesi"],
+    "en": ["Implemented MVP · unreleased", "Self-hosted", "Podman sandbox", "GitHub / Gitea / GitLab", "Draft PR/MR", "Human review"],
+    "zh": ["已实现 MVP · 未发布", "自托管", "Podman 沙箱", "GitHub / Gitea / GitLab", "Draft PR/MR", "人工评审"],
+    "ja": ["実装済み MVP · 未公開", "セルフホスト", "Podman サンドボックス", "GitHub / Gitea / GitLab", "Draft PR/MR", "人間によるレビュー"],
+    "ko": ["구현된 MVP · 미공개", "자체 호스팅", "Podman 샌드박스", "GitHub / Gitea / GitLab", "Draft PR/MR", "사람 검토"],
+    "tr": ["Uygulanmış MVP · Yayımlanmamış", "Kendi kendine barındırılan", "Podman sandbox", "GitHub / Gitea / GitLab", "Draft PR/MR", "İnsan incelemesi"],
 }
 
 
@@ -333,8 +342,9 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertEqual(hero["primary_url"], f"/topics/{prefix}install/")
                 self.assertEqual(hero["secondary_url"], f"/topics/{prefix}steward/")
                 self.assertEqual(omagents["status"], locale["available"])
-                self.assertEqual(steward["status"], locale["design"])
-                self.assertEqual(steward["status_note"], locale["runtime"])
+                status = STEWARD_STATUS[lang]
+                self.assertEqual(steward["status"], status["status"])
+                self.assertEqual(steward["status_note"], status["status_note"])
                 self.assertEqual(omagents["version"], "0.31.0")
                 self.assertIn(locale["jobs_badge"], omagents["capabilities"])
                 self.assertIn(locale["job_board"], omagents["description"])
@@ -346,14 +356,14 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertEqual(omagents["quickstart_command"], EXPECTED_QUICKSTART)
                 self.assertTrue(omagents["quickstart_eyebrow"].strip())
                 self.assertTrue(omagents["quickstart_kind"].strip())
-                self.assertTrue(steward["quickstart_status"].strip())
+                self.assertEqual(steward["quickstart_status"], status["quickstart_status"])
                 self.assertTrue(omagents["docs_link_text"].strip())
                 self.assertEqual(omagents["docs_link_url"], DOCS_URLS[lang])
                 self.assertEqual(steward["badges"], EXPECTED_STEWARD_BADGES[lang])
 
                 for product, prefixes in {
                     "omagents": ["quickstart_link", "install_link", "hosts_link", "releases_link", "repository_link"],
-                    "steward": ["overview_link", "design_link", "plan_link", "runbooks_link", "repository_link"],
+                    "steward": ["quickstart_link", "overview_link", "design_link", "plan_link", "runbooks_link", "repository_link"],
                 }.items():
                     for action in prefixes:
                         self.assertTrue(extra[product][f"{action}_text"].strip())
@@ -375,7 +385,7 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertEqual(extra["release_cards"][0]["title"], f'OmAgents {omagents["version"]}')
                 self.assertEqual(extra["release_cards"][0]["description"], locale["release"])
                 self.assertEqual(steward["providers"], ["GitHub", "Gitea", "GitLab"])
-                self.assertEqual(extra["maintenance"]["workflow_label"], locale["workflow"])
+                self.assertEqual(extra["maintenance"]["workflow_label"], status["workflow"])
                 self.assertEqual(extra["steward_steps"][0]["title"], locale["authorize"])
                 self.assertEqual(extra["steward_steps"][-1]["title"], locale["human"])
                 self.assertTrue(hero["tablist_label"].strip())
@@ -410,7 +420,7 @@ class InstallationDocumentationTests(unittest.TestCase):
                     "safeguards": extra["steward_safeguards"],
                     "providers": extra["provider_cards"],
                 }).lower()
-                for forbidden in ("pip install steward", "npx steward", "$ steward --status", "steward is built on omagents", "@omagents/omagents-pi"):
+                for forbidden in ("pip install steward", "npx steward", "$ steward --status", "steward is built on omagents", "@omagents/omagents-pi", status["legacy_design"].lower(), status["legacy_runtime"]):
                     self.assertNotIn(forbidden, steward_text)
                 if lang != "en":
                     self.assertNotEqual(hero["title"], load_home_frontmatter(HOME_PAGES["en"])["hero"]["title"])
@@ -470,7 +480,9 @@ class InstallationDocumentationTests(unittest.TestCase):
                         self.assertIn(line.strip(), visible_text(steward_panel))
                 self.assertIn(extra["steward"]["overview_link_url"], steward_panel)
                 self.assertIn(extra["steward"]["design_link_url"], steward_panel)
-                self.assertIn(locale["runtime"], visible_text(steward_panel))
+                self.assertIn(extra["steward"]["quickstart_link_url"], steward_panel)
+                self.assertIn(extra["steward"]["quickstart_link_text"], visible_text(steward_panel))
+                self.assertIn(extra["steward"]["quickstart_endpoint_note"], visible_text(steward_panel))
 
                 section_ids = ["release", "capabilities", "why", "hosts", "documentation"]
                 positions = []
@@ -495,7 +507,7 @@ class InstallationDocumentationTests(unittest.TestCase):
                     self.assertIn(required_class, document)
                 loop = re.search(r'<ol\b[^>]*\bclass="[^"]*\bhome-steward-loop\b[^"]*"[^>]*>(.*?)</ol>', steward, re.DOTALL)
                 self.assertIsNotNone(loop)
-                self.assertIn(locale["workflow"], visible_text(steward))
+                self.assertIn(STEWARD_STATUS[lang]["workflow"], visible_text(steward))
                 steps = re.findall(r"<li\b[^>]*>(.*?)</li>", loop.group(1), re.DOTALL)
                 self.assertEqual(len(steps), 5)
                 self.assertIn(locale["human"], visible_text(steps[-1]))
@@ -641,6 +653,17 @@ class InstallationDocumentationTests(unittest.TestCase):
                         "https://github.com/omagents/steward/tree/main/docs/runbooks",
                         "https://github.com/omagents/steward",
                     ])
+                    self.assertIn(STEWARD_STATUS[lang]["status"], steward)
+
+    def test_steward_topics_describe_implemented_unreleased_mvp(self):
+        for lang, slug in (("en", "steward"), ("zh", "zh-cn-steward"), ("ja", "ja-steward"), ("ko", "ko-steward"), ("tr", "tr-steward")):
+            with self.subTest(lang=lang, contract="Steward topic maturity"):
+                text = (ROOT / "content/topics" / f"{slug}.md").read_text(encoding="utf-8").lower()
+                status = STEWARD_STATUS[lang]
+                self.assertIn(status["status"].lower(), text)
+                self.assertIn(status["status_note"].lower(), text)
+                self.assertNotIn(status["legacy_design"].lower(), text)
+                self.assertNotIn(status["legacy_runtime"], text)
 
     def test_unified_homepage_shell_and_social_contract(self):
         nav_text = (ROOT / "_data/nav.yml").read_text(encoding="utf-8")
@@ -652,7 +675,11 @@ class InstallationDocumentationTests(unittest.TestCase):
         config = tomllib.loads((ROOT / "config.toml").read_text(encoding="utf-8"))
         self.assertIn("OmAgents", config["extra"]["site_description"])
         self.assertIn("Steward", config["extra"]["site_description"])
-        self.assertIn("design phase", config["extra"]["site_description"].lower().replace("-", " "))
+        self.assertIn("implemented", config["extra"]["site_description"].lower())
+        self.assertIn("mvp", config["extra"]["site_description"].lower())
+        self.assertIn("unreleased", config["extra"]["site_description"].lower())
+        self.assertNotIn("design phase", config["extra"]["site_description"].lower().replace("-", " "))
+        self.assertNotIn("runtime not implemented", config["extra"]["site_description"].lower())
         self.assertNotIn("durable jobs", config["extra"]["site_description"])
         self.assertNotIn("durable jobs", nav_text)
         self.assertNotIn("home-hero-slider.js", (ROOT / "templates/includes/head.html").read_text(encoding="utf-8"))
@@ -669,7 +696,7 @@ class InstallationDocumentationTests(unittest.TestCase):
                 description = load_home_data(HOME_PAGES[lang])["description"]
                 self.assertIn("OmAgents", description)
                 self.assertIn("Steward", description)
-                self.assertIn(HOME_LOCALES[lang]["design"], description)
+                self.assertIn(STEWARD_STATUS[lang]["status"], description)
 
                 for route in (HOME_ROUTES[lang], f"topics/{prefix}install/index.html"):
                     document = (ROOT / "public" / route).read_text(encoding="utf-8")
@@ -678,7 +705,7 @@ class InstallationDocumentationTests(unittest.TestCase):
                     self.assertNotIn("site-nav-projects", document)
                     self.assertIn(f'href="{docs_url}"', document)
                     self.assertIn(f'href="/topics/{prefix}steward/"', document)
-                    self.assertIn(HOME_LOCALES[lang]["design"], document)
+                    self.assertIn(STEWARD_STATUS[lang]["status"], document)
                     self.assertIn("https://github.com/omagents/omagents/releases", document)
                     self.assertIn("https://github.com/omagents/omagents", document)
                     self.assertIn("https://github.com/omagents/steward", document)

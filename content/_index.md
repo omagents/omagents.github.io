@@ -1,6 +1,6 @@
 +++
 title = "OmAgents"
-description = "OmAgents extends four agent hosts with 31 skills, MCP, background jobs, and Deep Research; Steward is a Design phase self-hosted multi-repository maintenance agent."
+description = "OmAgents extends four agent hosts with 31 skills, MCP, background jobs, and Deep Research; Steward is a self-hosted multi-repository maintenance agent — Implemented MVP · unreleased."
 template = "index.html"
 [extra]
 body_class = "homepage"
@@ -10,7 +10,7 @@ sectionid = "homepage"
 eyebrow = "OMAGENTS PROJECTS · OPEN AGENT INFRASTRUCTURE"
 title = "Build beyond the prompt."
 subtitle = "Capabilities for your agents. Momentum for your repositories."
-description = "OmAgents adds durable skills, MCP, background work, research, and code intelligence to your agent host. Steward is a design-phase agent for allowlisted repository maintenance."
+description = "OmAgents adds durable skills, MCP, background work, research, and code intelligence to your agent host. Steward is an implemented, unreleased MVP for allowlisted repository maintenance."
 primary_text = "Install OmAgents"
 primary_url = "/topics/install/"
 secondary_text = "Explore Steward"
@@ -19,7 +19,7 @@ tablist_label = "Choose product"
 
 [extra.projects]
 title = "Two projects. One engineering direction."
-description = "Extend the agent you already use, or inspect the maintenance system designed for your repositories."
+description = "Extend the agent you already use, or evaluate the implemented maintenance runtime for your repositories."
 
 [extra.omagents]
 name = "OmAgents"
@@ -61,30 +61,34 @@ version = "0.31.0"
 
 [extra.steward]
 name = "Steward"
-status = "Design phase"
-badges = ["Design phase", "Self-hosted", "Podman sandbox", "GitHub / Gitea / GitLab", "Draft PR/MR", "Human review"]
+status = "Implemented MVP · unreleased"
+badges = ["Implemented MVP · unreleased", "Self-hosted", "Podman sandbox", "GitHub / Gitea / GitLab", "Draft PR/MR", "Human review"]
 kicker = "02 / MAINTENANCE PLANE"
 title = "Sandboxed maintenance with human approval and merge control."
-description = "A self-hosted, single-machine maintenance agent for explicitly allowlisted repositories on GitHub, Gitea, and GitLab. Sandboxed Pi workers prepare changes; a trusted publisher validates writes, external CI stays outside Steward, and people retain approval and merge authority. The approved design covers repository policy and draft-only publication; the runtime is not implemented."
-status_note = "Runtime not implemented. The approved design, implementation plan, and runbooks are available now."
-quickstart_eyebrow = "DESIGN BLUEPRINT · config/steward.yaml"
-quickstart_status = "Runtime not implemented"
-quickstart_title = "Approved configuration, not a running session"
-quickstart_note = "This is the approved configuration model, not a running session."
-quickstart_command = '''# config/steward.yaml · approved design
-version: 1
+description = "Steward is a self-hosted, single-machine maintenance agent with an implemented, unreleased MVP for GitHub, Gitea, and GitLab. Sandboxed Pi workers and a trusted Publisher support issue work, Draft PR/MRs, reviews, bounded CI responses, and opt-in dependency reviews. Start in observe mode; production draft-pr requires real-Podman, adversarial acceptance, and the openstor pilot, with no repository CI, approval, merge, or default-branch push."
+status_note = "Implemented MVP runtime, CLI, and offline tests; unreleased and pre-pilot. Production draft-pr writes still require real-Podman, adversarial acceptance, and the openstor go/no-go checklist."
+quickstart_eyebrow = "IMPLEMENTED CLI · OBSERVE MODE"
+quickstart_status = "Pre-pilot"
+quickstart_title = "Source install and observe-only preflight"
+quickstart_note = "Use an observe-only config (mode: observe, sandbox: process). db migrate writes local state; scan performs no clone or provider write."
+quickstart_command = '''# Source install (Python 3.12+)
+git clone https://github.com/omagents/steward.git
+cd steward
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
 
-agent:
-  runtime: pi-rpc
-  sandbox: podman
-
-repos:
-  - url: https://github.com/openstor/openstor
-    provider: github
-    mode: draft-pr
-    required_checks: [test]
-    review: true'''
-quickstart_endpoint_note = "Runtime not implemented. The approved design, implementation plan, and runbooks are available now."
+# Observe-only preflight
+export STEWARD_CONFIG="$HOME/.config/steward/config.yaml"
+export STEWARD_GITHUB_TOKEN='<your-token>'
+export STEWARD_MODEL_API_KEY='<your-model-key>'
+steward validate-config
+steward db migrate
+steward doctor
+steward scan --once --kind issue'''
+quickstart_endpoint_note = "Implemented MVP · unreleased · pre-pilot. draft-pr requires Linux, Podman, and acceptance gates."
+quickstart_link_text = "Observe-mode deployment"
+quickstart_link_url = "https://github.com/omagents/steward/blob/main/docs/runbooks/deployment.md"
 providers = ["GitHub", "Gitea", "GitLab"]
 workflow_summary = ["Sandboxed Pi workers", "Trusted Publisher", "Draft PR/MR", "Human review"]
 overview_link_text = "Read Steward overview"
@@ -101,7 +105,7 @@ repository_link_url = "https://github.com/omagents/steward"
 [extra.release]
 title = "Latest from the projects"
 heading = "Two flagship projects. One engineering direction."
-description = "OmAgents is available now. Steward is an approved design, not a released runtime."
+description = "OmAgents is available now. Steward has an implemented, unreleased MVP and remains pre-pilot."
 link_text = "Explore releases"
 link_url = "https://github.com/omagents/omagents/releases"
 
@@ -115,11 +119,11 @@ link_url = "https://github.com/omagents/omagents/releases"
 
 [[extra.release_cards]]
 id = "steward"
-eyebrow = "STEWARD · DESIGN PHASE"
-title = "Approved maintenance architecture"
-description = "Sandboxed Pi RPC workers, a trusted Publisher, external platform CI, and human-controlled draft changes."
-link_text = "Read the approved design"
-link_url = "https://github.com/omagents/steward/blob/main/docs/specs/2026-12-27-steward-design.md"
+eyebrow = "STEWARD · IMPLEMENTED MVP"
+title = "Implemented, unreleased MVP runtime"
+description = "CLI, provider adapters, sandboxed Pi workers, trusted Publisher, storage, and maintenance flows; pre-pilot, not production-cleared."
+link_text = "Read the implementation status"
+link_url = "https://github.com/omagents/steward#status"
 
 [[extra.release_cards]]
 eyebrow = "SHARED DIRECTION"
@@ -170,14 +174,14 @@ link_text = "Deep Research guide"
 link_url = "/topics/deep-research/"
 
 [extra.maintenance]
-eyebrow = "STEWARD · DESIGN PHASE"
+eyebrow = "STEWARD · IMPLEMENTED MVP"
 title = "A maintenance loop with brakes built in."
-description = "The approved design keeps workers untrusted, CI on the git platform, and publication fail-closed. Automation can prepare a change and move it to ready for review; it cannot approve or merge it."
-workflow_label = "Designed workflow"
+description = "The implemented runtime keeps workers untrusted, CI on the git platform, and publication fail-closed. Automation can prepare a change and move it to ready for review; it cannot approve or merge it. Production rollout remains gated by adversarial acceptance and the openstor pilot."
+workflow_label = "Implemented workflow"
 
 [[extra.steward_steps]]
 title = "Authorize"
-description = "A verified repository writer or maintainer applies the configured label. The design rechecks authorization and content provenance before work."
+description = "A verified repository writer or maintainer applies the configured label. The runtime rechecks authorization and content provenance before work."
 
 [[extra.steward_steps]]
 title = "Work in a sandbox"
@@ -189,7 +193,7 @@ description = "The daemon-side Publisher performs fresh validation and creates o
 
 [[extra.steward_steps]]
 title = "Observe platform CI"
-description = "Native platform CI executes externally. The design reads results and logs and permits only bounded repair attempts on the same branch."
+description = "Native platform CI executes externally. The runtime reads results and available logs and permits only bounded repair attempts on the same branch."
 
 [[extra.steward_steps]]
 title = "Human review and merge"
@@ -218,7 +222,7 @@ description = "Two independent codebases, grounded in native workflows, inspecta
 
 [[extra.shared_principles]]
 title = "Native where it matters"
-description = "OmAgents preserves host tools and interfaces; Steward's design uses Pi and the git platform's native change-request and CI surfaces."
+description = "OmAgents preserves host tools and interfaces; Steward uses Pi and the git platform's native change-request and CI surfaces."
 
 [[extra.shared_principles]]
 title = "State you can inspect"
@@ -231,9 +235,9 @@ description = "Code owns budgets, validation, and state transitions. Uncertain o
 [extra.ecosystem]
 eyebrow = "ECOSYSTEM"
 title = "Bring your host. Bring your git platform."
-description = "OmAgents is available across four agent hosts. Steward's design targets three provider APIs with an explicit per-repository allowlist and external platform CI."
+description = "OmAgents is available across four agent hosts. Steward's implemented MVP targets three provider APIs with an explicit per-repository allowlist and external platform CI."
 hosts_title = "Available host integrations"
-providers_title = "Designed provider integrations · runtime not implemented"
+providers_title = "Implemented provider adapters · pre-pilot"
 
 [[extra.hosts_runtime_cards]]
 title = "OpenCode"
@@ -253,20 +257,20 @@ description = "Real pi child sessions with a persistent per-parent Session Board
 
 [[extra.provider_cards]]
 title = "GitHub"
-description = "Designed for draft PRs, native Actions checks and logs, trusted reviews, and fail-closed publication. Runtime not implemented."
+description = "Implemented draft PRs, native Actions checks and logs, trusted reviews, and fail-closed publication; live target verification remains required."
 
 [[extra.provider_cards]]
 title = "Gitea"
-description = "Designed for WIP/draft PR handling, native status checks, explicit WIP prefixes, and provider-aware validation. Runtime not implemented."
+description = "Implemented WIP/draft PR handling, native status checks, explicit WIP prefixes, and provider-aware validation. Failure logs are unavailable in the MVP, so blind fixes are not attempted."
 
 [[extra.provider_cards]]
 title = "GitLab"
-description = "Designed for Draft MRs, native pipelines, quick-action neutralization, and fail-closed publication. Runtime not implemented."
+description = "Implemented Draft MRs, native pipelines, quick-action neutralization, and fail-closed publication; live target verification remains required."
 
 [extra.documentation]
 eyebrow = "DOCUMENTATION"
 title = "Choose your next layer"
-description = "Start with an available host integration, explore the agent capability surface, or inspect Steward's approved design and operating boundaries."
+description = "Start with an available host integration, explore the agent capability surface, or evaluate Steward's implemented MVP and deployment boundaries."
 
 [[extra.documentation_cards]]
 title = "OmAgents Documentation"
@@ -276,13 +280,13 @@ button_url = "/topics/"
 
 [[extra.documentation_cards]]
 title = "Steward Documentation"
-description = "Overview, safety model, approved design, implementation plan, runbooks, and source repository."
+description = "Overview, implementation status, safety model, design and plan, deployment and provider-E2E runbooks, and source repository."
 button_text = "Explore Steward"
 button_url = "/topics/steward/"
 
 [extra.cta]
 title = "Start where your work is."
-description = "Extend the agent in your terminal, explore the maintenance system designed for repositories, or follow both projects on GitHub."
+description = "Extend the agent in your terminal, evaluate the implemented maintenance MVP for repositories, or follow both projects on GitHub."
 primary_text = "Install OmAgents"
 primary_url = "/topics/install/"
 secondary_text = "Explore Steward"

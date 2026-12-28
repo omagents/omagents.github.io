@@ -7,7 +7,7 @@ description = "Self-hosted multi-repository maintenance agent for GitHub, Gitea,
 
 [Steward](https://github.com/omagents/steward) is a self-hosted, single-machine maintenance agent for GitHub, Gitea, and GitLab. Configure provider URLs, types, tokens, and an explicit repository allowlist; Steward then handles issue implementation, issue reply/triage (`steward:reply`), bounded platform-CI repair, ready-for-review transitions, trusted PR/MR review, security updates, periodic janitor cleanup, and reviewed retro proposals.
 
-**Project status:** Steward is in the design and implementation-plan phase. The approved design spec, implementation plan, and runbooks are published in the repository; runtime code has not been implemented yet. Implementation starts from Task 1 of the implementation plan.
+**Project status:** Implemented MVP · unreleased. Implemented MVP runtime, CLI, and offline tests; unreleased and pre-pilot. Production draft-pr writes still require real-Podman, adversarial acceptance, and the openstor go/no-go checklist.
 
 ## Safety model
 

@@ -1,6 +1,6 @@
 +++
 title = "OmAgents"
-description = "OmAgents, dört agent host'unu 31 beceri, MCP, arka plan işleri ve Deep Research ile genişletir; Steward, Tasarım aşamasındaki kendi kendine barındırılan bir çoklu depo bakım agent'ıdır."
+description = "OmAgents, dört agent host'unu 31 beceri, MCP, arka plan işleri ve Deep Research ile genişletir; Steward, kendi kendine barındırılan çoklu depo bakım agent'ı olarak Uygulanmış MVP · Yayımlanmamış durumundadır."
 template = "index.html"
 [extra]
 body_class = "homepage"
@@ -10,7 +10,7 @@ sectionid = "homepage"
 eyebrow = "OMAGENTS PROJELERİ · AÇIK AGENT ALTYAPISI"
 title = "Agent'ları prompt'un ötesine taşıyın."
 subtitle = "Agent'larınıza yetenek, depolarınıza ivme."
-description = "OmAgents, agent host'unuza kalıcı skills, MCP, arka plan işleri, araştırma ve kod zekası ekler. Steward, açıkça izin verilen depoların bakımı için tasarlanmış, tasarım aşamasındaki bir agent'tır."
+description = "OmAgents, agent host'unuza kalıcı skills, MCP, arka plan işleri, araştırma ve kod zekası ekler. Steward, açıkça izin verilen depoların bakımı için uygulanmış, yayımlanmamış bir MVP agent'ıdır."
 primary_text = "OmAgents'ı kur"
 primary_url = "/topics/tr-install/"
 secondary_text = "Steward'ı keşfet"
@@ -19,7 +19,7 @@ tablist_label = "Ürün seçin"
 
 [extra.projects]
 title = "İki proje. Ortak bir mühendislik yönü."
-description = "Kullandığınız agent'ı genişletin veya depolarınız için tasarlanan bakım sistemini inceleyin."
+description = "Kullandığınız agent'ı genişletin veya depolarınız için uygulanan bakım çalışma zamanını değerlendirin."
 
 [extra.omagents]
 name = "OmAgents"
@@ -61,30 +61,34 @@ version = "0.31.0"
 
 [extra.steward]
 name = "Steward"
-status = "Tasarım aşaması"
-badges = ["Tasarım aşaması", "Kendi kendine barındırılan", "Podman sandbox", "GitHub / Gitea / GitLab", "Draft PR/MR", "İnsan incelemesi"]
+status = "Uygulanmış MVP · Yayımlanmamış"
+badges = ["Uygulanmış MVP · Yayımlanmamış", "Kendi kendine barındırılan", "Podman sandbox", "GitHub / Gitea / GitLab", "Draft PR/MR", "İnsan incelemesi"]
 kicker = "02 / BAKIM KATMANI"
 title = "Sandbox ve insan onayıyla depoları sürekli ileri taşıyın."
-description = "Steward, GitHub, Gitea ve GitLab'de açıkça izin verilen depolar için tasarlanmış, kendi kendine barındırılan tek makineli bir bakım agent'ıdır. Sandbox'lı Pi worker'ları değişiklikleri hazırlar; güvenilir Publisher yazmaları doğrular, CI harici platformda kalır ve onay ile birleştirme yetkisi insanlarda kalır. Onaylanmış tasarım depo politikası ve yalnızca Draft yayınını kapsar; çalışma zamanı henüz uygulanmadı."
-status_note = "Çalışma zamanı henüz uygulanmadı. Onaylanmış tasarım belirtimi, uygulama planı ve runbook'lar şimdi kullanılabilir."
-quickstart_eyebrow = "DESIGN BLUEPRINT · config/steward.yaml"
-quickstart_status = "Çalışma zamanı uygulanmadı"
-quickstart_title = "Onaylanmış yapılandırma modeli, çalışan bir oturum değil"
-quickstart_note = "Bu, onaylanmış yapılandırma modelidir; çalışan bir Steward oturumu değildir."
-quickstart_command = '''# config/steward.yaml · approved design
-version: 1
+description = "Steward, GitHub, Gitea ve GitLab için uygulanmış, yayımlanmamış bir MVP'ye sahip, kendi kendine barındırılan tek makineli bakım agent'ıdır. Sandbox'lı Pi worker'ları ve güvenilir Publisher; Issue çalışmaları, Draft PR/MR, incelemeler, sınırlı CI yanıtları ve opt-in bağımlılık incelemeleri sunar. observe moduyla başlayın; üretim draft-pr için real-Podman, adversarial kabul ve openstor pilot gerekir. Depo CI'sı, approve, merge veya varsayılan dala doğrudan push yapmaz."
+status_note = "MVP çalışma zamanı, CLI ve çevrimdışı testler uygulandı; ancak yayımlanmadı ve pilot tamamlanmadı. Üretim draft-pr yazmaları için real-Podman, adversarial kabul ve openstor go/no-go listesi gerekir."
+quickstart_eyebrow = "UYGULANMIŞ CLI · OBSERVE MODU"
+quickstart_status = "Pilot tamamlanmadı"
+quickstart_title = "Kaynak kurulum ve observe-only ön kontrol"
+quickstart_note = "observe-only yapılandırma (mode: observe, sandbox: process) kullanın. db migrate yerel durumu yazar; scan clone veya provider yazması yapmaz."
+quickstart_command = '''# Source install (Python 3.12+)
+git clone https://github.com/omagents/steward.git
+cd steward
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
 
-agent:
-  runtime: pi-rpc
-  sandbox: podman
-
-repos:
-  - url: https://github.com/openstor/openstor
-    provider: github
-    mode: draft-pr
-    required_checks: [test]
-    review: true'''
-quickstart_endpoint_note = "Çalışma zamanı henüz uygulanmadı. Onaylanmış tasarım belirtimi, uygulama planı ve runbook'lar şimdi kullanılabilir."
+# Observe-only preflight
+export STEWARD_CONFIG="$HOME/.config/steward/config.yaml"
+export STEWARD_GITHUB_TOKEN='<your-token>'
+export STEWARD_MODEL_API_KEY='<your-model-key>'
+steward validate-config
+steward db migrate
+steward doctor
+steward scan --once --kind issue'''
+quickstart_endpoint_note = "Uygulanmış MVP · Yayımlanmamış · Pilot tamamlanmadı. draft-pr için Linux, Podman ve kabul kapıları gerekir."
+quickstart_link_text = "observe modu dağıtım kılavuzu"
+quickstart_link_url = "https://github.com/omagents/steward/blob/main/docs/runbooks/deployment.md"
 providers = ["GitHub", "Gitea", "GitLab"]
 workflow_summary = ["Sandbox'lı Pi worker'ları", "Güvenilir Publisher", "Draft PR/MR", "İnsan incelemesi"]
 overview_link_text = "Steward genel bakışını oku"
@@ -101,7 +105,7 @@ repository_link_url = "https://github.com/omagents/steward"
 [extra.release]
 title = "Projelerden son gelişmeler"
 heading = "İki güçlü proje, ortak mühendislik yönü."
-description = "OmAgents kullanılabilir. Steward onaylanmış bir tasarımdır, yayınlanmış bir çalışma zamanı değildir."
+description = "OmAgents kullanılabilir. Steward, uygulanmış ve yayımlanmamış bir MVP'dir; pilot tamamlanmamıştır."
 link_text = "Sürümleri gör"
 link_url = "https://github.com/omagents/omagents/releases"
 
@@ -115,11 +119,11 @@ link_url = "https://github.com/omagents/omagents/releases"
 
 [[extra.release_cards]]
 id = "steward"
-eyebrow = "STEWARD · TASARIM AŞAMASI"
-title = "Onaylanmış bakım mimarisi"
-description = "Sandbox'lı Pi RPC worker'ları, güvenilir Publisher, harici platform CI'ı ve insan denetimli Draft değişiklikler."
-link_text = "Onaylanmış tasarımı oku"
-link_url = "https://github.com/omagents/steward/blob/main/docs/specs/2026-12-27-steward-design.md"
+eyebrow = "STEWARD · UYGULANMIŞ MVP"
+title = "Uygulanmış, yayımlanmamış MVP çalışma zamanı"
+description = "CLI, provider adaptörleri, sandbox'lı Pi worker'ları, güvenilir Publisher, depolama ve bakım akışları uygulandı; pilot tamamlanmadı ve üretim hazırlığı doğrulanmadı."
+link_text = "Uygulama durumunu oku"
+link_url = "https://github.com/omagents/steward#status"
 
 [[extra.release_cards]]
 eyebrow = "ORTAK YÖN"
@@ -170,14 +174,14 @@ link_text = "Deep Research kılavuzu"
 link_url = "/topics/tr-deep-research/"
 
 [extra.maintenance]
-eyebrow = "STEWARD · TASARIM AŞAMASI"
+eyebrow = "STEWARD · UYGULANMIŞ MVP"
 title = "Frenleri yerleşik bir bakım döngüsü."
-description = "Onaylanmış tasarım, worker'ları güvenilmez tutar, CI'ı git platformunda bırakır ve yayını fail-closed yapar. Otomasyon bir değişikliği hazırlayıp incelemeye hazır duruma getirebilir; onaylayamaz veya birleştiremez."
-workflow_label = "Tasarlanmış iş akışı"
+description = "Uygulanan çalışma zamanı, worker'ları güvenilmez tutar, CI'ı git platformunda bırakır ve yayını fail-closed yapar. Otomasyon değişiklik hazırlayıp ready for review yapabilir; approve veya merge yapamaz. Üretim rollout için adversarial kabul ve openstor pilot gerekir."
+workflow_label = "Uygulanmış iş akışı"
 
 [[extra.steward_steps]]
 title = "Yetkilendir"
-description = "Doğrulanmış bir depo yazarı veya maintainer, yapılandırılmış label'ı uygular. Tasarım, işlem öncesinde yetkiyi ve içerik kaynağını yeniden denetler."
+description = "Doğrulanmış bir depo yazarı veya maintainer, yapılandırılmış label'ı uygular. Çalışma zamanı, işlem öncesinde yetkiyi ve içerik kaynağını yeniden denetler."
 
 [[extra.steward_steps]]
 title = "Sandbox'ta çalış"
@@ -189,7 +193,7 @@ description = "Daemon tarafındaki Publisher yeni bir doğrulama yapar ve Draft 
 
 [[extra.steward_steps]]
 title = "Platform CI'ını gözlemle"
-description = "Yerel platform CI'ı dışarıda çalışır. Tasarım, sonuçları ve log'ları okur ve yalnızca aynı dalda sınırlı onarım denemelerine izin verir."
+description = "Yerel platform CI'ı dışarıda çalışır. Çalışma zamanı, sonuçları ve mevcut log'ları okur ve yalnızca aynı dalda sınırlı onarım denemelerine izin verir."
 
 [[extra.steward_steps]]
 title = "İnsan incelemesi ve birleştirme"
@@ -218,7 +222,7 @@ description = "Bağımsız iki kod tabanı; yerel iş akışları, incelenebilir
 
 [[extra.shared_principles]]
 title = "Önemli yerlerde yerel"
-description = "OmAgents, host araçlarını ve arayüzlerini korur; Steward'ın tasarımı Pi ile git platformunun yerel değişiklik isteği ve CI yüzeylerini kullanır."
+description = "OmAgents, host araçlarını ve arayüzlerini korur; Steward, Pi ile git platformunun yerel değişiklik isteği ve CI yüzeylerini kullanır."
 
 [[extra.shared_principles]]
 title = "İnceleyebileceğiniz durum"
@@ -231,9 +235,9 @@ description = "Kod; bütçeleri, doğrulamayı ve durum geçişlerini yönetir. 
 [extra.ecosystem]
 eyebrow = "EKOSİSTEM"
 title = "Host'unuzu ve git platformunuzu getirin."
-description = "OmAgents dört agent host'unda kullanılabilir. Steward'ın tasarımı, depo başına açık izin listesi ve harici platform CI'ı ile üç provider API'sini hedefler."
+description = "OmAgents dört agent host'unda kullanılabilir. Steward'ın uygulanmış MVP'si, depo başına açık izin listesi ve harici platform CI'ı ile üç provider API'sini hedefler."
 hosts_title = "Kullanılabilir host entegrasyonları"
-providers_title = "Tasarlanmış provider entegrasyonları · çalışma zamanı uygulanmadı"
+providers_title = "Uygulanmış provider adaptörleri · Pilot tamamlanmadı"
 
 [[extra.hosts_runtime_cards]]
 title = "OpenCode"
@@ -253,20 +257,20 @@ description = "Gerçek pi alt süreç oturumları, parent Session başına kalı
 
 [[extra.provider_cards]]
 title = "GitHub"
-description = "Draft PR'lar, yerel Actions kontrolleri ve log'ları, güvenilir incelemeler ve fail-closed yayın için tasarlanmıştır. Çalışma zamanı uygulanmadı."
+description = "Draft PR'lar, yerel Actions kontrolleri ve log'ları, güvenilir incelemeler ve fail-closed yayın uygulandı; hedef ortam doğrulaması gerekir."
 
 [[extra.provider_cards]]
 title = "Gitea"
-description = "WIP/Draft PR işleme, yerel durum kontrolleri, açık WIP önekleri ve provider'a özel doğrulama için tasarlanmıştır. Çalışma zamanı uygulanmadı."
+description = "WIP/Draft PR işleme, yerel durum kontrolleri, açık WIP önekleri ve provider'a özel doğrulama uygulandı. MVP'de hata log'ları alınamaz, bu nedenle kör onarım yapılmaz."
 
 [[extra.provider_cards]]
 title = "GitLab"
-description = "Draft MR'lar, yerel pipeline'lar, quick action etkisizleştirme ve fail-closed yayın için tasarlanmıştır. Çalışma zamanı uygulanmadı."
+description = "Draft MR'lar, yerel pipeline'lar, quick action etkisizleştirme ve fail-closed yayın uygulandı; hedef ortam doğrulaması gerekir."
 
 [extra.documentation]
 eyebrow = "BELGELER"
 title = "Sonraki katmanınızı seçin"
-description = "Kullanılabilir bir host entegrasyonuyla başlayın, agent yeteneklerini keşfedin veya Steward'ın onaylanmış tasarımını ve çalışma sınırlarını inceleyin."
+description = "Kullanılabilir bir host entegrasyonuyla başlayın, agent yeteneklerini keşfedin veya Steward'ın uygulanmış MVP'sini ve dağıtım sınırlarını değerlendirin."
 
 [[extra.documentation_cards]]
 title = "OmAgents Belgeleri"
@@ -276,13 +280,13 @@ button_url = "/topics/tr/"
 
 [[extra.documentation_cards]]
 title = "Steward Belgeleri"
-description = "Genel bakış, güvenlik modeli, onaylı tasarım, uygulama planı, runbook'lar ve kaynak deposu."
+description = "Genel bakış, uygulama durumu, güvenlik modeli, tasarım ve uygulama planı, dağıtım ve provider E2E runbook'ları ve kaynak deposu."
 button_text = "Steward'ı keşfet"
 button_url = "/topics/tr-steward/"
 
 [extra.cta]
 title = "Çalıştığınız yerden başlayın."
-description = "Terminalinizdeki agent'ı genişletin, depolar için tasarlanan bakım sistemini keşfedin veya iki projeyi GitHub'da takip edin."
+description = "Terminalinizdeki agent'ı genişletin, depolar için uygulanan bakım MVP'sini değerlendirin veya iki projeyi GitHub'da takip edin."
 primary_text = "OmAgents'ı kur"
 primary_url = "/topics/tr-install/"
 secondary_text = "Steward'ı keşfet"

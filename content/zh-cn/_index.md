@@ -1,6 +1,6 @@
 +++
 title = "OmAgents"
-description = "OmAgents 为四个 Agent 宿主扩展 31 个 skills、MCP、后台任务与 Deep Research；Steward 是处于设计阶段的自托管多仓库维护 Agent。"
+description = "OmAgents 为四个 Agent 宿主扩展 31 个 skills、MCP、后台任务与 Deep Research；Steward 是自托管多仓库维护 Agent——已实现 MVP · 未发布。"
 template = "index.html"
 [extra]
 body_class = "homepage"
@@ -10,7 +10,7 @@ sectionid = "homepage"
 eyebrow = "OMAGENTS 项目 · 开放 Agent 基础设施"
 title = "让 Agent 走出对话框。"
 subtitle = "为 Agent 扩展能力，让仓库持续向前。"
-description = "OmAgents 为你的 Agent 宿主扩展持久 skills、MCP、后台任务、研究与代码智能。Steward 是处于设计阶段、面向显式允许仓库的维护 Agent。"
+description = "OmAgents 为你的 Agent 宿主扩展持久 skills、MCP、后台任务、研究与代码智能。Steward 是面向显式允许仓库、已实现但未发布的 MVP 维护 Agent。"
 primary_text = "安装 OmAgents"
 primary_url = "/topics/zh-cn-install/"
 secondary_text = "探索 Steward"
@@ -19,7 +19,7 @@ tablist_label = "选择产品"
 
 [extra.projects]
 title = "两个项目，同一工程方向。"
-description = "扩展你正在使用的 Agent，或了解为仓库设计的维护系统。"
+description = "扩展你正在使用的 Agent，或评估为你的仓库实现的维护运行时。"
 
 [extra.omagents]
 name = "OmAgents"
@@ -61,30 +61,34 @@ version = "0.31.0"
 
 [extra.steward]
 name = "Steward"
-status = "设计阶段"
-badges = ["设计阶段", "自托管", "Podman 沙箱", "GitHub / Gitea / GitLab", "Draft PR/MR", "人工评审"]
+status = "已实现 MVP · 未发布"
+badges = ["已实现 MVP · 未发布", "自托管", "Podman 沙箱", "GitHub / Gitea / GitLab", "Draft PR/MR", "人工评审"]
 kicker = "02 / 维护层"
 title = "让仓库持续向前，并让每一次变更都始终经过沙箱验证、可信发布与人工审批。"
-description = "Steward 是一个自托管、单机的维护 Agent，专为 GitHub、Gitea 与 GitLab 上显式允许的仓库而设计。沙箱化 Pi worker 负责准备变更，可信 Publisher 校验每次写入，平台 CI 仍由外部服务执行，批准与合并权始终由人掌握。已批准的设计涵盖仓库级策略、确定性 ticket、幂等恢复、外部平台 CI 与仅 Draft 的发布流程，并明确不受信 worker 与可信 Publisher 的权限边界；运行时尚未实现。"
-status_note = "运行时尚未实现。已批准的设计规格、实施计划与 runbooks 现已发布。"
-quickstart_eyebrow = "DESIGN BLUEPRINT · config/steward.yaml"
-quickstart_status = "运行时尚未实现"
-quickstart_title = "已批准的配置模型，不是运行会话"
-quickstart_note = "此处展示的是已批准的设计配置，不是正在运行的 Steward。"
-quickstart_command = '''# config/steward.yaml · approved design
-version: 1
+description = "Steward 是自托管、单机的维护 Agent，已为 GitHub、Gitea 与 GitLab 实现未发布的 MVP 运行时。沙箱化 Pi worker 与可信 daemon Publisher 支持授权 Issue 工作、Draft PR/MR、可信评审、有界原生 CI 响应和可选依赖更新兼容性评审。请从仅调用 API 的 observe 模式开始；生产 draft-pr 写入仍需 real-Podman、对抗性验收与 openstor go/no-go 清单，Steward 不运行仓库 CI，也不 approve、merge 或直接推送默认分支。"
+status_note = "MVP 运行时、CLI 与离线测试已实现；尚未发布，也尚未通过 pilot。生产 draft-pr 写入仍需 real-Podman、对抗性验收与 openstor go/no-go 清单。"
+quickstart_eyebrow = "已实现 CLI · OBSERVE 模式"
+quickstart_status = "尚未通过 pilot"
+quickstart_title = "源码安装与 observe-only 预检"
+quickstart_note = "使用 observe-only 配置（mode: observe、sandbox: process）。db migrate 仅写本地状态；scan 不 clone，也不写入 provider。"
+quickstart_command = '''# Source install (Python 3.12+)
+git clone https://github.com/omagents/steward.git
+cd steward
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
 
-agent:
-  runtime: pi-rpc
-  sandbox: podman
-
-repos:
-  - url: https://github.com/openstor/openstor
-    provider: github
-    mode: draft-pr
-    required_checks: [test]
-    review: true'''
-quickstart_endpoint_note = "运行时尚未实现。已批准的设计规格、实施计划与 runbooks 现已发布。"
+# Observe-only preflight
+export STEWARD_CONFIG="$HOME/.config/steward/config.yaml"
+export STEWARD_GITHUB_TOKEN='<your-token>'
+export STEWARD_MODEL_API_KEY='<your-model-key>'
+steward validate-config
+steward db migrate
+steward doctor
+steward scan --once --kind issue'''
+quickstart_endpoint_note = "已实现 MVP · 未发布 · 尚未通过 pilot。draft-pr 需要 Linux、Podman 与验收门槛。"
+quickstart_link_text = "observe 模式部署指南"
+quickstart_link_url = "https://github.com/omagents/steward/blob/main/docs/runbooks/deployment.md"
 providers = ["GitHub", "Gitea", "GitLab"]
 workflow_summary = ["沙箱化 Pi worker", "可信 Publisher", "Draft PR/MR", "人工评审"]
 overview_link_text = "查看 Steward 概览"
@@ -101,7 +105,7 @@ repository_link_url = "https://github.com/omagents/steward"
 [extra.release]
 title = "项目最新进展"
 heading = "两款拳头产品，同一工程方向。"
-description = "OmAgents 已发布可用。Steward 是已批准的设计，不是已发布的运行时。"
+description = "OmAgents 已发布可用。Steward 已实现未发布的 MVP，尚未通过 pilot。"
 link_text = "查看版本发布"
 link_url = "https://github.com/omagents/omagents/releases"
 
@@ -115,11 +119,11 @@ link_url = "https://github.com/omagents/omagents/releases"
 
 [[extra.release_cards]]
 id = "steward"
-eyebrow = "STEWARD · 设计阶段"
-title = "已批准的维护架构"
-description = "沙箱化 Pi RPC worker、可信 Publisher、外部平台 CI，以及人工控制的 Draft 变更。"
-link_text = "阅读已批准的设计"
-link_url = "https://github.com/omagents/steward/blob/main/docs/specs/2026-12-27-steward-design.md"
+eyebrow = "STEWARD · 已实现 MVP"
+title = "已实现、未发布的 MVP 运行时"
+description = "CLI、provider 适配器、沙箱化 Pi worker、可信 Publisher、存储与维护流程已实现；尚未通过 pilot，也未达到生产就绪。"
+link_text = "查看实现状态"
+link_url = "https://github.com/omagents/steward#status"
 
 [[extra.release_cards]]
 eyebrow = "共同方向"
@@ -170,14 +174,14 @@ link_text = "Deep Research 指南"
 link_url = "/topics/zh-cn-deep-research/"
 
 [extra.maintenance]
-eyebrow = "STEWARD · 设计阶段"
+eyebrow = "STEWARD · 已实现 MVP"
 title = "内置制动的维护闭环。"
-description = "已批准的设计让 worker 保持不可信、CI 留在 Git 平台、发布校验 fail-closed。自动化可以准备变更并将其转为待评审状态，但不能批准或合并。"
-workflow_label = "设计工作流"
+description = "已实现的运行时让 worker 保持不可信、CI 留在 Git 平台、发布校验 fail-closed。自动化可以准备变更并将其转为待评审状态，但不能批准或合并。生产 rollout 仍需通过对抗性验收与 openstor pilot。"
+workflow_label = "已实现工作流"
 
 [[extra.steward_steps]]
 title = "授权"
-description = "经过验证的仓库写入者或维护者应用指定 label。设计会在工作前重新检查授权与内容来源。"
+description = "经过验证的仓库写入者或维护者应用指定 label。运行时会在工作前重新检查授权与内容来源。"
 
 [[extra.steward_steps]]
 title = "在沙箱中工作"
@@ -189,7 +193,7 @@ description = "守护进程侧的 Publisher 执行最新校验，并创建或更
 
 [[extra.steward_steps]]
 title = "观察平台 CI"
-description = "原生平台 CI 在外部执行。设计只读取结果与日志，并仅允许在同一分支上进行有界修复。"
+description = "原生平台 CI 在外部执行。运行时读取结果与可用日志，并仅允许在同一分支上进行有界修复。"
 
 [[extra.steward_steps]]
 title = "人工评审与合并"
@@ -218,7 +222,7 @@ description = "两个独立代码库，共同坚持原生工作流、可检查�
 
 [[extra.shared_principles]]
 title = "关键之处尊重原生"
-description = "OmAgents 保留宿主工具与界面；Steward 的设计使用 Pi 以及 Git 平台原生的变更请求和 CI 界面。"
+description = "OmAgents 保留宿主工具与界面；Steward 使用 Pi 以及 Git 平台原生的变更请求和 CI 界面。"
 
 [[extra.shared_principles]]
 title = "状态始终可检查"
@@ -231,9 +235,9 @@ description = "代码负责预算、校验与状态转换。面对不确定或�
 [extra.ecosystem]
 eyebrow = "生态系统"
 title = "带上你的宿主，也带上你的 Git 平台。"
-description = "OmAgents 已覆盖四个 Agent 宿主。Steward 的设计面向三个平台 API，采用显式的逐仓库允许列表与外部平台 CI。"
+description = "OmAgents 已覆盖四个 Agent 宿主。Steward 已实现的 MVP 面向三个平台 API，采用显式的逐仓库允许列表与外部平台 CI。"
 hosts_title = "已发布的宿主集成"
-providers_title = "设计中的 Git 平台集成 · 运行时尚未实现"
+providers_title = "已实现的 Git 平台适配器 · 尚未通过 pilot"
 
 [[extra.hosts_runtime_cards]]
 title = "OpenCode"
@@ -253,20 +257,20 @@ description = "真实 pi 子会话、按 parent Session 持久化的 Board、sub
 
 [[extra.provider_cards]]
 title = "GitHub"
-description = "设计支持 Draft PR、原生 Actions 检查与日志、可信评审和 fail-closed 发布。运行时尚未实现。"
+description = "已实现 Draft PR、原生 Actions 检查与日志、可信评审和 fail-closed 发布；仍需验证目标环境。"
 
 [[extra.provider_cards]]
 title = "Gitea"
-description = "设计支持 WIP/Draft PR、原生状态检查、显式 WIP 前缀与平台感知校验。运行时尚未实现。"
+description = "已实现 WIP/Draft PR、原生状态检查、显式 WIP 前缀与平台感知校验。MVP 无法读取失败日志，因此不会盲目修复。"
 
 [[extra.provider_cards]]
 title = "GitLab"
-description = "设计支持 Draft MR、原生流水线、quick-action 中和与 fail-closed 发布。运行时尚未实现。"
+description = "已实现 Draft MR、原生流水线、quick-action 中和与 fail-closed 发布；仍需验证目标环境。"
 
 [extra.documentation]
 eyebrow = "文档"
 title = "选择你的下一层"
-description = "从已发布的宿主集成开始，探索 Agent 能力面，或查看 Steward 已批准的设计与运行边界。"
+description = "从已发布的宿主集成开始，探索 Agent 能力面，或评估 Steward 已实现的 MVP 与部署边界。"
 
 [[extra.documentation_cards]]
 title = "OmAgents 文档"
@@ -276,13 +280,13 @@ button_url = "/topics/zh-cn/"
 
 [[extra.documentation_cards]]
 title = "Steward 文档"
-description = "概览、安全模型、已批准设计、实施计划、runbooks 与源代码仓库。"
+description = "概览、实现状态、安全模型、设计与实施计划、部署和 provider E2E runbooks，以及源代码仓库。"
 button_text = "探索 Steward"
 button_url = "/topics/zh-cn-steward/"
 
 [extra.cta]
 title = "从你的工作现场开始。"
-description = "扩展终端中的 Agent，了解为仓库设计的维护系统，或在 GitHub 上同时关注两个项目。"
+description = "扩展终端中的 Agent，评估为仓库实现的维护 MVP，或在 GitHub 上同时关注两个项目。"
 primary_text = "安装 OmAgents"
 primary_url = "/topics/zh-cn-install/"
 secondary_text = "探索 Steward"

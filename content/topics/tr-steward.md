@@ -7,7 +7,7 @@ description = "GitHub, Gitea ve GitLab için kendi kendine barındırılan çokl
 
 [Steward](https://github.com/omagents/steward), tek makinede kendi kendine barındırılan GitHub / Gitea / GitLab çoklu depo bakım ajanıdır. Sağlayıcı URL'lerini, türlerini, token'ları ve açık depo izin listesini yapılandırın; Steward issue uygulaması, issue yanıtı / triage (`steward:reply`), sınırlı platform CI onarımı, Ready for review geçişi, güvenilir PR/MR incelemesi, güvenlik güncellemeleri, dönemsel janitor temizliği ve incelenmiş retro önerilerini ele alır.
 
-**Proje durumu:** Steward şu anda tasarım ve uygulama planı aşamasındadır. Onaylanmış tasarım belirtimi, uygulama planı ve kılavuzlar depoda yayımlanmıştır; çalışma zamanı kodu henüz uygulanmamıştır. Uygulama, uygulama planının Task 1 adımından başlar.
+**Proje durumu:** Uygulanmış MVP · Yayımlanmamış. MVP çalışma zamanı, CLI ve çevrimdışı testler uygulandı; ancak yayımlanmadı ve pilot tamamlanmadı. Üretim draft-pr yazmaları için real-Podman, adversarial kabul ve openstor go/no-go listesi gerekir.
 
 ## Güvenlik modeli
 

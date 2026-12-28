@@ -1,6 +1,6 @@
 +++
 title = "OmAgents"
-description = "OmAgents は4つの agent ホストに 31 skills、MCP、バックグラウンド jobs、Deep Research を拡張し、Steward は設計段階のセルフホスト型マルチリポジトリ保守 agent です。"
+description = "OmAgents は4つの agent ホストに 31 skills、MCP、バックグラウンド jobs、Deep Research を拡張し、Steward はセルフホスト型マルチリポジトリ保守 agent として実装済み MVP · 未公開です。"
 template = "index.html"
 [extra]
 body_class = "homepage"
@@ -10,7 +10,7 @@ sectionid = "homepage"
 eyebrow = "OMAGENTS プロジェクト · オープン agent インフラ"
 title = "プロンプトの先へ、agent を。"
 subtitle = "agent に能力を。リポジトリに推進力を。"
-description = "OmAgents は使用中の agent ホストに永続的な skills、MCP、バックグラウンドワーク、リサーチ、コードインテリジェンスを追加します。Steward は、明示的に許可されたリポジトリを保守する設計段階の agent です。"
+description = "OmAgents は使用中の agent ホストに永続的な skills、MCP、バックグラウンドワーク、リサーチ、コードインテリジェンスを追加します。Steward は、明示的に許可されたリポジトリを保守する実装済みの未公開 MVP agent です。"
 primary_text = "OmAgents をインストール"
 primary_url = "/topics/ja-install/"
 secondary_text = "Steward を見る"
@@ -19,7 +19,7 @@ tablist_label = "製品を選択"
 
 [extra.projects]
 title = "2つのプロジェクト、1つの方向性。"
-description = "使用中の agent を拡張するか、リポジトリのために設計された保守システムを検討できます。"
+description = "使用中の agent を拡張するか、リポジトリ向けに実装された保守ランタイムを評価できます。"
 
 [extra.omagents]
 name = "OmAgents"
@@ -61,30 +61,34 @@ version = "0.31.0"
 
 [extra.steward]
 name = "Steward"
-status = "設計段階"
-badges = ["設計段階", "セルフホスト", "Podman サンドボックス", "GitHub / Gitea / GitLab", "Draft PR/MR", "人間によるレビュー"]
+status = "実装済み MVP · 未公開"
+badges = ["実装済み MVP · 未公開", "セルフホスト", "Podman サンドボックス", "GitHub / Gitea / GitLab", "Draft PR/MR", "人間によるレビュー"]
 kicker = "02 / 保守プレーン"
 title = "サンドボックス化された変更と人間の承認で、リポジトリの保守を前へ進める。"
-description = "Steward は、GitHub、Gitea、GitLab で明示的に許可されたリポジトリを対象に設計された、セルフホスト型のシングルマシン保守 agent です。サンドボックス化された Pi worker が変更を準備し、信頼された Publisher がすべての書き込みを検証します。CI は外部プラットフォームに残し、承認とマージは人間が保持します。承認済みの設計には、リポジトリごとのポリシー、決定論的 ticket、冪等な復旧、Draft のみの公開が含まれますが、ランタイムは未実装です。"
-status_note = "ランタイムは未実装です。承認済みの設計仕様、実装計画、runbooks を公開しています。"
-quickstart_eyebrow = "DESIGN BLUEPRINT · config/steward.yaml"
-quickstart_status = "ランタイム未実装"
-quickstart_title = "承認済みの構成モデルであり、実行中のセッションではありません"
-quickstart_note = "これは承認済みの構成モデルであり、実行中の Steward セッションではありません。"
-quickstart_command = '''# config/steward.yaml · approved design
-version: 1
+description = "Steward は、GitHub、Gitea、GitLab 向けの実装済み・未公開 MVP を持つ、セルフホスト型の保守 agent です。Pi worker と信頼された Publisher が、Issue 作業、Draft PR/MR、レビュー、CI 応答、依存関係レビューを処理します。observe モードから開始し、本番 draft-pr には real-Podman、敵対的受入れ検査、openstor pilot が必要です。リポジトリ CI、approve、merge、default branch への直接 push は行いません。"
+status_note = "MVP ランタイム、CLI、オフライン tests は実装済みですが、未公開かつ pilot 未完了です。本番 draft-pr 書き込みには real-Podman、敵対的受入れ検査、openstor go/no-go チェックリストが必要です。"
+quickstart_eyebrow = "実装済み CLI · OBSERVE モード"
+quickstart_status = "pilot 未完了"
+quickstart_title = "ソースインストールと observe-only プレフライト"
+quickstart_note = "observe-only 設定（mode: observe、sandbox: process）を使用してください。db migrate はローカル状態のみを書き込み、scan は clone や provider への書き込みを行いません。"
+quickstart_command = '''# Source install (Python 3.12+)
+git clone https://github.com/omagents/steward.git
+cd steward
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
 
-agent:
-  runtime: pi-rpc
-  sandbox: podman
-
-repos:
-  - url: https://github.com/openstor/openstor
-    provider: github
-    mode: draft-pr
-    required_checks: [test]
-    review: true'''
-quickstart_endpoint_note = "ランタイムは未実装です。承認済みの設計仕様、実装計画、runbooks を公開しています。"
+# Observe-only preflight
+export STEWARD_CONFIG="$HOME/.config/steward/config.yaml"
+export STEWARD_GITHUB_TOKEN='<your-token>'
+export STEWARD_MODEL_API_KEY='<your-model-key>'
+steward validate-config
+steward db migrate
+steward doctor
+steward scan --once --kind issue'''
+quickstart_endpoint_note = "実装済み MVP · 未公開 · pilot 未完了。draft-pr には Linux、Podman、受入れゲートが必要です。"
+quickstart_link_text = "observe モードのデプロイガイド"
+quickstart_link_url = "https://github.com/omagents/steward/blob/main/docs/runbooks/deployment.md"
 providers = ["GitHub", "Gitea", "GitLab"]
 workflow_summary = ["サンドボックス化 Pi worker", "信頼された Publisher", "Draft PR/MR", "人間によるレビュー"]
 overview_link_text = "Steward の概要を読む"
@@ -101,7 +105,7 @@ repository_link_url = "https://github.com/omagents/steward"
 [extra.release]
 title = "プロジェクトの最新情報"
 heading = "2つの主力プロジェクト、1つのエンジニアリングの方向性。"
-description = "OmAgents は利用可能です。Steward は承認済みの設計であり、リリースされたランタイムではありません。"
+description = "OmAgents は利用可能です。Steward は実装済みの未公開 MVP であり、pilot は未完了です。"
 link_text = "リリースを見る"
 link_url = "https://github.com/omagents/omagents/releases"
 
@@ -115,11 +119,11 @@ link_url = "https://github.com/omagents/omagents/releases"
 
 [[extra.release_cards]]
 id = "steward"
-eyebrow = "STEWARD · 設計段階"
-title = "承認済みの保守アーキテクチャ"
-description = "サンドボックス化された Pi RPC worker、信頼された Publisher、外部プラットフォーム CI、人間が制御する Draft 変更。"
-link_text = "承認済みの設計を読む"
-link_url = "https://github.com/omagents/steward/blob/main/docs/specs/2026-12-27-steward-design.md"
+eyebrow = "STEWARD · 実装済み MVP"
+title = "実装済み・未公開の MVP ランタイム"
+description = "CLI、provider アダプター、サンドボックス化された Pi worker、信頼された Publisher、ストレージ、保守フローは実装済みですが、pilot 未完了で本番運用は未承認です。"
+link_text = "実装状況を読む"
+link_url = "https://github.com/omagents/steward#status"
 
 [[extra.release_cards]]
 eyebrow = "共通の方向性"
@@ -170,14 +174,14 @@ link_text = "Deep Research ガイド"
 link_url = "/topics/ja-deep-research/"
 
 [extra.maintenance]
-eyebrow = "STEWARD · 設計段階"
+eyebrow = "STEWARD · 実装済み MVP"
 title = "ブレーキを内蔵した保守ループ。"
-description = "承認済みの設計は、worker を信頼しない境界、git プラットフォーム上の CI、fail-closed の公開を維持します。自動化は変更を準備し、レビュー準備完了へ移行できますが、承認やマージはできません。"
-workflow_label = "設計されたワークフロー"
+description = "実装されたランタイムは worker を信頼せず、CI を git プラットフォームに残し、公開を fail-closed に保ちます。自動化は変更を準備し ready for review にできますが、approve や merge はできません。本番 rollout には敵対的受入れ検査と openstor pilot が必要です。"
+workflow_label = "実装済みワークフロー"
 
 [[extra.steward_steps]]
 title = "認可"
-description = "検証済みのリポジトリ writer または maintainer が設定された label を適用します。作業前に権限とコンテンツの来歴を再検査する設計です。"
+description = "検証済みのリポジトリ writer または maintainer が設定された label を適用します。ランタイムは作業前に権限とコンテンツの来歴を再検査します。"
 
 [[extra.steward_steps]]
 title = "サンドボックスで作業"
@@ -189,7 +193,7 @@ description = "daemon 側の Publisher が新たな検証を行い、Draft 変�
 
 [[extra.steward_steps]]
 title = "プラットフォーム CI を観測"
-description = "ネイティブなプラットフォーム CI は外部で実行されます。結果とログを読み取り、同一ブランチでの範囲を限定した修正だけを許可する設計です。"
+description = "ネイティブなプラットフォーム CI は外部で実行されます。ランタイムは結果と利用可能なログを読み取り、同一ブランチでの範囲を限定した修正だけを許可します。"
 
 [[extra.steward_steps]]
 title = "人間によるレビューとマージ"
@@ -218,7 +222,7 @@ description = "独立した2つのコードベースが、ネイティブなワ�
 
 [[extra.shared_principles]]
 title = "重要な場所ではネイティブに"
-description = "OmAgents はホストのツールとインターフェースを維持し、Steward は Pi と git プラットフォームのネイティブな変更リクエスト・CI サーフェスを使用する設計です。"
+description = "OmAgents はホストのツールとインターフェースを維持し、Steward は Pi と git プラットフォームのネイティブな変更リクエスト・CI サーフェスを使用します。"
 
 [[extra.shared_principles]]
 title = "検査できる状態"
@@ -231,9 +235,9 @@ description = "コードが予算、検証、状態遷移を管理します。�
 [extra.ecosystem]
 eyebrow = "エコシステム"
 title = "使っているホストと git プラットフォームを。"
-description = "OmAgents は4つの agent ホストで利用できます。Steward は、リポジトリごとの明示的な許可リストと外部プラットフォーム CI を前提に、3つの provider API を対象とする設計です。"
+description = "OmAgents は4つの agent ホストで利用できます。Steward の実装済み MVP は、リポジトリごとの明示的な許可リストと外部プラットフォーム CI を前提に、3つの provider API を対象とします。"
 hosts_title = "利用可能なホスト統合"
-providers_title = "設計段階の provider 統合 · ランタイム未実装"
+providers_title = "実装済み provider アダプター · pilot 未完了"
 
 [[extra.hosts_runtime_cards]]
 title = "OpenCode"
@@ -253,20 +257,20 @@ description = "実際の pi 子セッション、parent Session ごとに永続�
 
 [[extra.provider_cards]]
 title = "GitHub"
-description = "Draft PR、ネイティブ Actions チェックとログ、信頼されたレビュー、fail-closed の公開を対象とする設計です。ランタイムは未実装です。"
+description = "Draft PR、ネイティブ Actions チェックとログ、信頼されたレビュー、fail-closed の公開は実装済みですが、ターゲット環境の検証が必要です。"
 
 [[extra.provider_cards]]
 title = "Gitea"
-description = "WIP/Draft PR、ネイティブ status チェック、明示的な WIP prefix、provider に応じた検証を対象とする設計です。ランタイムは未実装です。"
+description = "WIP/Draft PR、ネイティブ status チェック、明示的な WIP prefix、provider に応じた検証は実装済みです。MVP では失敗ログを取得できないため、盲目的な修正は行いません。"
 
 [[extra.provider_cards]]
 title = "GitLab"
-description = "Draft MR、ネイティブ pipeline、quick action の無効化、fail-closed の公開を対象とする設計です。ランタイムは未実装です。"
+description = "Draft MR、ネイティブ pipeline、quick action の無効化、fail-closed の公開は実装済みですが、ターゲット環境の検証が必要です。"
 
 [extra.documentation]
 eyebrow = "ドキュメント"
 title = "次のレイヤーを選択"
-description = "利用可能なホスト統合から始め、agent の能力を探索するか、Steward の承認済み設計と運用境界を確認できます。"
+description = "利用可能なホスト統合から始め、agent の能力を探索するか、Steward の実装済み MVP とデプロイ境界を評価できます。"
 
 [[extra.documentation_cards]]
 title = "OmAgents ドキュメント"
@@ -276,13 +280,13 @@ button_url = "/topics/ja/"
 
 [[extra.documentation_cards]]
 title = "Steward ドキュメント"
-description = "概要、安全モデル、承認済み設計、実装計画、runbooks、ソースリポジトリ。"
+description = "概要、実装状況、安全モデル、設計と実装計画、デプロイと provider E2E の runbooks、ソースリポジトリ。"
 button_text = "Steward を見る"
 button_url = "/topics/ja-steward/"
 
 [extra.cta]
 title = "今の作業場所から始める。"
-description = "ターミナルの agent を拡張し、リポジトリのために設計された保守システムを探索するか、GitHub で2つのプロジェクトをフォローできます。"
+description = "ターミナルの agent を拡張し、リポジトリ向けに実装された保守 MVP を評価するか、GitHub で2つのプロジェクトをフォローできます。"
 primary_text = "OmAgents をインストール"
 primary_url = "/topics/ja-install/"
 secondary_text = "Steward を見る"

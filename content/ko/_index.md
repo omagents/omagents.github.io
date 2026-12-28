@@ -1,6 +1,6 @@
 +++
 title = "OmAgents"
-description = "OmAgents는 네 가지 agent 호스트에 31개 skills, MCP, 백그라운드 작업, Deep Research를 확장하며, Steward는 설계 단계의 자체 호스팅 멀티 리포지토리 유지보수 agent입니다."
+description = "OmAgents는 네 가지 agent 호스트에 31개 skills, MCP, 백그라운드 작업, Deep Research를 확장하며, Steward는 자체 호스팅 멀티 리포지토리 유지보수 agent로 구현된 MVP · 미공개입니다."
 template = "index.html"
 [extra]
 body_class = "homepage"
@@ -10,7 +10,7 @@ sectionid = "homepage"
 eyebrow = "OMAGENTS 프로젝트 · 개방형 agent 인프라"
 title = "프롬프트를 넘어서는 agent."
 subtitle = "agent에는 역량을, 리포지토리에는 추진력을."
-description = "OmAgents는 사용 중인 agent 호스트에 영구 skills, MCP, 백그라운드 작업, 리서치, 코드 인텔리전스를 추가합니다. Steward는 명시적으로 허용된 리포지토리를 유지보수하도록 설계된 설계 단계의 agent입니다."
+description = "OmAgents는 사용 중인 agent 호스트에 영구 skills, MCP, 백그라운드 작업, 리서치, 코드 인텔리전스를 추가합니다. Steward는 명시적으로 허용된 리포지토리를 유지보수하는 구현된 미공개 MVP agent입니다."
 primary_text = "OmAgents 설치"
 primary_url = "/topics/ko-install/"
 secondary_text = "Steward 살펴보기"
@@ -19,7 +19,7 @@ tablist_label = "제품 선택"
 
 [extra.projects]
 title = "두 프로젝트, 하나의 방향."
-description = "현재 사용하는 agent를 확장하거나 리포지토리를 위해 설계된 유지보수 시스템을 살펴보세요."
+description = "현재 사용하는 agent를 확장하거나 리포지토리에 구현된 유지보수 런타임을 평가해 보세요."
 
 [extra.omagents]
 name = "OmAgents"
@@ -61,30 +61,34 @@ version = "0.31.0"
 
 [extra.steward]
 name = "Steward"
-status = "설계 단계"
-badges = ["설계 단계", "자체 호스팅", "Podman 샌드박스", "GitHub / Gitea / GitLab", "Draft PR/MR", "사람 검토"]
+status = "구현된 MVP · 미공개"
+badges = ["구현된 MVP · 미공개", "자체 호스팅", "Podman 샌드박스", "GitHub / Gitea / GitLab", "Draft PR/MR", "사람 검토"]
 kicker = "02 / 유지보수 플레인"
 title = "샌드박스 검증과 사람의 승인 아래 저장소 유지보수를 지속적으로 진행합니다."
-description = "Steward는 GitHub, Gitea, GitLab에서 명시적으로 허용된 저장소를 위해 설계된 자체 호스팅 단일 머신 유지보수 agent입니다. 샌드박스 Pi worker가 변경을 준비하고 신뢰된 Publisher가 모든 쓰기를 검증하며, CI는 외부 플랫폼에 남기고 승인과 병합 권한은 사람이 유지합니다. 승인된 설계에는 저장소별 정책, 결정론적 ticket, 멱등 복구, Draft 전용 게시가 포함되지만 런타임은 아직 구현되지 않았습니다."
-status_note = "런타임은 아직 구현되지 않았습니다. 승인된 설계 사양, 구현 계획, runbooks를 지금 확인할 수 있습니다."
-quickstart_eyebrow = "DESIGN BLUEPRINT · config/steward.yaml"
-quickstart_status = "런타임 미구현"
-quickstart_title = "승인된 구성 모델이며 실행 중인 세션이 아닙니다"
-quickstart_note = "이것은 승인된 구성 모델이며 실행 중인 Steward 세션이 아닙니다."
-quickstart_command = '''# config/steward.yaml · approved design
-version: 1
+description = "Steward는 GitHub, Gitea, GitLab을 위한 구현된 미공개 MVP 런타임을 갖춘 자체 호스팅 단일 머신 유지보수 agent입니다. 샌드박스 Pi worker와 신뢰된 daemon Publisher가 권한이 부여된 Issue 작업, Draft PR/MR, 신뢰된 리뷰, 제한된 네이티브 CI 대응, opt-in 의존성 업데이트 호환성 리뷰를 지원합니다. API-only observe 모드로 시작하세요. 프로덕션 draft-pr에는 real-Podman, 적대적 수용 검사, openstor go/no-go 체크리스트가 필요하며 Steward는 저장소 CI 실행, approve, merge, 기본 브랜치 직접 push를 하지 않습니다."
+status_note = "MVP 런타임, CLI, 오프라인 테스트가 구현되었지만 아직 미공개이며 pilot은 완료되지 않았습니다. 프로덕션 draft-pr 쓰기에는 real-Podman, 적대적 수용 검사, openstor go/no-go 체크리스트가 필요합니다."
+quickstart_eyebrow = "구현된 CLI · OBSERVE 모드"
+quickstart_status = "pilot 미완료"
+quickstart_title = "소스 설치 및 observe-only 사전 검사"
+quickstart_note = "observe-only 구성(mode: observe, sandbox: process)을 사용하세요. db migrate는 로컬 상태만 기록하고 scan은 clone이나 provider 쓰기를 수행하지 않습니다."
+quickstart_command = '''# Source install (Python 3.12+)
+git clone https://github.com/omagents/steward.git
+cd steward
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
 
-agent:
-  runtime: pi-rpc
-  sandbox: podman
-
-repos:
-  - url: https://github.com/openstor/openstor
-    provider: github
-    mode: draft-pr
-    required_checks: [test]
-    review: true'''
-quickstart_endpoint_note = "런타임은 아직 구현되지 않았습니다. 승인된 설계 사양, 구현 계획, runbooks를 지금 확인할 수 있습니다."
+# Observe-only preflight
+export STEWARD_CONFIG="$HOME/.config/steward/config.yaml"
+export STEWARD_GITHUB_TOKEN='<your-token>'
+export STEWARD_MODEL_API_KEY='<your-model-key>'
+steward validate-config
+steward db migrate
+steward doctor
+steward scan --once --kind issue'''
+quickstart_endpoint_note = "구현된 MVP · 미공개 · pilot 미완료. draft-pr에는 Linux, Podman 및 수용 게이트가 필요합니다."
+quickstart_link_text = "observe 모드 배포 가이드"
+quickstart_link_url = "https://github.com/omagents/steward/blob/main/docs/runbooks/deployment.md"
 providers = ["GitHub", "Gitea", "GitLab"]
 workflow_summary = ["샌드박스 Pi worker", "신뢰된 Publisher", "Draft PR/MR", "사람 검토"]
 overview_link_text = "Steward 개요 읽기"
@@ -101,7 +105,7 @@ repository_link_url = "https://github.com/omagents/steward"
 [extra.release]
 title = "프로젝트 최신 소식"
 heading = "두 주력 프로젝트, 하나의 엔지니어링 방향."
-description = "OmAgents는 사용할 수 있습니다. Steward는 승인된 설계이며 출시된 런타임이 아닙니다."
+description = "OmAgents는 사용할 수 있습니다. Steward는 구현된 미공개 MVP이며 pilot은 완료되지 않았습니다."
 link_text = "릴리스 보기"
 link_url = "https://github.com/omagents/omagents/releases"
 
@@ -115,11 +119,11 @@ link_url = "https://github.com/omagents/omagents/releases"
 
 [[extra.release_cards]]
 id = "steward"
-eyebrow = "STEWARD · 설계 단계"
-title = "승인된 유지보수 아키텍처"
-description = "샌드박스 Pi RPC worker, 신뢰된 Publisher, 외부 플랫폼 CI, 사람이 제어하는 Draft 변경."
-link_text = "승인된 설계 읽기"
-link_url = "https://github.com/omagents/steward/blob/main/docs/specs/2026-12-27-steward-design.md"
+eyebrow = "STEWARD · 구현된 MVP"
+title = "구현되었지만 미공개인 MVP 런타임"
+description = "CLI, provider 어댑터, 샌드박스 Pi worker, 신뢰된 Publisher, 스토리지 및 유지보수 흐름이 구현되었지만 pilot은 완료되지 않았고 프로덕션 준비도 검증되지 않았습니다."
+link_text = "구현 상태 읽기"
+link_url = "https://github.com/omagents/steward#status"
 
 [[extra.release_cards]]
 eyebrow = "공유 방향"
@@ -170,14 +174,14 @@ link_text = "Deep Research 가이드"
 link_url = "/topics/ko-deep-research/"
 
 [extra.maintenance]
-eyebrow = "STEWARD · 설계 단계"
+eyebrow = "STEWARD · 구현된 MVP"
 title = "제동 장치를 내장한 유지보수 루프."
-description = "승인된 설계는 worker를 신뢰하지 않고 CI를 git 플랫폼에 유지하며 게시를 fail-closed로 처리합니다. 자동화는 변경을 준비하고 검토 준비 상태로 전환할 수 있지만 승인하거나 병합할 수는 없습니다."
-workflow_label = "설계된 워크플로"
+description = "구현된 런타임은 worker를 신뢰하지 않고 CI를 git 플랫폼에 유지하며 게시를 fail-closed로 처리합니다. 자동화는 변경을 준비하고 ready for review로 전환할 수 있지만 approve하거나 merge할 수는 없습니다. 프로덕션 rollout에는 적대적 수용 검사와 openstor pilot이 필요합니다."
+workflow_label = "구현된 워크플로"
 
 [[extra.steward_steps]]
 title = "권한 부여"
-description = "검증된 리포지토리 writer 또는 maintainer가 구성된 label을 적용합니다. 작업 전에 권한과 콘텐츠 출처를 다시 확인하는 설계입니다."
+description = "검증된 리포지토리 writer 또는 maintainer가 구성된 label을 적용합니다. 런타임은 작업 전에 권한과 콘텐츠 출처를 다시 확인합니다."
 
 [[extra.steward_steps]]
 title = "샌드박스에서 작업"
@@ -189,7 +193,7 @@ description = "daemon 측 Publisher가 새로 검증을 수행하고 Draft 변�
 
 [[extra.steward_steps]]
 title = "플랫폼 CI 관찰"
-description = "네이티브 플랫폼 CI는 외부에서 실행됩니다. 결과와 로그를 읽고 동일 브랜치에서 범위가 제한된 수정만 허용하는 설계입니다."
+description = "네이티브 플랫폼 CI는 외부에서 실행됩니다. 런타임은 결과와 사용 가능한 로그를 읽고 동일 브랜치에서 범위가 제한된 수정만 허용합니다."
 
 [[extra.steward_steps]]
 title = "사람의 검토 및 병합"
@@ -218,7 +222,7 @@ description = "두 개의 독립 코드베이스가 네이티브 워크플로, �
 
 [[extra.shared_principles]]
 title = "중요한 곳에서는 네이티브"
-description = "OmAgents는 호스트 도구와 인터페이스를 보존하며, Steward는 Pi와 git 플랫폼의 네이티브 변경 요청 및 CI 표면을 사용하도록 설계되었습니다."
+description = "OmAgents는 호스트 도구와 인터페이스를 보존하며, Steward는 Pi와 git 플랫폼의 네이티브 변경 요청 및 CI 표면을 사용합니다."
 
 [[extra.shared_principles]]
 title = "검사 가능한 상태"
@@ -231,9 +235,9 @@ description = "코드가 예산, 검증, 상태 전환을 담당합니다. 불�
 [extra.ecosystem]
 eyebrow = "생태계"
 title = "사용 중인 호스트와 git 플랫폼을 그대로."
-description = "OmAgents는 네 가지 agent 호스트에서 사용할 수 있습니다. Steward는 리포지토리별 명시적 허용 목록과 외부 플랫폼 CI를 전제로 세 가지 provider API를 대상으로 설계되었습니다."
+description = "OmAgents는 네 가지 agent 호스트에서 사용할 수 있습니다. Steward의 구현된 MVP는 리포지토리별 명시적 허용 목록과 외부 플랫폼 CI를 전제로 세 가지 provider API를 대상으로 합니다."
 hosts_title = "사용 가능한 호스트 통합"
-providers_title = "설계된 provider 통합 · 런타임 미구현"
+providers_title = "구현된 provider 어댑터 · pilot 미완료"
 
 [[extra.hosts_runtime_cards]]
 title = "OpenCode"
@@ -253,20 +257,20 @@ description = "실제 pi 자식 세션, parent Session별 영구 Board, subagent
 
 [[extra.provider_cards]]
 title = "GitHub"
-description = "Draft PR, 네이티브 Actions 검사와 로그, 신뢰된 리뷰, fail-closed 게시를 지원하도록 설계되었습니다. 런타임은 구현되지 않았습니다."
+description = "Draft PR, 네이티브 Actions 검사와 로그, 신뢰된 리뷰, fail-closed 게시가 구현되었지만 대상 환경 검증이 필요합니다."
 
 [[extra.provider_cards]]
 title = "Gitea"
-description = "WIP/Draft PR 처리, 네이티브 상태 검사, 명시적 WIP 접두사, provider별 검증을 지원하도록 설계되었습니다. 런타임은 구현되지 않았습니다."
+description = "WIP/Draft PR 처리, 네이티브 상태 검사, 명시적 WIP 접두사, provider별 검증이 구현되었습니다. MVP에서는 실패 로그를 사용할 수 없으므로 맹목적인 수정을 시도하지 않습니다."
 
 [[extra.provider_cards]]
 title = "GitLab"
-description = "Draft MR, 네이티브 파이프라인, quick action 무력화, fail-closed 게시를 지원하도록 설계되었습니다. 런타임은 구현되지 않았습니다."
+description = "Draft MR, 네이티브 파이프라인, quick action 무력화, fail-closed 게시가 구현되었지만 대상 환경 검증이 필요합니다."
 
 [extra.documentation]
 eyebrow = "문서"
 title = "다음 레이어 선택"
-description = "사용 가능한 호스트 통합으로 시작하거나 agent 역량을 살펴보거나 Steward의 승인된 설계와 운영 경계를 확인하세요."
+description = "사용 가능한 호스트 통합으로 시작하거나 agent 역량을 살펴보거나 Steward의 구현된 MVP와 배포 경계를 평가하세요."
 
 [[extra.documentation_cards]]
 title = "OmAgents 문서"
@@ -276,13 +280,13 @@ button_url = "/topics/ko/"
 
 [[extra.documentation_cards]]
 title = "Steward 문서"
-description = "개요, 안전 모델, 승인된 설계, 구현 계획, runbooks, 소스 리포지토리."
+description = "개요, 구현 상태, 안전 모델, 설계와 구현 계획, 배포 및 provider E2E runbooks, 소스 리포지토리."
 button_text = "Steward 살펴보기"
 button_url = "/topics/ko-steward/"
 
 [extra.cta]
 title = "지금 작업 중인 곳에서 시작하세요."
-description = "터미널의 agent를 확장하고, 리포지토리를 위해 설계된 유지보수 시스템을 살펴보거나, GitHub에서 두 프로젝트를 팔로우하세요."
+description = "터미널의 agent를 확장하고, 리포지토리에 구현된 유지보수 MVP를 평가하거나, GitHub에서 두 프로젝트를 팔로우하세요."
 primary_text = "OmAgents 설치"
 primary_url = "/topics/ko-install/"
 secondary_text = "Steward 살펴보기"

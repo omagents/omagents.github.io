@@ -7,7 +7,7 @@ description = "面向 GitHub、Gitea 与 GitLab 的自托管多仓库维护 Agen
 
 [Steward](https://github.com/omagents/steward) 是自托管、单机部署的 GitHub / Gitea / GitLab 多仓库维护 Agent。配置 provider URL、类型、token 和明确的仓库允许清单后，Steward 可处理 Issue 实现、Issue 回复 / triage（`steward:reply`）、有上限的平台 CI 修复、Ready for review 转换、可信 PR/MR 评审、安全更新、周期性 janitor 清理，以及经过评审的 retro 提案。
 
-**项目状态：** Steward 目前处于设计与实施计划阶段。已批准的设计规格、实施计划和运维手册已发布在仓库中；运行时代码尚未实现。实施从实施计划的 Task 1 开始。
+**项目状态：** 已实现 MVP · 未发布。MVP 运行时、CLI 与离线测试已实现；尚未发布，也尚未通过 pilot。生产 draft-pr 写入仍需 real-Podman、对抗性验收与 openstor go/no-go 清单。
 
 ## 安全模型
 

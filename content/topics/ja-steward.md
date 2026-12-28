@@ -7,7 +7,7 @@ description = "GitHub、Gitea、GitLab 向けのセルフホスト型マルチ�
 
 [Steward](https://github.com/omagents/steward) は、セルフホストの単一マシン向け GitHub / Gitea / GitLab マルチリポジトリ保守エージェントです。プロバイダーの URL、種類、token、明示的なリポジトリ許可リストを設定すると、Issue の実装、Issue 返信 / triage（`steward:reply`）、上限付きのプラットフォーム CI 修正、Ready for review への移行、信頼できる PR/MR レビュー、セキュリティ更新、定期的な janitor クリーンアップ、レビュー済みの retro 提案を処理します。
 
-**プロジェクト状態：** Steward は現在、設計と実装計画の段階です。承認済みの設計仕様、実装計画、運用手順はリポジトリに公開されていますが、ランタイムコードはまだ実装されていません。実装は実装計画の Task 1 から始まります。
+**プロジェクト状態：** 実装済み MVP · 未公開。MVP ランタイム、CLI、オフライン tests は実装済みですが、未公開かつ pilot 未完了です。本番 draft-pr 書き込みには real-Podman、敵対的受入れ検査、openstor go/no-go チェックリストが必要です。
 
 ## 安全モデル
 
