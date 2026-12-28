@@ -21,7 +21,7 @@ dsh plugin --profile web add @omagents/omagents-dsh
 npx @omagents/omagents-pi
 ```
 
-Kurulumdan sonra ortamı yeniden başlatın. `@omagents/core` bağımlılık olarak otomatik kurulur; **ayrı bir eklenti olarak kurmayın**. Mevcut sürüm adayı beş paketin tamamını **0.29.0** sürümünde hizalar.
+Kurulumdan sonra ortamı yeniden başlatın. `@omagents/core` bağımlılık olarak otomatik kurulur; **ayrı bir eklenti olarak kurmayın**. Mevcut sürüm adayı beş paketin tamamını **0.30.0** sürümünde hizalar.
 
 ## Çalışma zamanı gereksinimleri
 

@@ -21,7 +21,7 @@ dsh plugin --profile web add @omagents/omagents-dsh
 npx @omagents/omagents-pi
 ```
 
-설치 후 호스트를 다시 시작하세요. `@omagents/core`는 의존성으로 자동 설치되므로 **plugin으로 별도 설치하지 마세요**. 현재 릴리스 후보는 다섯 패키지 모두 **0.29.0**로 정렬되어 있습니다.
+설치 후 호스트를 다시 시작하세요. `@omagents/core`는 의존성으로 자동 설치되므로 **plugin으로 별도 설치하지 마세요**. 현재 릴리스 후보는 다섯 패키지 모두 **0.30.0**로 정렬되어 있습니다.
 
 ## 런타임 요구 사항
 

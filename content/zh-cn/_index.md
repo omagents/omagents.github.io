@@ -55,7 +55,7 @@ releases_link_text = "版本发布"
 releases_link_url = "https://github.com/omagents/omagents/releases"
 repository_link_text = "OmAgents GitHub 仓库"
 repository_link_url = "https://github.com/omagents/omagents"
-version = "0.29.0"
+version = "0.30.0"
 
 [extra.steward]
 name = "Steward"

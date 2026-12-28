@@ -331,7 +331,7 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertEqual(omagents["status"], locale["available"])
                 self.assertEqual(steward["status"], locale["design"])
                 self.assertEqual(steward["status_note"], locale["runtime"])
-                self.assertEqual(omagents["version"], "0.29.0")
+                self.assertEqual(omagents["version"], "0.30.0")
                 self.assertEqual(omagents["quickstart_command"], EXPECTED_QUICKSTART)
                 self.assertTrue(omagents["quickstart_eyebrow"].strip())
                 self.assertTrue(omagents["quickstart_kind"].strip())
