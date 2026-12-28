@@ -18,8 +18,15 @@
 {%- set ui = nav.ui | get(key=locale) -%}
 <nav class="docs-menu" aria-label="{{ ui.docs_menu_title }}">
     <h2 class="docs-menu-title">{{ ui.docs_menu_title }}</h2>
+    {%- set steward_landing = "" -%}
+    {%- for candidate in nav.sections -%}
+        {%- if candidate.id == "steward" -%}
+            {%- set_global steward_landing = candidate.landing | get(key=locale, default=candidate.landing | get(key="en")) -%}
+        {%- endif -%}
+    {%- endfor -%}
     <ul class="docs-menu-sections">
     {%- for section in nav.sections %}
+        {%- if (section.id == "steward" and current == steward_landing) or (section.id != "steward" and current != steward_landing) %}
         {%- set section_title = section.titles | get(key=locale, default=section.titles | get(key="en")) %}
         <li>
             <details{% if section.id == open %} open{% endif %}>
@@ -38,6 +45,7 @@
                 </ul>
             </details>
         </li>
+        {%- endif %}
     {%- endfor %}
     </ul>
 </nav>

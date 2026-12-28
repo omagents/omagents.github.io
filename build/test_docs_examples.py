@@ -519,6 +519,36 @@ class InstallationDocumentationTests(unittest.TestCase):
                     if 'rel="stylesheet"' in tag:
                         self.assertTrue(match.group(1).startswith("/"), match.group(1))
 
+    def test_documentation_entry_points_are_split(self):
+        template = (ROOT / "templates/docs.html").read_text(encoding="utf-8")
+        self.assertIn('item.id != "steward"', template)
+        english_index = (ROOT / "content/topics/_index.md").read_text(encoding="utf-8")
+        self.assertNotIn("Steward", english_index)
+
+        for lang, prefix_data in HOME_LOCALES.items():
+            prefix = prefix_data["prefix"]
+            with self.subTest(lang=lang, contract="documentation split"):
+                index_route = "topics/index.html" if lang == "en" else f"topics/{lang}/index.html"
+                if lang == "zh":
+                    index_route = "topics/zh-cn/index.html"
+                index_document = (ROOT / "public" / index_route).read_text(encoding="utf-8")
+                card_links = re.findall(r'<a class="docs-index-card" href="([^"]+)"', index_document)
+                self.assertEqual(len(card_links), 4)
+                self.assertNotIn(f"/topics/{prefix}steward/", card_links)
+
+                steward_document = (ROOT / "public" / f"topics/{prefix}steward/index.html").read_text(encoding="utf-8")
+                for required in (
+                    "docs/specs/2026-12-27-steward-design.md",
+                    "docs/plans/2026-12-27-steward-implementation.md",
+                    "docs/runbooks/deployment.md",
+                    "docs/runbooks/onboarding-repo.md",
+                ):
+                    self.assertIn(required, steward_document)
+                sidebar = re.search(r'<nav class="docs-menu"[^>]*>(.*?)</nav>', steward_document, re.DOTALL)
+                self.assertIsNotNone(sidebar)
+                self.assertNotIn(f"/topics/{prefix}install/", sidebar.group(1))
+                self.assertIn(f"/topics/{prefix}steward/", sidebar.group(1))
+
     def test_unified_homepage_shell_and_social_contract(self):
         nav_text = (ROOT / "_data/nav.yml").read_text(encoding="utf-8")
         default_template = (ROOT / "templates/default.html").read_text(encoding="utf-8")

@@ -34,6 +34,7 @@
         </div>
         <div class="docs-index-grid">
             {% for item in nav.sections %}
+            {% if item.id != "steward" %}
             {% set section_title = item.titles | get(key=page_lang, default=item.titles | get(key="en")) %}
             {% set section_summary = item.summaries | get(key=page_lang, default=item.summaries | get(key="en")) %}
             {% set landing_slug = item.landing | get(key=page_lang, default=item.landing | get(key="en")) %}
@@ -46,6 +47,7 @@
                 <p>{{ section_summary }}</p>
                 <span class="docs-index-card-link">{{ ui.open_guide }} <span aria-hidden="true">&rarr;</span></span>
             </a>
+            {% endif %}
             {% endfor %}
         </div>
         {% if docs_content %}
