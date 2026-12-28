@@ -1,6 +1,6 @@
 +++
 title = "OmAgents"
-description = "OmAgents, dört agent host'unu 31 beceri, MCP, kalıcı işler ve Deep Research ile genişletir; Steward, Tasarım aşamasındaki kendi kendine barındırılan bir çoklu depo bakım agent'ıdır."
+description = "OmAgents, dört agent host'unu 31 beceri, MCP, arka plan işleri ve Deep Research ile genişletir; Steward, Tasarım aşamasındaki kendi kendine barındırılan bir çoklu depo bakım agent'ıdır."
 template = "index.html"
 [extra]
 body_class = "homepage"
@@ -28,7 +28,7 @@ kicker = "01 / YETENEK KATMANI"
 title = "Dört yerel agent host'u. Tek uyumlu yetenek araç seti."
 description = "OmAgents; OpenCode, Codex, DeepSeek Harness ve Pi'nin yerel araçlarını, subagent'larını veya arayüzlerini değiştirmeden genişleten MIT lisanslı bir araç setidir. Uyumlu tek Core; 31 beceri, MCP çözümleme, Deep Research, Python araçları ve paylaşılan LSP'yi dört host'ta tutarlı tutar; Job Board durumu ve kurtarma anlamı host'a göre değişir. Yalnızca kullandığınız host'un paketini kurun; @omagents/core bağımlılık olarak otomatik gelir."
 hosts = ["OpenCode", "Codex", "DeepSeek Harness", "Pi"]
-capabilities = ["31 beceri", "MCP", "Kalıcı işler", "Deep Research", "Paylaşılan LSP"]
+capabilities = ["31 beceri", "MCP", "Host'a özgü işler", "Deep Research", "Paylaşılan LSP"]
 quickstart_eyebrow = "Hızlı başlangıç"
 quickstart_kind = "Kurulum"
 quickstart_title = "Host'unuz için OmAgents kurun"
@@ -57,7 +57,7 @@ releases_link_text = "Sürümler"
 releases_link_url = "https://github.com/omagents/omagents/releases"
 repository_link_text = "OmAgents GitHub'da"
 repository_link_url = "https://github.com/omagents/omagents"
-version = "0.30.0"
+version = "0.31.0"
 
 [extra.steward]
 name = "Steward"
@@ -108,8 +108,8 @@ link_url = "https://github.com/omagents/omagents/releases"
 [[extra.release_cards]]
 id = "omagents"
 eyebrow = "OMAGENTS · KULLANILABİLİR"
-title = "OmAgents 0.30.0"
-description = "Dört yerel agent host'u için 31 beceri, MCP, kalıcı işler, uyarlanabilir Deep Research ve paylaşılan LSP."
+title = "OmAgents 0.31.0"
+description = "0.31.0 RC; Deep Research plan brief'leri, tek adımlı evidence tamamlama yardımcısı ve Pi canlı araç şeridi ekler; 31 beceri, MCP, host'a özgü işler ve paylaşılan LSP sunar."
 link_text = "OmAgents sürümleri"
 link_url = "https://github.com/omagents/omagents/releases"
 
@@ -136,7 +136,7 @@ description = "OmAgents metodoloji katmanına karışmaz ve her host'a aynı det
 [[extra.capabilities]]
 eyebrow = "Beceriler"
 title = "31 dilden bağımsız beceri"
-description = "OmAgents ve Superpowers becerileri dört host'un tamamında (OpenCode 1.x ve 2.x dahil) tek kataloğu paylaşır; kompakt rehberli yönlendirme ve isteğe bağlı gövde yükleme sunar."
+description = "31 becerilik katalog dört host'ta aynıdır; OpenCode, DSH ve Pi kompakt yönlendirme ve isteğe bağlı gövde yükleme sunarken Codex kurulum sırasında yapılandırma üretir."
 highlights = ["16 OmAgents + 15 Superpowers", "Dilden bağımsız yönlendirme"]
 icon = "skills"
 link_text = "Beceri kılavuzunu oku"
@@ -154,7 +154,7 @@ link_url = "/topics/tr-hosts/"
 [[extra.capabilities]]
 eyebrow = "Paralel yürütme"
 title = "İnceleyebileceğiniz arka plan işleri"
-description = "Yerel subagent'lar kapsamlandırılmış Job Board'a akar; iptal kabulü, tipli çoklu görev sonuçları, sınırlı artifact okuma ve yeniden başlatma kurtarma sağlar."
+description = "OpenCode, DSH ve Pi; kapsamlandırılmış Board, iptal kabulü, tipli sonuçlar, sınırlı artifact okuma ve işlem içi veya Session günlüğüyle kurtarma sunar; Codex yerel subagent'ları korur."
 highlights = ["/ps, parallel_status, cancel_task", "Tipli sonuç + 64 KiB okuma"]
 icon = "jobs"
 link_text = "Job Board kılavuzu"
@@ -222,7 +222,7 @@ description = "OmAgents, host araçlarını ve arayüzlerini korur; Steward'ın 
 
 [[extra.shared_principles]]
 title = "İnceleyebileceğiniz durum"
-description = "OmAgents, desteklenen host'larda kalıcı ve kapsamlandırılmış iş durumu sunar; Steward'ın tasarımı work-key'li ticket'lar, idempotency ve kurtarma kullanır."
+description = "OmAgents kapsamlandırılmış iş durumu sunar ve kalıcılık anlamı host'a göre değişir; Steward work-key'li ticket'lar, idempotency ve kurtarma kullanır."
 
 [[extra.shared_principles]]
 title = "Deterministik guardrail'ler"

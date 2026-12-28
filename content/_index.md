@@ -1,6 +1,6 @@
 +++
 title = "OmAgents"
-description = "OmAgents extends four agent hosts with 31 skills, MCP, durable jobs, and Deep Research; Steward is a Design phase self-hosted multi-repository maintenance agent."
+description = "OmAgents extends four agent hosts with 31 skills, MCP, background jobs, and Deep Research; Steward is a Design phase self-hosted multi-repository maintenance agent."
 template = "index.html"
 [extra]
 body_class = "homepage"
@@ -28,7 +28,7 @@ kicker = "01 / CAPABILITY PLANE"
 title = "One toolkit. Four native agent hosts. More capability."
 description = "An MIT-licensed toolkit that extends OpenCode, Codex, DeepSeek Harness, and Pi without replacing their native tools, subagents, or interfaces. One aligned Core keeps 31 skills, MCP resolution, Deep Research, Python tooling, and shared LSP consistent across hosts; Job Board state and recovery remain host-specific. Install only the package for your host; @omagents/core arrives automatically as a dependency."
 hosts = ["OpenCode", "Codex", "DeepSeek Harness", "Pi"]
-capabilities = ["31 skills", "MCP", "Durable jobs", "Deep Research", "Shared LSP"]
+capabilities = ["31 skills", "MCP", "Host-native jobs", "Deep Research", "Shared LSP"]
 quickstart_eyebrow = "Quick start"
 quickstart_kind = "INSTALL"
 quickstart_title = "Install OmAgents for your host"
@@ -57,7 +57,7 @@ releases_link_text = "Releases"
 releases_link_url = "https://github.com/omagents/omagents/releases"
 repository_link_text = "OmAgents on GitHub"
 repository_link_url = "https://github.com/omagents/omagents"
-version = "0.30.0"
+version = "0.31.0"
 
 [extra.steward]
 name = "Steward"
@@ -108,8 +108,8 @@ link_url = "https://github.com/omagents/omagents/releases"
 [[extra.release_cards]]
 id = "omagents"
 eyebrow = "OMAGENTS · AVAILABLE"
-title = "OmAgents 0.30.0"
-description = "31 skills, MCP, durable jobs, adaptive Deep Research, and shared LSP across four native agent hosts."
+title = "OmAgents 0.31.0"
+description = "0.31.0 RC adds Deep Research plan briefs with one-step evidence completion and Pi's live tool strip, alongside 31 skills, MCP, host-native jobs, and shared LSP."
 link_text = "OmAgents releases"
 link_url = "https://github.com/omagents/omagents/releases"
 
@@ -136,7 +136,7 @@ description = "OmAgents stays out of the methodology layer and gives every host 
 [[extra.capabilities]]
 eyebrow = "Skills"
 title = "31 language-neutral skills"
-description = "OmAgents and Superpowers skills share one catalog across all four hosts (including OpenCode 1.x and 2.x), with compact guided routing and on-demand bodies."
+description = "The 31-skill catalog stays consistent across all four hosts; OpenCode, DSH, and Pi add compact guided routing and on-demand bodies, while Codex generates install-time configuration."
 highlights = ["16 OmAgents + 15 Superpowers", "Language-neutral routing"]
 icon = "skills"
 link_text = "Read the skills guide"
@@ -154,7 +154,7 @@ link_url = "/topics/hosts/"
 [[extra.capabilities]]
 eyebrow = "Parallel execution"
 title = "Background jobs you can inspect"
-description = "Host-native subagents feed a scoped Job Board with cancellation admission, typed multi-task results, bounded artifacts, and restart recovery."
+description = "OpenCode, DSH, and Pi expose scoped Boards with cancellation admission, typed results, bounded artifacts, and process-local or Session-log recovery; Codex keeps native subagents."
 highlights = ["/ps, parallel_status, cancel_task", "Typed results + 64 KiB reads"]
 icon = "jobs"
 link_text = "Job Board guide"
@@ -222,7 +222,7 @@ description = "OmAgents preserves host tools and interfaces; Steward's design us
 
 [[extra.shared_principles]]
 title = "State you can inspect"
-description = "OmAgents exposes durable, scoped job state on supported hosts; Steward's design uses work-keyed tickets, idempotency, and recovery."
+description = "OmAgents exposes scoped job state with host-specific persistence; Steward uses work-keyed tickets, idempotency, and recovery."
 
 [[extra.shared_principles]]
 title = "Deterministic guardrails"

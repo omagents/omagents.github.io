@@ -1,6 +1,6 @@
 +++
 title = "문서"
-description = "설치, 호스트, 31개 skills, MCP servers, 영구 백그라운드 작업, Loop Engineering, Deep Research, LSP, Python 환경, 보안, 개발을 위한 운영 가이드."
+description = "설치, 호스트, 31개 skills, MCP servers, 백그라운드 작업과 Job Boards, Loop Engineering, Deep Research, LSP, Python 환경, 보안, 개발을 위한 운영 가이드."
 template = "docs.html"
 [extra]
 breadcrumb = "문서"

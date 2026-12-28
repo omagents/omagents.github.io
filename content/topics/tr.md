@@ -1,6 +1,6 @@
 +++
 title = "Belgeler"
-description = "Kurulum, host'lar, 31 beceri, MCP sunucuları, kalıcı arka plan işleri, Loop Engineering, Derin Araştırma, LSP, Python ortamları, güvenlik ve geliştirme için işletim kılavuzları."
+description = "Kurulum, host'lar, 31 beceri, MCP sunucuları, arka plan işleri ve Job Boards, Loop Engineering, Derin Araştırma, LSP, Python ortamları, güvenlik ve geliştirme için işletim kılavuzları."
 template = "docs.html"
 [extra]
 breadcrumb = "Belgeler"

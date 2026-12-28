@@ -21,7 +21,7 @@ dsh plugin --profile web add @omagents/omagents-dsh
 npx @omagents/omagents-pi
 ```
 
-Restart the host after installation. `@omagents/core` is installed automatically as a dependency; **do not install it separately as a plugin**. The current release candidate aligns all five packages at **0.30.0**.
+Restart the host after installation. `@omagents/core` is installed automatically as a dependency; **do not install it separately as a plugin**. The current release candidate aligns all five packages at **0.31.0**.
 
 ## Runtime requirements
 

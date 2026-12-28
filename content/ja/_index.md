@@ -1,6 +1,6 @@
 +++
 title = "OmAgents"
-description = "OmAgents は4つの agent ホストに 31 skills、MCP、永続ジョブ、Deep Research を拡張し、Steward は設計段階のセルフホスト型マルチリポジトリ保守 agent です。"
+description = "OmAgents は4つの agent ホストに 31 skills、MCP、バックグラウンド jobs、Deep Research を拡張し、Steward は設計段階のセルフホスト型マルチリポジトリ保守 agent です。"
 template = "index.html"
 [extra]
 body_class = "homepage"
@@ -28,7 +28,7 @@ kicker = "01 / 能力プレーン"
 title = "4つのネイティブ agent ホストに、1つの整列された能力基盤を。"
 description = "OmAgents は、OpenCode、Codex、DeepSeek Harness、Pi のネイティブなツール、subagents、インターフェースを置き換えずに拡張する MIT ライセンスのツールキットです。整列された1つの Core が、31 skills、MCP 解決、Deep Research、Python ツール、共有 LSP を4つのホスト間で一貫させ、Job Board の状態と復旧の意味はホストごとに異なります。使用するホストのパッケージをインストールするだけで、@omagents/core も依存関係として自動的に導入されます。"
 hosts = ["OpenCode", "Codex", "DeepSeek Harness", "Pi"]
-capabilities = ["31 skills", "MCP", "永続ジョブ", "Deep Research", "共有 LSP"]
+capabilities = ["31 skills", "MCP", "ホストネイティブ jobs", "Deep Research", "共有 LSP"]
 quickstart_eyebrow = "クイックスタート"
 quickstart_kind = "インストール"
 quickstart_title = "ホストに合わせて OmAgents をインストール"
@@ -57,7 +57,7 @@ releases_link_text = "リリース"
 releases_link_url = "https://github.com/omagents/omagents/releases"
 repository_link_text = "OmAgents の GitHub"
 repository_link_url = "https://github.com/omagents/omagents"
-version = "0.30.0"
+version = "0.31.0"
 
 [extra.steward]
 name = "Steward"
@@ -108,8 +108,8 @@ link_url = "https://github.com/omagents/omagents/releases"
 [[extra.release_cards]]
 id = "omagents"
 eyebrow = "OMAGENTS · 利用可能"
-title = "OmAgents 0.30.0"
-description = "4つのネイティブ agent ホストに対応する 31 skills、MCP、永続ジョブ、適応型 Deep Research、共有 LSP。"
+title = "OmAgents 0.31.0"
+description = "0.31.0 RC は Deep Research の plan brief、1ステップの evidence 完了 helper、Pi のライブツールストリップを追加し、31 skills、MCP、ホストネイティブ jobs、共有 LSP を提供します。"
 link_text = "OmAgents リリース"
 link_url = "https://github.com/omagents/omagents/releases"
 
@@ -136,7 +136,7 @@ description = "OmAgents は方法論レイヤーに踏み込まず、すべて�
 [[extra.capabilities]]
 eyebrow = "Skills"
 title = "31個の言語中立 skills"
-description = "OmAgents と Superpowers skills は4つのホストすべて（OpenCode 1.x/2.x を含む）で1つのカタログを共有し、コンパクトなガイド付きルーティングとオンデマンド本文を備えます。"
+description = "31 skills のカタログは4つのホストで共通です。OpenCode、DSH、Pi はコンパクトなガイド付きルーティングとオンデマンド本文を提供し、Codex はインストール時に設定を生成します。"
 highlights = ["OmAgents 16 + Superpowers 15", "言語中立ルーティング"]
 icon = "skills"
 link_text = "Skills ガイドを読む"
@@ -154,7 +154,7 @@ link_url = "/topics/ja-hosts/"
 [[extra.capabilities]]
 eyebrow = "並列実行"
 title = "検査できるバックグラウンドジョブ"
-description = "ホストネイティブの subagents がスコープ付き Job Board に接続し、キャンセル受付、型付き複数タスク結果、有界 artifact 読み取り、再起動復旧を提供します。"
+description = "OpenCode、DSH、Pi はスコープ付き Board、キャンセル受付、型付き結果、有界 artifact 読み取り、プロセス内または Session ログによる復旧を提供し、Codex はネイティブ subagents を維持します。"
 highlights = ["/ps、parallel_status、cancel_task", "型付き結果 + 64 KiB 読み取り"]
 icon = "jobs"
 link_text = "Job Board ガイド"
@@ -222,7 +222,7 @@ description = "OmAgents はホストのツールとインターフェースを�
 
 [[extra.shared_principles]]
 title = "検査できる状態"
-description = "OmAgents は対応ホストで永続的かつスコープ付きのジョブ状態を公開し、Steward は work-key 付き ticket、冪等性、復旧を採用する設計です。"
+description = "OmAgents はスコープ付きのジョブ状態を公開し、永続化の意味はホストごとに異なります。Steward は work-key 付き ticket、冪等性、復旧を使用します。"
 
 [[extra.shared_principles]]
 title = "決定論的な guardrail"

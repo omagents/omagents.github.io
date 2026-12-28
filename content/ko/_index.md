@@ -1,6 +1,6 @@
 +++
 title = "OmAgents"
-description = "OmAgents는 네 가지 agent 호스트에 31개 skills, MCP, 영구 작업, Deep Research를 확장하며, Steward는 설계 단계의 자체 호스팅 멀티 리포지토리 유지보수 agent입니다."
+description = "OmAgents는 네 가지 agent 호스트에 31개 skills, MCP, 백그라운드 작업, Deep Research를 확장하며, Steward는 설계 단계의 자체 호스팅 멀티 리포지토리 유지보수 agent입니다."
 template = "index.html"
 [extra]
 body_class = "homepage"
@@ -28,7 +28,7 @@ kicker = "01 / 역량 플레인"
 title = "하나의 툴킷으로 네 가지 네이티브 agent 호스트에 일관된 역량을 제공합니다."
 description = "OmAgents는 OpenCode, Codex, DeepSeek Harness, Pi의 네이티브 도구, subagents, 인터페이스를 대체하지 않고 확장하는 MIT 라이선스 툴킷입니다. 정렬된 하나의 Core가 31개 skills, MCP 해석, Deep Research, Python 도구, 공유 LSP를 네 호스트에서 일관되게 유지하며, Job Board 상태와 복구 의미는 호스트에 따라 다릅니다. 사용 중인 호스트의 패키지만 설치하면 @omagents/core도 의존성으로 자동 설치됩니다."
 hosts = ["OpenCode", "Codex", "DeepSeek Harness", "Pi"]
-capabilities = ["31개 skills", "MCP", "영구 작업", "Deep Research", "공유 LSP"]
+capabilities = ["31개 skills", "MCP", "호스트 네이티브 작업", "Deep Research", "공유 LSP"]
 quickstart_eyebrow = "빠른 시작"
 quickstart_kind = "설치"
 quickstart_title = "호스트에 맞게 OmAgents 설치"
@@ -57,7 +57,7 @@ releases_link_text = "릴리스"
 releases_link_url = "https://github.com/omagents/omagents/releases"
 repository_link_text = "OmAgents GitHub"
 repository_link_url = "https://github.com/omagents/omagents"
-version = "0.30.0"
+version = "0.31.0"
 
 [extra.steward]
 name = "Steward"
@@ -108,8 +108,8 @@ link_url = "https://github.com/omagents/omagents/releases"
 [[extra.release_cards]]
 id = "omagents"
 eyebrow = "OMAGENTS · 사용 가능"
-title = "OmAgents 0.30.0"
-description = "네 가지 네이티브 agent 호스트를 위한 31개 skills, MCP, 영구 작업, 적응형 Deep Research, 공유 LSP."
+title = "OmAgents 0.31.0"
+description = "0.31.0 RC는 Deep Research plan brief, 한 단계 evidence 완료 helper, Pi 라이브 도구 스트립을 추가하며 31개 skills, MCP, 호스트 네이티브 작업, 공유 LSP를 제공합니다."
 link_text = "OmAgents 릴리스"
 link_url = "https://github.com/omagents/omagents/releases"
 
@@ -136,7 +136,7 @@ description = "OmAgents는 방법론 계층에 개입하지 않고 모든 호스
 [[extra.capabilities]]
 eyebrow = "Skills"
 title = "31개 언어 중립적 skills"
-description = "OmAgents와 Superpowers skills는 네 호스트 전체(OpenCode 1.x/2.x 포함)에서 하나의 카탈로그를 공유하며, 간결한 가이드 라우팅과 온디맨드 본문을 제공합니다."
+description = "31개 skills 카탈로그는 네 호스트에서 동일하며, OpenCode, DSH, Pi는 간결한 가이드 라우팅과 온디맨드 본문을 제공하고 Codex는 설치 시 구성을 생성합니다."
 highlights = ["OmAgents 16 + Superpowers 15", "언어 중립 라우팅"]
 icon = "skills"
 link_text = "Skills 가이드 읽기"
@@ -154,7 +154,7 @@ link_url = "/topics/ko-hosts/"
 [[extra.capabilities]]
 eyebrow = "병렬 실행"
 title = "검사할 수 있는 백그라운드 작업"
-description = "네이티브 subagents가 범위 지정 Job Board에 연결되어 취소 승인, 타입이 지정된 다중 작업 결과, 제한된 artifact 읽기, 재시작 복구를 제공합니다."
+description = "OpenCode, DSH, Pi는 범위 지정 Board, 취소 승인, 타입 결과, 제한된 artifact 읽기, 프로세스 내 또는 Session 로그 복구를 제공하며 Codex는 네이티브 subagents를 유지합니다."
 highlights = ["/ps, parallel_status, cancel_task", "타입 결과 + 64 KiB 읽기"]
 icon = "jobs"
 link_text = "Job Board 가이드"
@@ -222,7 +222,7 @@ description = "OmAgents는 호스트 도구와 인터페이스를 보존하며, 
 
 [[extra.shared_principles]]
 title = "검사 가능한 상태"
-description = "OmAgents는 지원되는 호스트에서 영구적이고 범위가 지정된 작업 상태를 제공하며, Steward는 work-key ticket, 멱등성, 복구를 사용하도록 설계되었습니다."
+description = "OmAgents는 범위가 지정된 작업 상태를 제공하며 지속성 의미는 호스트에 따라 다릅니다. Steward는 work-key ticket, 멱등성, 복구를 사용합니다."
 
 [[extra.shared_principles]]
 title = "결정론적 guardrail"

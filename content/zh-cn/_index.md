@@ -1,6 +1,6 @@
 +++
 title = "OmAgents"
-description = "OmAgents 为四个 Agent 宿主扩展 31 个 skills、MCP、持久任务与 Deep Research；Steward 是处于设计阶段的自托管多仓库维护 Agent。"
+description = "OmAgents 为四个 Agent 宿主扩展 31 个 skills、MCP、后台任务与 Deep Research；Steward 是处于设计阶段的自托管多仓库维护 Agent。"
 template = "index.html"
 [extra]
 body_class = "homepage"
@@ -28,7 +28,7 @@ kicker = "01 / 能力层"
 title = "一个工具包，四个原生 Agent 宿主，一致的能力体验，更少重复配置。"
 description = "OmAgents 是 MIT 许可的工具包，为 OpenCode、Codex、DeepSeek Harness 和 Pi 扩展能力，同时保留各宿主原生的工具、subagents 与交互界面。统一版本的 Core 让 31 个 skills、MCP 解析、Deep Research、Python 工具链和共享 LSP 在四个宿主间保持一致；Job Board 状态与恢复语义按宿主区分。只需安装当前宿主对应的软件包，@omagents/core 会作为依赖自动安装，无需单独配置另一套插件体系。"
 hosts = ["OpenCode", "Codex", "DeepSeek Harness", "Pi"]
-capabilities = ["31 个 skills", "MCP", "持久任务", "Deep Research", "共享 LSP"]
+capabilities = ["31 个 skills", "MCP", "宿主原生任务", "Deep Research", "共享 LSP"]
 quickstart_eyebrow = "快速开始"
 quickstart_kind = "安装"
 quickstart_title = "为你的宿主安装 OmAgents"
@@ -57,7 +57,7 @@ releases_link_text = "版本发布"
 releases_link_url = "https://github.com/omagents/omagents/releases"
 repository_link_text = "OmAgents GitHub 仓库"
 repository_link_url = "https://github.com/omagents/omagents"
-version = "0.30.0"
+version = "0.31.0"
 
 [extra.steward]
 name = "Steward"
@@ -108,8 +108,8 @@ link_url = "https://github.com/omagents/omagents/releases"
 [[extra.release_cards]]
 id = "omagents"
 eyebrow = "OMAGENTS · 已发布"
-title = "OmAgents 0.30.0"
-description = "面向四个原生 Agent 宿主的 31 个 skills、MCP、持久任务、自适应 Deep Research 与共享 LSP。"
+title = "OmAgents 0.31.0"
+description = "0.31.0 RC 新增 Deep Research 计划简报、一步完成证据写入的 helper 与 Pi 实时工具条，并保留 31 个 skills、MCP、宿主原生任务和共享 LSP。"
 link_text = "OmAgents 版本发布"
 link_url = "https://github.com/omagents/omagents/releases"
 
@@ -136,7 +136,7 @@ description = "OmAgents 不定义方法论，而是为每个宿主提供相同�
 [[extra.capabilities]]
 eyebrow = "Skills"
 title = "31 个语言中立的 skills"
-description = "OmAgents 与 Superpowers skills 在全部四个宿主（含 OpenCode 1.x 与 2.x）上共享同一目录，保留紧凑引导路由并按需加载完整正文。"
+description = "31 个 skills 的目录在四个宿主间保持一致；OpenCode、DSH 与 Pi 提供紧凑引导路由和按需正文，Codex 则在安装时生成配置。"
 highlights = ["16 个 OmAgents + 15 个 Superpowers", "语言中立路由"]
 icon = "skills"
 link_text = "阅读 Skills 指南"
@@ -154,7 +154,7 @@ link_url = "/topics/zh-cn-hosts/"
 [[extra.capabilities]]
 eyebrow = "并行执行"
 title = "可检查的后台任务"
-description = "宿主原生 subagents 驱动受限 Job Board，支持取消准入、类型化多任务结果、有界 artifact 读取和重启恢复。"
+description = "OpenCode、DSH 与 Pi 提供受限 Board，支持取消准入、类型化结果、有界 artifact 读取，以及进程内或 Session 日志恢复；Codex 保留原生 subagents。"
 highlights = ["/ps、parallel_status、cancel_task", "类型化结果 + 64 KiB 读取"]
 icon = "jobs"
 link_text = "Job Board 指南"
@@ -222,7 +222,7 @@ description = "OmAgents 保留宿主工具与界面；Steward 的设计使用 Pi
 
 [[extra.shared_principles]]
 title = "状态始终可检查"
-description = "OmAgents 在受支持宿主上暴露持久、受限的任务状态；Steward 的设计采用 work-key 工单、幂等与恢复机制。"
+description = "OmAgents 暴露受限任务状态，持久化语义按宿主区分；Steward 使用 work-key 工单、幂等与恢复机制。"
 
 [[extra.shared_principles]]
 title = "确定性护栏"

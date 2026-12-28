@@ -42,11 +42,11 @@ HOME_ROUTES = {
 }
 DOCS_URLS = {"en": "/topics/", "zh": "/topics/zh-cn/", "ja": "/topics/ja/", "ko": "/topics/ko/", "tr": "/topics/tr/"}
 HOME_LOCALES = {
-    "en": {"prefix": "", "available": "Available", "design": "Design phase", "runtime": "Runtime not implemented. The approved design, implementation plan, and runbooks are available now.", "authorize": "Authorize", "workflow": "Designed workflow", "human": "Human review and merge", "job_board": "Job Board state and recovery remain host-specific", "overbroad_job_board": "durable Job Board state"},
-    "zh": {"prefix": "zh-cn-", "available": "已发布", "design": "设计阶段", "runtime": "运行时尚未实现。已批准的设计规格、实施计划与 runbooks 现已发布。", "authorize": "授权", "workflow": "设计工作流", "human": "人工评审与合并", "job_board": "Job Board 状态与恢复语义按宿主区分", "overbroad_job_board": "持久 Job Board 状态"},
-    "ja": {"prefix": "ja-", "available": "利用可能", "design": "設計段階", "runtime": "ランタイムは未実装です。承認済みの設計仕様、実装計画、runbooks を公開しています。", "authorize": "認可", "workflow": "設計されたワークフロー", "human": "人間によるレビューとマージ", "job_board": "Job Board の状態と復旧の意味はホストごとに異なります", "overbroad_job_board": "永続 Job Board 状態"},
-    "ko": {"prefix": "ko-", "available": "사용 가능", "design": "설계 단계", "runtime": "런타임은 아직 구현되지 않았습니다. 승인된 설계 사양, 구현 계획, runbooks를 지금 확인할 수 있습니다.", "authorize": "권한 부여", "workflow": "설계된 워크플로", "human": "사람의 검토 및 병합", "job_board": "Job Board 상태와 복구 의미는 호스트에 따라 다릅니다", "overbroad_job_board": "영구 Job Board 상태"},
-    "tr": {"prefix": "tr-", "available": "Kullanılabilir", "design": "Tasarım aşaması", "runtime": "Çalışma zamanı henüz uygulanmadı. Onaylanmış tasarım belirtimi, uygulama planı ve runbook'lar şimdi kullanılabilir.", "authorize": "Yetkilendir", "workflow": "Tasarlanmış iş akışı", "human": "İnsan incelemesi ve birleştirme", "job_board": "Job Board durumu ve kurtarma anlamı host'a göre değişir", "overbroad_job_board": "kalıcı Job Board durumu"},
+    "en": {"prefix": "", "available": "Available", "design": "Design phase", "runtime": "Runtime not implemented. The approved design, implementation plan, and runbooks are available now.", "authorize": "Authorize", "workflow": "Designed workflow", "human": "Human review and merge", "job_board": "Job Board state and recovery remain host-specific", "overbroad_job_board": "durable Job Board state", "jobs_badge": "Host-native jobs", "release": "0.31.0 RC adds Deep Research plan briefs with one-step evidence completion and Pi's live tool strip, alongside 31 skills, MCP, host-native jobs, and shared LSP."},
+    "zh": {"prefix": "zh-cn-", "available": "已发布", "design": "设计阶段", "runtime": "运行时尚未实现。已批准的设计规格、实施计划与 runbooks 现已发布。", "authorize": "授权", "workflow": "设计工作流", "human": "人工评审与合并", "job_board": "Job Board 状态与恢复语义按宿主区分", "overbroad_job_board": "持久 Job Board 状态", "jobs_badge": "宿主原生任务", "release": "0.31.0 RC 新增 Deep Research 计划简报、一步完成证据写入的 helper 与 Pi 实时工具条，并保留 31 个 skills、MCP、宿主原生任务和共享 LSP。"},
+    "ja": {"prefix": "ja-", "available": "利用可能", "design": "設計段階", "runtime": "ランタイムは未実装です。承認済みの設計仕様、実装計画、runbooks を公開しています。", "authorize": "認可", "workflow": "設計されたワークフロー", "human": "人間によるレビューとマージ", "job_board": "Job Board の状態と復旧の意味はホストごとに異なります", "overbroad_job_board": "永続 Job Board 状態", "jobs_badge": "ホストネイティブ jobs", "release": "0.31.0 RC は Deep Research の plan brief、1ステップの evidence 完了 helper、Pi のライブツールストリップを追加し、31 skills、MCP、ホストネイティブ jobs、共有 LSP を提供します。"},
+    "ko": {"prefix": "ko-", "available": "사용 가능", "design": "설계 단계", "runtime": "런타임은 아직 구현되지 않았습니다. 승인된 설계 사양, 구현 계획, runbooks를 지금 확인할 수 있습니다.", "authorize": "권한 부여", "workflow": "설계된 워크플로", "human": "사람의 검토 및 병합", "job_board": "Job Board 상태와 복구 의미는 호스트에 따라 다릅니다", "overbroad_job_board": "영구 Job Board 상태", "jobs_badge": "호스트 네이티브 작업", "release": "0.31.0 RC는 Deep Research plan brief, 한 단계 evidence 완료 helper, Pi 라이브 도구 스트립을 추가하며 31개 skills, MCP, 호스트 네이티브 작업, 공유 LSP를 제공합니다."},
+    "tr": {"prefix": "tr-", "available": "Kullanılabilir", "design": "Tasarım aşaması", "runtime": "Çalışma zamanı henüz uygulanmadı. Onaylanmış tasarım belirtimi, uygulama planı ve runbook'lar şimdi kullanılabilir.", "authorize": "Yetkilendir", "workflow": "Tasarlanmış iş akışı", "human": "İnsan incelemesi ve birleştirme", "job_board": "Job Board durumu ve kurtarma anlamı host'a göre değişir", "overbroad_job_board": "kalıcı Job Board durumu", "jobs_badge": "Host'a özgü işler", "release": "0.31.0 RC; Deep Research plan brief'leri, tek adımlı evidence tamamlama yardımcısı ve Pi canlı araç şeridi ekler; 31 beceri, MCP, host'a özgü işler ve paylaşılan LSP sunar."},
 }
 EXPECTED_QUICKSTART = """# OpenCode
 npx @omagents/omagents
@@ -236,6 +236,8 @@ class InstallationDocumentationTests(unittest.TestCase):
         for page in INSTALL_PAGES:
             with self.subTest(page=page):
                 text = (ROOT / "content/topics" / page).read_text(encoding="utf-8")
+                self.assertIn("0.31.0", text)
+                self.assertNotIn("0.30.0", text)
                 self.assertIn("@omagents/core", text)
                 self.assertNotRegex(text, r"(?:npx|dsh[^\n]*add)\s+@omagents/core\b")
 
@@ -333,7 +335,8 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertEqual(omagents["status"], locale["available"])
                 self.assertEqual(steward["status"], locale["design"])
                 self.assertEqual(steward["status_note"], locale["runtime"])
-                self.assertEqual(omagents["version"], "0.30.0")
+                self.assertEqual(omagents["version"], "0.31.0")
+                self.assertIn(locale["jobs_badge"], omagents["capabilities"])
                 self.assertIn(locale["job_board"], omagents["description"])
                 self.assertNotIn(locale["overbroad_job_board"], omagents["description"])
                 for product in (omagents, steward):
@@ -370,6 +373,7 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertEqual(len(extra["documentation_cards"]), 2)
                 self.assertEqual(len(extra["release_cards"]), 3)
                 self.assertEqual(extra["release_cards"][0]["title"], f'OmAgents {omagents["version"]}')
+                self.assertEqual(extra["release_cards"][0]["description"], locale["release"])
                 self.assertEqual(steward["providers"], ["GitHub", "Gitea", "GitLab"])
                 self.assertEqual(extra["maintenance"]["workflow_label"], locale["workflow"])
                 self.assertEqual(extra["steward_steps"][0]["title"], locale["authorize"])
@@ -566,6 +570,7 @@ class InstallationDocumentationTests(unittest.TestCase):
         self.assertIn('item.id != "steward"', template)
         english_index = (ROOT / "content/topics/_index.md").read_text(encoding="utf-8")
         self.assertNotIn("Steward", english_index)
+        self.assertNotIn("durable background jobs", english_index)
 
         for lang, prefix_data in HOME_LOCALES.items():
             prefix = prefix_data["prefix"]
@@ -648,6 +653,8 @@ class InstallationDocumentationTests(unittest.TestCase):
         self.assertIn("OmAgents", config["extra"]["site_description"])
         self.assertIn("Steward", config["extra"]["site_description"])
         self.assertIn("design phase", config["extra"]["site_description"].lower().replace("-", " "))
+        self.assertNotIn("durable jobs", config["extra"]["site_description"])
+        self.assertNotIn("durable jobs", nav_text)
         self.assertNotIn("home-hero-slider.js", (ROOT / "templates/includes/head.html").read_text(encoding="utf-8"))
 
         for lang in HOME_ROUTES:
