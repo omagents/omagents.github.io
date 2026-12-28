@@ -565,6 +565,33 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertNotIn(f"/topics/{prefix}install/", sidebar.group(1))
                 self.assertIn(f"/topics/{prefix}steward/", sidebar.group(1))
 
+    def test_projects_dropdown_has_two_product_groups(self):
+        nav_text = (ROOT / "_data/nav.yml").read_text(encoding="utf-8")
+        self.assertIn("design_spec:", nav_text)
+        self.assertIn("source_label:", nav_text)
+        for lang, prefix_data in HOME_LOCALES.items():
+            prefix = prefix_data["prefix"]
+            with self.subTest(lang=lang, contract="Projects groups"):
+                document = generated_home(lang)
+                dropdown = re.search(r'<details class="site-nav-dropdown site-nav-projects">(.*?)</details>', document, re.DOTALL)
+                self.assertIsNotNone(dropdown)
+                content = dropdown.group(1)
+                labels = re.findall(r'<p class="site-nav-group-label">(.*?)</p>', content, re.DOTALL)
+                self.assertEqual([visible_text(label) for label in labels], ["OmAgents", "Steward"])
+                links = re.findall(r'<a\b[^>]*href="([^"]+)"', content)
+                self.assertEqual(len(links), 6)
+                self.assertIn(f"/topics/{prefix}install/", document, "existing Guides menu must remain")
+                self.assertIn(f"/topics/{prefix}deep-research/", document, "existing Research menu must remain")
+                self.assertIn(f"/topics/{prefix}python-environments/", document, "existing Operations menu must remain")
+                self.assertIn("#omagents", content)
+                self.assertIn(f'href="/topics/{prefix}steward/"', content)
+                omagents_repo = "https://github.com/omagents/omagents"
+                steward_repo = "https://github.com/omagents/steward"
+                self.assertIn("https://github.com/omagents/omagents/releases", content)
+                self.assertIn(omagents_repo, content)
+                self.assertIn(steward_repo, content)
+                self.assertIn("docs/specs/2026-12-27-steward-design.md", content)
+
     def test_unified_homepage_shell_and_social_contract(self):
         nav_text = (ROOT / "_data/nav.yml").read_text(encoding="utf-8")
         default_template = (ROOT / "templates/default.html").read_text(encoding="utf-8")

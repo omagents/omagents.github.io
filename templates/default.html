@@ -126,11 +126,15 @@
               <svg class="site-nav-caret" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
             </summary>
             <div class="site-nav-panel">
-              <a href="{{ lang_ctx.home }}#omagents"><span>OmAgents</span><small>{{ ui.projects_available }}</small></a>
-              <a href="{{ steward_page.path }}"><span>Steward</span><small>{{ ui.projects_design_phase }}</small></a>
+              <p class="site-nav-group-label">OmAgents</p>
+              <a href="{{ lang_ctx.home }}#omagents"> {{ ui.docs }}</a>
               <a href="https://github.com/omagents/omagents/releases" target="_blank" rel="noopener noreferrer">{{ ui.releases }}</a>
-              <a href="https://github.com/omagents/omagents" target="_blank" rel="noopener noreferrer">OmAgents · GitHub</a>
-              <a href="https://github.com/omagents/steward" target="_blank" rel="noopener noreferrer">Steward · GitHub</a>
+              <a href="https://github.com/omagents/omagents" target="_blank" rel="noopener noreferrer">{{ ui.source_label }}</a>
+              <p class="site-nav-group-label">Steward</p>
+              <small class="site-nav-status">{{ ui.projects_design_phase }}</small>
+              <a href="{{ steward_page.path }}"> {{ ui.docs }}</a>
+              <a href="https://github.com/omagents/steward/blob/main/docs/specs/2026-12-27-steward-design.md" target="_blank" rel="noopener noreferrer">{{ ui.design_spec }}</a>
+              <a href="https://github.com/omagents/steward" target="_blank" rel="noopener noreferrer">{{ ui.source_label }}</a>
             </div>
           </details>
         </div>
