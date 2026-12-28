@@ -62,78 +62,48 @@
       </a>
       <nav class="site-nav" id="site-nav" aria-label="{{ ui.main_nav }}">
         <div class="site-nav-links">
-          <a class="site-nav-link" href="{{ lang_ctx.docs_url }}">{{ ui.docs }}</a>
-
-          <details class="site-nav-dropdown">
+          <details class="site-nav-dropdown site-nav-omagents">
             <summary class="site-nav-link">
-              {{ ui.guides }}
+              OmAgents
               <svg class="site-nav-caret" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
             </summary>
-            <div class="site-nav-panel">
-              {%- for section in nav.sections %}
-                {%- if section.id == "get-started" or section.id == "capabilities" %}
-                  {%- set group_title = section.titles | get(key=current_lang, default=section.titles | get(key="en")) %}
-              <p class="site-nav-group-label">{{ group_title }}</p>
-                  {%- for topic in section.topics %}
-                    {%- set topic_slug = topic | get(key=current_lang, default=topic.en) %}
-                    {%- set topic_page = get_page(path="topics/" ~ topic_slug ~ ".md") %}
-              <a href="{{ topic_page.path }}">{{ topic_page.title }}</a>
-                  {%- endfor %}
-                {%- endif %}
-              {%- endfor %}
+            <div class="site-nav-panel site-nav-panel-mega">
+              <div class="site-nav-mega-grid">
+                {%- for section in nav.sections %}
+                  {%- if section.id != "steward" %}
+                    {%- set group_title = section.titles | get(key=current_lang, default=section.titles | get(key="en")) %}
+                <div class="site-nav-mega-column">
+                  <p class="site-nav-group-label">{{ group_title }}</p>
+                    {%- if section.id == "get-started" %}
+                  <a href="{{ lang_ctx.docs_url }}">{{ ui.documentation }}</a>
+                    {%- endif %}
+                    {%- for topic in section.topics %}
+                      {%- set topic_slug = topic | get(key=current_lang, default=topic.en) %}
+                      {%- set topic_page = get_page(path="topics/" ~ topic_slug ~ ".md") %}
+                  <a href="{{ topic_page.path }}">{{ topic_page.title }}</a>
+                    {%- endfor %}
+                </div>
+                  {%- endif %}
+                {%- endfor %}
+              </div>
+              <div class="site-nav-mega-footer">
+                <a href="https://github.com/omagents/omagents/releases" target="_blank" rel="noopener noreferrer">{{ ui.releases }}</a>
+                <a href="https://github.com/omagents/omagents" target="_blank" rel="noopener noreferrer">{{ ui.source_label }}</a>
+              </div>
             </div>
           </details>
 
-          <details class="site-nav-dropdown">
+          <details class="site-nav-dropdown site-nav-steward">
             <summary class="site-nav-link">
-              {{ ui.research }}
+              Steward
               <svg class="site-nav-caret" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
             </summary>
             <div class="site-nav-panel">
-              {%- for section in nav.sections %}
-                {%- if section.id == "intelligence" %}
-                  {%- for topic in section.topics %}
-                    {%- set topic_slug = topic | get(key=current_lang, default=topic.en) %}
-                    {%- set topic_page = get_page(path="topics/" ~ topic_slug ~ ".md") %}
-              <a href="{{ topic_page.path }}">{{ topic_page.title }}</a>
-                  {%- endfor %}
-                {%- endif %}
-              {%- endfor %}
-            </div>
-          </details>
-
-          <details class="site-nav-dropdown">
-            <summary class="site-nav-link">
-              {{ ui.operations }}
-              <svg class="site-nav-caret" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
-            </summary>
-            <div class="site-nav-panel">
-              {%- for section in nav.sections %}
-                {%- if section.id == "operations" %}
-                  {%- for topic in section.topics %}
-                    {%- set topic_slug = topic | get(key=current_lang, default=topic.en) %}
-                    {%- set topic_page = get_page(path="topics/" ~ topic_slug ~ ".md") %}
-              <a href="{{ topic_page.path }}">{{ topic_page.title }}</a>
-                  {%- endfor %}
-                {%- endif %}
-              {%- endfor %}
-            </div>
-          </details>
-
-          <details class="site-nav-dropdown site-nav-projects">
-            <summary class="site-nav-link">
-              {{ ui.projects }}
-              <svg class="site-nav-caret" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/></svg>
-            </summary>
-            <div class="site-nav-panel">
-              <p class="site-nav-group-label">OmAgents</p>
-              <a href="{{ lang_ctx.docs_url }}"> {{ ui.docs }}</a>
-              <a href="https://github.com/omagents/omagents/releases" target="_blank" rel="noopener noreferrer">{{ ui.releases }}</a>
-              <a href="https://github.com/omagents/omagents" target="_blank" rel="noopener noreferrer">{{ ui.source_label }}</a>
-              <p class="site-nav-group-label">Steward</p>
               <small class="site-nav-status">{{ ui.projects_design_phase }}</small>
-              <a href="{{ steward_page.path }}"> {{ ui.docs }}</a>
+              <a href="{{ steward_page.path }}">{{ ui.documentation }}</a>
               <a href="https://github.com/omagents/steward/blob/main/docs/specs/2026-12-27-steward-design.md" target="_blank" rel="noopener noreferrer">{{ ui.design_spec }}</a>
+              <a href="https://github.com/omagents/steward/blob/main/docs/plans/2026-12-27-steward-implementation.md" target="_blank" rel="noopener noreferrer">{{ ui.implementation_plan }}</a>
+              <a href="https://github.com/omagents/steward/tree/main/docs/runbooks" target="_blank" rel="noopener noreferrer">{{ ui.runbooks }}</a>
               <a href="https://github.com/omagents/steward" target="_blank" rel="noopener noreferrer">{{ ui.source_label }}</a>
             </div>
           </details>

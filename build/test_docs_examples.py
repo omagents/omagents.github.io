@@ -41,13 +41,6 @@ HOME_ROUTES = {
     "tr": "tr/index.html",
 }
 DOCS_URLS = {"en": "/topics/", "zh": "/topics/zh-cn/", "ja": "/topics/ja/", "ko": "/topics/ko/", "tr": "/topics/tr/"}
-PROJECTS_LABELS = {
-    "en": "Projects",
-    "zh": "项目",
-    "ja": "プロジェクト",
-    "ko": "프로젝트",
-    "tr": "Projeler",
-}
 HOME_LOCALES = {
     "en": {"prefix": "", "available": "Available", "design": "Design phase", "runtime": "Runtime not implemented. The approved design, implementation plan, and runbooks are available now.", "authorize": "Authorize", "workflow": "Designed workflow", "human": "Human review and merge"},
     "zh": {"prefix": "zh-cn-", "available": "已发布", "design": "设计阶段", "runtime": "运行时尚未实现。已批准的设计规格、实施计划与 runbooks 现已发布。", "authorize": "授权", "workflow": "设计工作流", "human": "人工评审与合并"},
@@ -593,32 +586,51 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertNotIn(f"/topics/{prefix}install/", sidebar.group(1))
                 self.assertIn(f"/topics/{prefix}steward/", sidebar.group(1))
 
-    def test_projects_dropdown_has_two_product_groups(self):
+    def test_navigation_has_two_product_dropdowns(self):
         nav_text = (ROOT / "_data/nav.yml").read_text(encoding="utf-8")
-        self.assertIn("design_spec:", nav_text)
-        self.assertIn("source_label:", nav_text)
+        self.assertEqual(nav_text.count("implementation_plan:"), 5)
+        self.assertEqual(nav_text.count("runbooks:"), 5)
         for lang, prefix_data in HOME_LOCALES.items():
             prefix = prefix_data["prefix"]
-            with self.subTest(lang=lang, contract="Projects groups"):
-                document = generated_home(lang)
-                dropdown = re.search(r'<details class="site-nav-dropdown site-nav-projects">(.*?)</details>', document, re.DOTALL)
-                self.assertIsNotNone(dropdown)
-                content = dropdown.group(1)
-                labels = re.findall(r'<p class="site-nav-group-label">(.*?)</p>', content, re.DOTALL)
-                self.assertEqual([visible_text(label) for label in labels], ["OmAgents", "Steward"])
-                links = re.findall(r'<a\b[^>]*href="([^"]+)"', content)
-                self.assertEqual(len(links), 6)
-                self.assertIn(f"/topics/{prefix}install/", document, "existing Guides menu must remain")
-                self.assertIn(f"/topics/{prefix}deep-research/", document, "existing Research menu must remain")
-                self.assertIn(f"/topics/{prefix}python-environments/", document, "existing Operations menu must remain")
-                self.assertIn(f'href="{DOCS_URLS[lang]}"', content)
-                self.assertIn(f'href="/topics/{prefix}steward/"', content)
-                omagents_repo = "https://github.com/omagents/omagents"
-                steward_repo = "https://github.com/omagents/steward"
-                self.assertIn("https://github.com/omagents/omagents/releases", content)
-                self.assertIn(omagents_repo, content)
-                self.assertIn(steward_repo, content)
-                self.assertIn("docs/specs/2026-12-27-steward-design.md", content)
+            with self.subTest(lang=lang, contract="two product menus"):
+                for route in (HOME_ROUTES[lang], f"topics/{prefix}install/index.html"):
+                    document = (ROOT / "public" / route).read_text(encoding="utf-8")
+                    nav = document.split('<div class="site-nav-links">', 1)[1].split('<div class="site-nav-actions">', 1)[0]
+                    self.assertEqual(re.findall(r'<details class="site-nav-dropdown ([^"]+)">', nav), ["site-nav-omagents", "site-nav-steward"])
+                    self.assertNotIn("site-nav-projects", nav)
+                    omagents = re.search(r'<details class="site-nav-dropdown site-nav-omagents">(.*?)</details>', nav, re.DOTALL).group(1)
+                    steward = re.search(r'<details class="site-nav-dropdown site-nav-steward">(.*?)</details>', nav, re.DOTALL).group(1)
+                    self.assertIn("site-nav-panel-mega", omagents)
+                    self.assertEqual(len(re.findall(r'<p class="site-nav-group-label">', omagents)), 4)
+                    omagents_links = re.findall(r'<a\b[^>]*href="([^"]+)"', omagents)
+                    steward_links = re.findall(r'<a\b[^>]*href="([^"]+)"', steward)
+                    self.assertEqual(len(omagents_links), 15)
+                    self.assertEqual(len(steward_links), 5)
+                    for required in (
+                        DOCS_URLS[lang],
+                        f"/topics/{prefix}install/",
+                        f"/topics/{prefix}hosts/",
+                        f"/topics/{prefix}updating/",
+                        f"/topics/{prefix}skills/",
+                        f"/topics/{prefix}mcp/",
+                        f"/topics/{prefix}parallel-jobs/",
+                        f"/topics/{prefix}loop-engineering/",
+                        f"/topics/{prefix}deep-research/",
+                        f"/topics/{prefix}lsp/",
+                        f"/topics/{prefix}python-environments/",
+                        f"/topics/{prefix}security/",
+                        f"/topics/{prefix}development/",
+                        "https://github.com/omagents/omagents/releases",
+                        "https://github.com/omagents/omagents",
+                    ):
+                        self.assertIn(required, omagents_links)
+                    self.assertEqual(steward_links, [
+                        f"/topics/{prefix}steward/",
+                        "https://github.com/omagents/steward/blob/main/docs/specs/2026-12-27-steward-design.md",
+                        "https://github.com/omagents/steward/blob/main/docs/plans/2026-12-27-steward-implementation.md",
+                        "https://github.com/omagents/steward/tree/main/docs/runbooks",
+                        "https://github.com/omagents/steward",
+                    ])
 
     def test_unified_homepage_shell_and_social_contract(self):
         nav_text = (ROOT / "_data/nav.yml").read_text(encoding="utf-8")
@@ -649,8 +661,9 @@ class InstallationDocumentationTests(unittest.TestCase):
 
                 for route in (HOME_ROUTES[lang], f"topics/{prefix}install/index.html"):
                     document = (ROOT / "public" / route).read_text(encoding="utf-8")
-                    self.assertIn("site-nav-projects", document)
-                    self.assertIn(PROJECTS_LABELS[lang], document)
+                    self.assertIn("site-nav-omagents", document)
+                    self.assertIn("site-nav-steward", document)
+                    self.assertNotIn("site-nav-projects", document)
                     self.assertIn(f'href="{docs_url}"', document)
                     self.assertIn(f'href="/topics/{prefix}steward/"', document)
                     self.assertIn(HOME_LOCALES[lang]["design"], document)
