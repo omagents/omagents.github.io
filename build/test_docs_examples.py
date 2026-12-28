@@ -680,6 +680,20 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertIn(available_logs, text)
                 self.assertIn(gitea_limit.lower(), text)
 
+    def test_steward_topics_use_current_delivery_model(self):
+        for lang, slug in (("en", "steward"), ("zh", "zh-cn-steward"), ("ja", "ja-steward"), ("ko", "ko-steward"), ("tr", "tr-steward")):
+            with self.subTest(lang=lang, contract="current delivery model"):
+                text = (ROOT / "content/topics" / f"{slug}.md").read_text(encoding="utf-8").lower()
+                self.assertIn("ghcr.io/omagents/steward", text)
+                self.assertIn("helm", text)
+                self.assertIn("docker compose", text)
+                self.assertIn("privileged: true", text)
+                self.assertIn("uid/gid 10001", text)
+                self.assertIn("--network=none", text)
+                self.assertNotIn("seccompprofile: unconfined", text)
+                self.assertNotIn("/dev/fuse", text)
+                self.assertNotIn("cap_add", text)
+
     def test_unified_homepage_shell_and_social_contract(self):
         nav_text = (ROOT / "_data/nav.yml").read_text(encoding="utf-8")
         default_template = (ROOT / "templates/default.html").read_text(encoding="utf-8")

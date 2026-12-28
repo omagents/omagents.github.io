@@ -25,6 +25,8 @@ Landscape discoveryと現在年の検索ガイダンスは、クエリがdiscove
 Dispatch leaseはtask、attempt、dispatch、ネイティブjobの同一性を保持するため、再開時には既存のleaseを返し、重複した作業を再dispatchしません。再queueを明示的に許可されるのは、権威ある`failed`、`interrupted`、`cancelled`の結果を実際に観測した場合だけで、新しいdispatch IDとインクリメントされたattemptを使用します。`completed`と`no_evidence`は失敗した作業として再queueできません。
 
 Taskを完了できるのは、ソースに裏付けられた使用可能な証拠がある場合、またはattempted queries、理由、予算内で検証されたsearch/fetch/elapsed `usage`を含む明示的な`no_evidence`結果がある場合だけです。決定論的auditが合成前に証拠を検査し、最終検証が合成後にcitations、必須sections、chart blocks、checkpoint/runの同一性を確認します。意味上の競合、ソースの独立性、追加のgapは、文字列比較ではなく親モデルが判断します。
+新しい run では、検証済みの plan brief JSON（`query`、`template`、`mode`、`items`、`fields` と任意の設定）を `plan --brief` または `run-all --brief` に渡し、plan JSON を何度も作り直さずに計画パラメータを一度に確定できます。子タスクは通常、簡潔な evidence payload（`findings`、`gaps`、任意の `outcome`）と実際の usage フラグを `evidence <task-id> --input <payload> --complete` に渡します。CLI は plan から task の同一性を導出し、検証し、正規の evidence を書き込み、lease を 1 ステップで完了します。
+
 
 ## 信頼済みResearchのdispatch
 

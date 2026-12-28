@@ -25,6 +25,8 @@ Landscape discovery와 현재 연도 검색 지침은 쿼리에 discovery나 최
 Dispatch lease는 task, attempt, dispatch, 네이티브 job의 식별자를 보존하므로 재개 시 기존 lease를 반환하며 중복 작업을 다시 dispatch하지 않습니다. 권위 있는 `failed`, `interrupted`, `cancelled` 결과를 실제로 관찰한 경우에만 새 dispatch ID와 증가한 attempt로 명시적 requeue가 가능합니다. `completed`와 `no_evidence`는 실패한 작업으로 requeue할 수 없습니다.
 
 Task는 소스가 뒷받침하는 사용 가능한 증거가 있거나, attempted queries, 이유, 예산 내에서 검증된 search/fetch/elapsed `usage`를 포함한 명시적 `no_evidence` 결과가 있을 때만 완료됩니다. 결정론적 audit는 synthesis 전에 증거를 검사하고, 최종 검증은 synthesis 후 citations, 필수 sections, chart blocks, checkpoint/run 식별자를 확인합니다. 의미 충돌, 소스 독립성, 추가 gap은 문자열 비교가 아니라 부모 모델이 판단합니다.
+새 run은 검증된 plan brief JSON(`query`, `template`, `mode`, `items`, `fields` 및 선택 설정)을 `plan --brief` 또는 `run-all --brief`로 한 번에 넘겨 plan JSON을 여러 번 다시 만들지 않고 계획 매개변수를 확정할 수 있습니다. Child는 보통 간결한 evidence payload(`findings`, `gaps`, 선택적 `outcome`)와 실제 usage 플래그를 `evidence <task-id> --input <payload> --complete`에 제출합니다. CLI는 plan에서 task 식별자를 도출하고, 검증하고, 정규 evidence를 기록하며, lease를 한 단계로 완료합니다.
+
 
 ## 신뢰된 Research dispatch
 

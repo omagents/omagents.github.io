@@ -25,6 +25,8 @@ Deep Research 的 `--workspace <dir>` 只用于公开交付物。计划、原始
 Dispatch lease 保留任务、尝试、dispatch 和原生 job 的身份，因此恢复时会返回现有 lease，而不会重复分派工作。只有实际观测到权威的 `failed`、`interrupted` 或 `cancelled` 结果，才能显式 requeue，并使用新的 dispatch ID 和递增的 attempt；`completed` 与 `no_evidence` 不能当作失败工作重新排队。
 
 任务只有在获得有来源支撑的可用证据，或具有包含 attempted queries、原因以及预算内经校验的 search/fetch/elapsed `usage` 的明确 `no_evidence` 结果时才算完成。确定性审计在合成前检查证据，最终验证在合成后检查引用、必需章节、图表块以及 checkpoint/run 身份。语义冲突、来源独立性和额外缺口由父模型判断，而不是由字符串比较判断。
+新运行可以用一份经过校验的 plan brief JSON（`query`、`template`、`mode`、`items`、`fields` 及可选配置）通过 `plan --brief` 或 `run-all --brief` 一次性确定计划参数，而不必反复重建 plan JSON。子任务通常只向 `evidence <task-id> --input <payload> --complete` 提交精简证据载荷（`findings`、`gaps`、可选 `outcome`）和实际 usage 参数；CLI 会从计划派生任务身份、校验、写入规范证据，并一步完成 lease。
+
 
 ## 受信任的研究派发
 

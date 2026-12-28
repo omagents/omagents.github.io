@@ -25,6 +25,8 @@ Landscape discovery ve geçerli yıl arama rehberliği yalnızca sorgu discovery
 Dispatch lease; task, attempt, dispatch ve yerel job kimliğini korur. Böylece devam ettirme mevcut lease'i döndürür ve yinelenen işi yeniden dispatch etmez. Yalnızca gözlemlenen yetkili `failed`, `interrupted` veya `cancelled` sonucu, yeni bir dispatch ID ve artırılmış attempt ile açıkça requeue edilebilir; `completed` ve `no_evidence` başarısız iş olarak requeue edilemez.
 
 Bir task yalnızca kaynakla desteklenen kullanılabilir kanıtla veya attempted queries, bir neden ve bütçe içinde doğrulanmış search/fetch/elapsed `usage` içeren açık bir `no_evidence` sonucuyla tamamlanır. Deterministik audit, synthesis öncesinde kanıtı denetler; son doğrulama ise synthesis sonrasında citations, zorunlu sections, chart blocks ve checkpoint/run kimliğini denetler. Anlamsal çelişkileri, kaynak bağımsızlığını ve ek gap'leri dize karşılaştırması değil, üst model değerlendirir.
+Yeni bir run, doğrulanmış tek bir plan brief JSON'unu (`query`, `template`, `mode`, `items`, `fields` ve isteğe bağlı ayarlar) `plan --brief` veya `run-all --brief` ile geçirerek plan JSON'unu tekrar tekrar oluşturmadan plan parametrelerini bir seferde belirleyebilir. Child'lar normalde yalnızca kompakt bir evidence payload'ı (`findings`, `gaps`, isteğe bağlı `outcome`) ve gerçek usage bayraklarını `evidence <task-id> --input <payload> --complete` komutuna gönderir; CLI plan'dan task kimliğini türetir, doğrular, kanonik evidence'ı yazar ve lease'i tek adımda tamamlar.
+
 
 ## Güvenilen Research dispatch
 

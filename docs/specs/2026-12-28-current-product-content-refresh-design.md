@@ -2,7 +2,7 @@
 
 - **Date:** 2026-12-28
 - **Status:** User requested implementation based on the current sibling repositories
-- **Sources:** OmAgents `9d46cf4` (0.31.0 RC); Steward `af135fd` plus inspected working-tree CI changes
+- **Sources:** OmAgents `9d46cf4` (0.31.0 RC); Steward `771bf83` (implemented MVP plus image/chart/Compose delivery packaging)
 
 ## Intent
 
