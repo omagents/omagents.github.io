@@ -341,6 +341,10 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertEqual(steward["status"], locale["design"])
                 self.assertEqual(steward["status_note"], locale["runtime"])
                 self.assertEqual(omagents["version"], "0.30.0")
+                for product in (omagents, steward):
+                    self.assertGreaterEqual(len(product["title"]), 34)
+                    self.assertGreaterEqual(len(product["description"]), 200)
+                    self.assertGreaterEqual(len(re.findall(r"[.!?。！？]", product["description"])), 3)
                 self.assertEqual(omagents["quickstart_command"], EXPECTED_QUICKSTART)
                 self.assertTrue(omagents["quickstart_eyebrow"].strip())
                 self.assertTrue(omagents["quickstart_kind"].strip())
@@ -540,6 +544,13 @@ class InstallationDocumentationTests(unittest.TestCase):
         self.assertIn("word-break: keep-all", scss)
         self.assertNotIn(".home-system-map", scss)
         self.assertNotIn(".home-carousel-playpause", scss)
+        self.assertIn(".home-product-terminal .home-quickstart-code pre", scss)
+        self.assertIn("line-height: 1.4", scss)
+        self.assertIn("@media (min-width: 1024px) {\n  .home-hero-inner {\n    padding-bottom: 4rem;", scss)
+        self.assertIn(".home-section-release {\n  background: var(--os-bg);\n\n  @media (min-width: 1024px) {\n    padding-top: 6.4rem;", scss)
+        controls = re.search(r"\.home-carousel-controls\s*\{(.*?)\n\}", scss, re.DOTALL)
+        self.assertIsNotNone(controls)
+        self.assertIn("margin-top: 1.2rem", controls.group(1))
         self.assertNotIn("home-hero-slider.js", scss)
         for lang in HOME_ROUTES:
             with self.subTest(lang=lang, assets="local only"):

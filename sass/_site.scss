@@ -1048,6 +1048,10 @@ a:hover {
 
 .home-section-release {
   background: var(--os-bg);
+
+  @media (min-width: 1024px) {
+    padding-top: 6.4rem;
+  }
 }
 
 .home-section-capabilities {
@@ -1671,6 +1675,48 @@ pagefind-results .search-result-breadcrumb {
 
 .home-product-terminal {
   height: 100%;
+  padding: 1.6rem;
+
+  .home-terminal-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.2rem;
+  }
+
+  .home-version {
+    color: var(--os-text-300);
+    font-size: 1.2rem;
+  }
+
+  h2 {
+    margin: 1rem 0 0.4rem;
+  }
+
+  .home-quickstart-note {
+    margin-bottom: 1rem;
+    line-height: 1.55;
+  }
+
+  .home-quickstart-code {
+    margin-bottom: 1rem;
+    padding: 1rem;
+  }
+
+  .home-quickstart-endpoints {
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+}
+
+.home-product-terminal .home-quickstart-code pre {
+  line-height: 1.4;
+}
+
+@media (min-width: 1024px) {
+  .home-hero-inner {
+    padding-bottom: 4rem;
+  }
 }
 
 .home-carousel-controls {
@@ -1678,7 +1724,7 @@ pagefind-results .search-result-breadcrumb {
   align-items: center;
   justify-content: center;
   gap: 1.2rem;
-  margin-top: 2.8rem;
+  margin-top: 1.2rem;
 }
 
 .home-carousel-dots {
