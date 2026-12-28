@@ -10,13 +10,12 @@ sectionid = "homepage"
 eyebrow = "OMAGENTS 프로젝트 · 개방형 agent 인프라"
 title = "프롬프트를 넘어서는 agent."
 subtitle = "agent에는 역량을, 리포지토리에는 추진력을."
-description = "OmAgents는 OpenCode, Codex, DeepSeek Harness, Pi에 skills, MCP, 영구 작업, 리서치, 코드 인텔리전스를 확장합니다. Steward는 샌드박스 Pi worker, Draft 변경, 사람이 제어하는 제공을 중심으로 설계된 설계 단계의 자체 호스팅 유지보수 agent입니다."
+description = "OmAgents는 사용 중인 agent 호스트에 영구 skills, MCP, 백그라운드 작업, 리서치, 코드 인텔리전스를 추가합니다. Steward는 명시적으로 허용된 리포지토리를 유지보수하도록 설계된 설계 단계의 agent입니다."
 primary_text = "OmAgents 설치"
 primary_url = "/topics/ko-install/"
 secondary_text = "Steward 살펴보기"
 secondary_url = "/topics/ko-steward/"
-map_label = "시스템 개념도 · 실시간 텔레메트리 아님"
-map_caption = "독립적인 두 프로젝트, 하나의 엔지니어링 방향. Steward는 Pi를 직접 사용하도록 설계되었으며 OmAgents 패키지 종속성을 의미하지 않습니다."
+tablist_label = "제품 선택"
 
 [extra.projects]
 title = "두 프로젝트, 하나의 방향."
@@ -64,6 +63,23 @@ kicker = "02 / 유지보수 플레인"
 title = "리포지토리에 지속적인 추진력을."
 description = "GitHub, Gitea, GitLab에서 명시적으로 허용된 리포지토리를 위해 설계된 자체 호스팅 단일 머신 유지보수 agent입니다. 샌드박스 Pi worker가 변경을 준비하고 신뢰된 Publisher가 모든 쓰기를 검증하며, 승인과 병합 권한은 사람이 유지합니다."
 status_note = "런타임은 아직 구현되지 않았습니다. 승인된 설계 사양, 구현 계획, runbooks를 지금 확인할 수 있습니다."
+quickstart_eyebrow = "DESIGN BLUEPRINT · config/steward.yaml"
+quickstart_title = "승인된 구성 모델이며 실행 중인 세션이 아닙니다"
+quickstart_note = "이것은 승인된 구성 모델이며 실행 중인 Steward 세션이 아닙니다."
+quickstart_command = '''# config/steward.yaml · approved design
+version: 1
+
+agent:
+  runtime: pi-rpc
+  sandbox: podman
+
+repos:
+  - url: https://github.com/openstor/openstor
+    provider: github
+    mode: draft-pr
+    required_checks: [test]
+    review: true'''
+quickstart_endpoint_note = "런타임은 아직 구현되지 않았습니다. 승인된 설계 사양, 구현 계획, runbooks를 지금 확인할 수 있습니다."
 providers = ["GitHub", "Gitea", "GitLab"]
 workflow_summary = ["샌드박스 Pi worker", "신뢰된 Publisher", "Draft PR/MR", "사람 검토"]
 overview_link_text = "Steward 개요 읽기"
@@ -218,28 +234,16 @@ title = "다음 레이어 선택"
 description = "사용 가능한 호스트 통합으로 시작하거나 agent 역량을 살펴보거나 Steward의 승인된 설계와 운영 경계를 확인하세요."
 
 [[extra.documentation_cards]]
-title = "OmAgents 설치 및 호스트"
-description = "OpenCode, Codex, DeepSeek Harness, Pi에 적합한 패키지를 선택하고 각 통합이 무엇을 설치하는지 확인하세요."
-button_text = "설치 가이드"
-button_url = "/topics/ko-install/"
-
-[[extra.documentation_cards]]
-title = "Agent 역량 및 리서치"
-description = "Skills, MCP, 병렬 작업, Loop Engineering, Deep Research, LSP, Python 도구, 개발 가이드를 살펴보세요."
-button_text = "주제별 문서"
+title = "OmAgents 문서"
+description = "설치, 호스트, skills, MCP, 백그라운드 작업, Deep Research, LSP, Python 도구, 보안 및 개발."
+button_text = "OmAgents 문서 보기"
 button_url = "/topics/ko/"
 
 [[extra.documentation_cards]]
-title = "Steward 개요 및 승인된 설계"
-description = "운영 모델과 안전 경계를 읽고 정식 설계 사양, 구현 계획, runbooks, 리포지토리로 이동하세요."
+title = "Steward 문서"
+description = "개요, 안전 모델, 승인된 설계, 구현 계획, runbooks, 소스 리포지토리."
 button_text = "Steward 살펴보기"
 button_url = "/topics/ko-steward/"
-
-[[extra.documentation_cards]]
-title = "보안 및 운영 경계"
-description = "신뢰 경계, Linux 전용 안전한 읽기와 변경, 릴리스에 사용되는 오프라인 검증 게이트를 확인하세요."
-button_text = "보안 가이드"
-button_url = "/topics/ko-security/"
 
 [extra.cta]
 title = "지금 작업 중인 곳에서 시작하세요."

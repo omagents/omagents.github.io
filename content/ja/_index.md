@@ -10,13 +10,12 @@ sectionid = "homepage"
 eyebrow = "OMAGENTS プロジェクト · オープン agent インフラ"
 title = "プロンプトの先へ、agent を。"
 subtitle = "agent に能力を。リポジトリに推進力を。"
-description = "OmAgents は OpenCode、Codex、DeepSeek Harness、Pi に skills、MCP、永続ジョブ、リサーチ、コードインテリジェンスを拡張します。Steward は、サンドボックス化された Pi worker、Draft 変更、人間が制御するデリバリーを中心に設計された、設計段階のセルフホスト保守 agent です。"
+description = "OmAgents は使用中の agent ホストに永続的な skills、MCP、バックグラウンドワーク、リサーチ、コードインテリジェンスを追加します。Steward は、明示的に許可されたリポジトリを保守する設計段階の agent です。"
 primary_text = "OmAgents をインストール"
 primary_url = "/topics/ja-install/"
 secondary_text = "Steward を見る"
 secondary_url = "/topics/ja-steward/"
-map_label = "システム概念図 · ライブテレメトリーではありません"
-map_caption = "独立した2つのプロジェクト、1つのエンジニアリングの方向性。Steward は Pi を直接使用する設計であり、OmAgents パッケージへの依存を意味しません。"
+tablist_label = "製品を選択"
 
 [extra.projects]
 title = "2つのプロジェクト、1つの方向性。"
@@ -64,6 +63,23 @@ kicker = "02 / 保守プレーン"
 title = "リポジトリを、前へ進め続ける。"
 description = "GitHub、Gitea、GitLab で明示的に許可されたリポジトリを対象に設計された、セルフホスト型のシングルマシン保守 agent です。サンドボックス化された Pi worker が変更を準備し、信頼された Publisher がすべての書き込みを検証します。承認とマージの権限は人間が保持します。"
 status_note = "ランタイムは未実装です。承認済みの設計仕様、実装計画、runbooks を公開しています。"
+quickstart_eyebrow = "DESIGN BLUEPRINT · config/steward.yaml"
+quickstart_title = "承認済みの構成モデルであり、実行中のセッションではありません"
+quickstart_note = "これは承認済みの構成モデルであり、実行中の Steward セッションではありません。"
+quickstart_command = '''# config/steward.yaml · approved design
+version: 1
+
+agent:
+  runtime: pi-rpc
+  sandbox: podman
+
+repos:
+  - url: https://github.com/openstor/openstor
+    provider: github
+    mode: draft-pr
+    required_checks: [test]
+    review: true'''
+quickstart_endpoint_note = "ランタイムは未実装です。承認済みの設計仕様、実装計画、runbooks を公開しています。"
 providers = ["GitHub", "Gitea", "GitLab"]
 workflow_summary = ["サンドボックス化 Pi worker", "信頼された Publisher", "Draft PR/MR", "人間によるレビュー"]
 overview_link_text = "Steward の概要を読む"
@@ -218,28 +234,16 @@ title = "次のレイヤーを選択"
 description = "利用可能なホスト統合から始め、agent の能力を探索するか、Steward の承認済み設計と運用境界を確認できます。"
 
 [[extra.documentation_cards]]
-title = "OmAgents のインストールとホスト"
-description = "OpenCode、Codex、DeepSeek Harness、Pi に適したパッケージを選び、各統合が何をインストールするか確認します。"
-button_text = "インストールガイド"
-button_url = "/topics/ja-install/"
-
-[[extra.documentation_cards]]
-title = "Agent の機能とリサーチ"
-description = "Skills、MCP、並列ジョブ、Loop Engineering、Deep Research、LSP、Python ツール、開発ガイドを一覧できます。"
-button_text = "トピック別ドキュメント"
+title = "OmAgents ドキュメント"
+description = "インストール、ホスト、skills、MCP、バックグラウンドジョブ、Deep Research、LSP、Python ツール、セキュリティ、開発。"
+button_text = "OmAgents ドキュメントを見る"
 button_url = "/topics/ja/"
 
 [[extra.documentation_cards]]
-title = "Steward の概要と承認済み設計"
-description = "運用モデルと安全境界を読み、正規の設計仕様、実装計画、runbooks、リポジトリへ進めます。"
+title = "Steward ドキュメント"
+description = "概要、安全モデル、承認済み設計、実装計画、runbooks、ソースリポジトリ。"
 button_text = "Steward を見る"
 button_url = "/topics/ja-steward/"
-
-[[extra.documentation_cards]]
-title = "セキュリティと運用境界"
-description = "信頼境界、Linux 限定の安全な読み取りと変更、リリースで使用するオフライン検証ゲートを確認します。"
-button_text = "セキュリティガイド"
-button_url = "/topics/ja-security/"
 
 [extra.cta]
 title = "今の作業場所から始める。"

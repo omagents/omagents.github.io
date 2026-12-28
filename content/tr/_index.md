@@ -10,13 +10,12 @@ sectionid = "homepage"
 eyebrow = "OMAGENTS PROJELERİ · AÇIK AGENT ALTYAPISI"
 title = "Agent'ları prompt'un ötesine taşıyın."
 subtitle = "Agent'larınıza yetenek, depolarınıza ivme."
-description = "OmAgents; OpenCode, Codex, DeepSeek Harness ve Pi'yi skills, MCP, kalıcı işler, araştırma ve kod zekasıyla genişletir. Steward; sandbox'lı Pi worker'ları, Draft değişiklikler ve insan denetimli teslimat etrafında tasarlanmış, tasarım aşamasındaki kendi kendine barındırılan bir bakım agent'ıdır."
+description = "OmAgents, agent host'unuza kalıcı skills, MCP, arka plan işleri, araştırma ve kod zekası ekler. Steward, açıkça izin verilen depoların bakımı için tasarlanmış, tasarım aşamasındaki bir agent'tır."
 primary_text = "OmAgents'ı kur"
 primary_url = "/topics/tr-install/"
 secondary_text = "Steward'ı keşfet"
 secondary_url = "/topics/tr-steward/"
-map_label = "SİSTEM KAVRAM HARİTASI · CANLI TELEMETRİ DEĞİL"
-map_caption = "Bağımsız iki proje, ortak bir mühendislik yönü. Steward, Pi'yi doğrudan kullanmak üzere tasarlanmıştır; bu, herhangi bir OmAgents paketine bağımlılık olduğu anlamına gelmez."
+tablist_label = "Ürün seçin"
 
 [extra.projects]
 title = "İki proje. Ortak bir mühendislik yönü."
@@ -64,6 +63,23 @@ kicker = "02 / BAKIM KATMANI"
 title = "Sürekli ilerleyen depolar."
 description = "GitHub, Gitea ve GitLab'de açıkça izin verilen depolar için tasarlanmış, kendi kendine barındırılan tek makineli bir bakım agent'ıdır. Sandbox'lı Pi worker'ları değişiklikleri hazırlar; güvenilir Publisher her yazmayı doğrular; onay ve birleştirme yetkisi insanlarda kalır."
 status_note = "Çalışma zamanı henüz uygulanmadı. Onaylanmış tasarım belirtimi, uygulama planı ve runbook'lar şimdi kullanılabilir."
+quickstart_eyebrow = "DESIGN BLUEPRINT · config/steward.yaml"
+quickstart_title = "Onaylanmış yapılandırma modeli, çalışan bir oturum değil"
+quickstart_note = "Bu, onaylanmış yapılandırma modelidir; çalışan bir Steward oturumu değildir."
+quickstart_command = '''# config/steward.yaml · approved design
+version: 1
+
+agent:
+  runtime: pi-rpc
+  sandbox: podman
+
+repos:
+  - url: https://github.com/openstor/openstor
+    provider: github
+    mode: draft-pr
+    required_checks: [test]
+    review: true'''
+quickstart_endpoint_note = "Çalışma zamanı henüz uygulanmadı. Onaylanmış tasarım belirtimi, uygulama planı ve runbook'lar şimdi kullanılabilir."
 providers = ["GitHub", "Gitea", "GitLab"]
 workflow_summary = ["Sandbox'lı Pi worker'ları", "Güvenilir Publisher", "Draft PR/MR", "İnsan incelemesi"]
 overview_link_text = "Steward genel bakışını oku"
@@ -218,28 +234,16 @@ title = "Sonraki katmanınızı seçin"
 description = "Kullanılabilir bir host entegrasyonuyla başlayın, agent yeteneklerini keşfedin veya Steward'ın onaylanmış tasarımını ve çalışma sınırlarını inceleyin."
 
 [[extra.documentation_cards]]
-title = "OmAgents kurulumu ve host'lar"
-description = "OpenCode, Codex, DeepSeek Harness veya Pi için doğru paketi seçin ve her entegrasyonun ne kurduğunu anlayın."
-button_text = "Kurulum kılavuzu"
-button_url = "/topics/tr-install/"
-
-[[extra.documentation_cards]]
-title = "Agent yetenekleri ve araştırma"
-description = "Beceriler, MCP, paralel işler, Loop Engineering, Deep Research, LSP, Python araçları ve geliştirme kılavuzlarını inceleyin."
-button_text = "Konuya göre belgeler"
+title = "OmAgents Belgeleri"
+description = "Kurulum, host'lar, beceriler, MCP, arka plan işleri, Deep Research, LSP, Python araçları, güvenlik ve geliştirme."
+button_text = "OmAgents belgelerine göz at"
 button_url = "/topics/tr/"
 
 [[extra.documentation_cards]]
-title = "Steward genel bakış ve onaylı tasarım"
-description = "Çalışma modelini ve güvenlik sınırlarını okuyun; ardından kanonik tasarım belirtimi, uygulama planı, runbook'lar ve depoya ilerleyin."
+title = "Steward Belgeleri"
+description = "Genel bakış, güvenlik modeli, onaylı tasarım, uygulama planı, runbook'lar ve kaynak deposu."
 button_text = "Steward'ı keşfet"
 button_url = "/topics/tr-steward/"
-
-[[extra.documentation_cards]]
-title = "Güvenlik ve çalışma sınırları"
-description = "Güven sınırlarını, yalnızca Linux'ta güvenli okuma ve değişikliği ve sürümlerde kullanılan çevrimdışı doğrulama kapılarını inceleyin."
-button_text = "Güvenlik kılavuzu"
-button_url = "/topics/tr-security/"
 
 [extra.cta]
 title = "Çalıştığınız yerden başlayın."

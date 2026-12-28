@@ -6,68 +6,87 @@
 {% set steward = section.extra.steward %}
 <main>
 <div class="home-page">
-  <section class="home-hero" aria-labelledby="home-hero-title">
+  <section class="home-hero" aria-labelledby="home-hero-title" data-product-carousel>
     <div class="home-hero-backdrop" aria-hidden="true"></div>
     <div class="site-container home-hero-inner">
-      <div class="home-hero-grid">
-        <div class="home-hero-copy">
-          <p class="eyebrow eyebrow-blue">{{ hero.eyebrow }}</p>
-          <h1 class="home-hero-title" id="home-hero-title">{{ hero.title }}</h1>
-          <p class="home-hero-subtitle">{{ hero.subtitle }}</p>
-          <p class="home-hero-description">{{ hero.description }}</p>
-          <div class="home-actions">
-            <a class="btn btn-primary" href="{{ hero.primary_url }}">{{ hero.primary_text }}</a>
-            <a class="btn btn-emerald-outline" href="{{ hero.secondary_url }}">{{ hero.secondary_text }}</a>
-          </div>
-          <div class="home-hero-statuses" aria-label="{{ section.extra.projects.title }}">
-            <span class="home-status home-status-omagents"><strong>{{ om.name }}</strong><span>{{ om.status }}</span></span>
-            <span class="home-status home-status-steward"><strong>{{ steward.name }}</strong><span>{{ steward.status }}</span></span>
+      <div class="home-hero-intro">
+        <p class="eyebrow eyebrow-blue">{{ hero.eyebrow }}</p>
+        <h1 class="home-hero-title" id="home-hero-title">{{ hero.title }}</h1>
+        <p class="home-hero-subtitle">{{ hero.subtitle }}</p>
+        <p class="home-hero-description">{{ hero.description }}</p>
+      </div>
+
+      <div class="home-product-tabs" role="tablist" aria-label="{{ hero.tablist_label }}">
+        <a class="home-product-tab home-product-tab-omagents" id="product-tab-omagents" role="tab" href="#product-panel-omagents" aria-controls="product-panel-omagents" aria-selected="true" tabindex="0">
+          <strong>OmAgents</strong><span>{{ om.status }}</span>
+        </a>
+        <a class="home-product-tab home-product-tab-steward" id="product-tab-steward" role="tab" href="#product-panel-steward" aria-controls="product-panel-steward" aria-selected="false" tabindex="-1">
+          <strong>Steward</strong><span>{{ steward.status }}</span>
+        </a>
+      </div>
+
+      <div class="home-product-slides">
+        <div class="home-product-slide is-active" id="product-panel-omagents" role="tabpanel" aria-labelledby="product-tab-omagents" data-product-slide="omagents">
+          <div class="home-product-slide-grid">
+            <div class="home-hero-copy">
+              <p class="eyebrow eyebrow-blue">{{ om.kicker }}</p>
+              <h2 class="home-product-title">{{ om.title }}</h2>
+              <p class="home-hero-description">{{ om.description }}</p>
+              <div class="home-actions">
+                <a class="btn btn-primary" href="{{ om.install_link_url }}">{{ om.install_link_text }}</a>
+                <a class="btn btn-blue-outline" href="{{ om.hosts_link_url }}">{{ om.hosts_link_text }}</a>
+              </div>
+              <div class="home-product-links">
+                <a href="{{ om.releases_link_url }}" target="_blank" rel="noopener noreferrer">{{ om.releases_link_text }} <span aria-hidden="true">&rarr;</span></a>
+                <a href="{{ om.repository_link_url }}" target="_blank" rel="noopener noreferrer">{{ om.repository_link_text }} <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </div>
+            <div class="home-quickstart home-product-terminal">
+              <div class="home-terminal-head">
+                <span class="pill pill-blue">{{ om.quickstart_eyebrow }}</span>
+                <span class="home-version">v{{ om.version }}</span>
+              </div>
+              <h3>{{ om.quickstart_title }}</h3>
+              <p class="home-quickstart-note">{{ om.quickstart_note }}</p>
+              <div class="home-quickstart-code" id="run-with-installers">
+                <pre><code>{{ om.quickstart_command }}</code></pre>
+              </div>
+              <p class="home-quickstart-endpoints">{{ om.quickstart_endpoint_note }}</p>
+              <a class="btn btn-primary btn-sm" href="{{ om.quickstart_link_url }}">{{ om.quickstart_link_text }} <span aria-hidden="true">&rarr;</span></a>
+            </div>
           </div>
         </div>
 
-        <figure class="home-system-map" aria-labelledby="system-map-title" aria-describedby="system-map-caption">
-          <div class="home-system-map-head">
-            <span class="home-system-index" aria-hidden="true">SYS / 01</span>
-            <h2 id="system-map-title">{{ hero.map_label }}</h2>
-          </div>
-
-          <div class="home-product-track home-product-track-omagents" role="group" aria-labelledby="system-map-omagents-title">
-            <div class="home-track-head">
-              <span class="home-track-number" aria-hidden="true">01</span>
-              <div>
-                <p>{{ om.kicker }}</p>
-                <h3 id="system-map-omagents-title">{{ om.name }} <span>· {{ om.status }}</span></h3>
+        <div class="home-product-slide" id="product-panel-steward" role="tabpanel" aria-labelledby="product-tab-steward" data-product-slide="steward">
+          <div class="home-product-slide-grid">
+            <div class="home-hero-copy">
+              <p class="eyebrow eyebrow-emerald">{{ steward.kicker }}</p>
+              <h2 class="home-product-title">{{ steward.title }}</h2>
+              <p class="home-hero-description">{{ steward.description }}</p>
+              <div class="home-actions">
+                <a class="btn btn-emerald" href="{{ steward.overview_link_url }}">{{ steward.overview_link_text }}</a>
+                <a class="btn btn-emerald-outline" href="{{ steward.design_link_url }}" target="_blank" rel="noopener noreferrer">{{ steward.design_link_text }}</a>
+              </div>
+              <div class="home-product-links">
+                <a href="{{ steward.plan_link_url }}" target="_blank" rel="noopener noreferrer">{{ steward.plan_link_text }} <span aria-hidden="true">&rarr;</span></a>
+                <a href="{{ steward.repository_link_url }}" target="_blank" rel="noopener noreferrer">{{ steward.repository_link_text }} <span aria-hidden="true">&rarr;</span></a>
               </div>
             </div>
-            <ul class="home-system-nodes">
-              {% for host in om.hosts %}<li>{{ host }}</li>{% endfor %}
-            </ul>
-            <div class="home-track-connector" aria-hidden="true"><span></span></div>
-            <div class="home-system-core">
-              <strong>OmAgents Core</strong>
-              <ul>{% for capability in om.capabilities %}<li>{{ capability }}</li>{% endfor %}</ul>
-            </div>
-          </div>
-
-          <div class="home-product-track home-product-track-steward" role="group" aria-labelledby="system-map-steward-title">
-            <div class="home-track-head">
-              <span class="home-track-number" aria-hidden="true">02</span>
-              <div>
-                <p>{{ steward.kicker }}</p>
-                <h3 id="system-map-steward-title">{{ steward.name }} <span>· {{ steward.status }}</span></h3>
+            <div class="home-quickstart home-product-terminal">
+              <div class="home-terminal-head">
+                <span class="pill pill-emerald">{{ steward.quickstart_eyebrow }}</span>
+                <span class="home-version">{{ steward.status }}</span>
               </div>
-            </div>
-            <ul class="home-system-nodes">
-              {% for provider in steward.providers %}<li>{{ provider }}</li>{% endfor %}
-            </ul>
-            <div class="home-track-connector" aria-hidden="true"><span></span></div>
-            <div class="home-system-core">
-              <strong>Steward</strong>
-              <ul class="home-system-flow">{% for step in steward.workflow_summary %}<li>{{ step }}</li>{% endfor %}</ul>
+              <h3>{{ steward.quickstart_title }}</h3>
+              <p class="home-quickstart-note">{{ steward.quickstart_note }}</p>
+              <div class="home-quickstart-code">
+                <pre><code>{{ steward.quickstart_command }}</code></pre>
+              </div>
+              <p class="home-quickstart-endpoints">{{ steward.quickstart_endpoint_note }}</p>
+              <a class="btn btn-emerald btn-sm" href="{{ steward.design_link_url }}" target="_blank" rel="noopener noreferrer">{{ steward.design_link_text }} <span aria-hidden="true">&rarr;</span></a>
             </div>
           </div>
-          <figcaption id="system-map-caption">{{ hero.map_caption }}</figcaption>
-        </figure>
+        </div>
       </div>
     </div>
   </section>
@@ -92,23 +111,19 @@
             </div>
           </div>
           <p class="home-product-description">{{ om.description }}</p>
-          <div class="home-actions">
-            <a class="btn btn-primary" href="{{ om.install_link_url }}">{{ om.install_link_text }}</a>
-            <a class="btn btn-blue-outline" href="{{ om.hosts_link_url }}">{{ om.hosts_link_text }}</a>
+          <div class="home-product-facts">
+            {% for item in section.extra.capabilities %}
+            <div class="home-fact">
+              <p class="eyebrow eyebrow-blue">{{ item.eyebrow }}</p>
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.description }}</p>
+              <a class="home-card-link" href="{{ item.link_url }}">{{ item.link_text }} <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            {% endfor %}
           </div>
           <div class="home-product-links">
             <a href="{{ om.releases_link_url }}" target="_blank" rel="noopener noreferrer">{{ om.releases_link_text }} <span aria-hidden="true">&rarr;</span></a>
             <a href="{{ om.repository_link_url }}" target="_blank" rel="noopener noreferrer">{{ om.repository_link_text }} <span aria-hidden="true">&rarr;</span></a>
-          </div>
-          <div class="home-quickstart" id="run-with-installers">
-            <span class="pill pill-blue">{{ om.quickstart_eyebrow }}</span>
-            <h4>{{ om.quickstart_title }}</h4>
-            <p class="home-quickstart-note">{{ om.quickstart_note }}</p>
-            <div class="home-quickstart-code">
-              <pre><code>{{ om.quickstart_command }}</code></pre>
-            </div>
-            <p class="home-quickstart-endpoints">{{ om.quickstart_endpoint_note }}</p>
-            <a class="btn btn-primary btn-sm" href="{{ om.quickstart_link_url }}">{{ om.quickstart_link_text }} <span aria-hidden="true">&rarr;</span></a>
           </div>
         </article>
 
@@ -121,86 +136,26 @@
             <span class="pill pill-emerald">{{ steward.status }}</span>
           </div>
           <p class="home-product-description">{{ steward.description }}</p>
-          <p class="home-design-notice"><strong>{{ steward.status }}</strong><span>{{ steward.status_note }}</span></p>
-          <div class="home-actions">
-            <a class="btn btn-emerald" href="{{ steward.overview_link_url }}">{{ steward.overview_link_text }}</a>
-            <a class="btn btn-emerald-outline" href="{{ steward.design_link_url }}" target="_blank" rel="noopener noreferrer">{{ steward.design_link_text }}</a>
+          <p class="home-workflow-label"><span aria-hidden="true">↳</span> {{ section.extra.maintenance.workflow_label }}</p>
+          <ol class="home-steward-loop home-steward-summary" aria-label="{{ section.extra.maintenance.workflow_label }}">
+            {% for step in section.extra.steward_steps %}
+            <li><span class="home-step-number" aria-hidden="true">0{{ loop.index }}</span><strong>{{ step.title }}</strong></li>
+            {% endfor %}
+          </ol>
+          <div class="home-product-facts">
+            {% for item in section.extra.steward_safeguards %}
+            <div class="home-fact">
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.description }}</p>
+            </div>
+            {% endfor %}
           </div>
           <div class="home-product-links">
             <a href="{{ steward.plan_link_url }}" target="_blank" rel="noopener noreferrer">{{ steward.plan_link_text }} <span aria-hidden="true">&rarr;</span></a>
             <a href="{{ steward.runbooks_link_url }}" target="_blank" rel="noopener noreferrer">{{ steward.runbooks_link_text }} <span aria-hidden="true">&rarr;</span></a>
             <a href="{{ steward.repository_link_url }}" target="_blank" rel="noopener noreferrer">{{ steward.repository_link_text }} <span aria-hidden="true">&rarr;</span></a>
           </div>
-          <ul class="home-steward-summary">
-            {% for step in steward.workflow_summary %}<li>{{ step }}</li>{% endfor %}
-          </ul>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="home-section home-section-capabilities" id="capabilities" aria-labelledby="capabilities-title">
-    <div class="site-container">
-      <div class="home-section-head">
-        <p class="eyebrow eyebrow-blue">{{ section.extra.capabilities_intro.eyebrow }}</p>
-        <h2 id="capabilities-title">{{ section.extra.capabilities_intro.title }}</h2>
-        <p class="home-section-lede">{{ section.extra.capabilities_intro.description }}</p>
-      </div>
-      <div class="home-grid home-grid-4">
-        {% for item in section.extra.capabilities %}
-        <article class="home-card home-card-feature">
-          <div class="home-icon-box">
-            {% if item.icon == "skills" %}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3 4.5 7v10L12 21l7.5-4V7L12 3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m8.5 8.5 3.5 2 3.5-2M12 10.5V15"/></svg>
-            {% elif item.icon == "hosts" %}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v3A2.5 2.5 0 0 1 17.5 11h-11A2.5 2.5 0 0 1 4 8.5v-3ZM4 15.5A2.5 2.5 0 0 1 6.5 13h11a2.5 2.5 0 0 1 2.5 2.5v3a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5v-3Z"/><path stroke-linecap="round" d="M7 7h.01M7 17h.01M11 7h5M11 17h5"/></svg>
-            {% elif item.icon == "jobs" %}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/><circle cx="7" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="11" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="15" cy="18" r="1.4" fill="currentColor" stroke="none"/></svg>
-            {% else %}
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path stroke-linecap="round" d="m16 16 4.5 4.5M8.5 11h5M11 8.5v5"/></svg>
-            {% endif %}
-          </div>
-          <p class="eyebrow eyebrow-blue">{{ item.eyebrow }}</p>
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.description }}</p>
-          <div class="home-card-footer">
-            <div class="home-highlights">
-              {% for highlight in item.highlights %}<span>{{ highlight }}</span>{% endfor %}
-            </div>
-            <a class="home-card-link" href="{{ item.link_url }}">{{ item.link_text }} <span aria-hidden="true">&rarr;</span></a>
-          </div>
-        </article>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
-
-  <section class="home-section home-section-maintenance" id="maintenance-loop" aria-labelledby="maintenance-title">
-    <div class="site-container">
-      <div class="home-section-head">
-        <p class="eyebrow eyebrow-emerald">{{ section.extra.maintenance.eyebrow }}</p>
-        <h2 id="maintenance-title">{{ section.extra.maintenance.title }}</h2>
-        <p class="home-section-lede">{{ section.extra.maintenance.description }}</p>
-      </div>
-      <p class="home-workflow-label"><span aria-hidden="true">↳</span> {{ section.extra.maintenance.workflow_label }}</p>
-      <ol class="home-steward-loop" aria-label="{{ section.extra.maintenance.workflow_label }}">
-        {% for step in section.extra.steward_steps %}
-        <li>
-          <span class="home-step-number" aria-hidden="true">0{{ loop.index }}</span>
-          <div class="home-step-content">
-            <h3>{{ step.title }}</h3>
-            <p>{{ step.description }}</p>
-          </div>
-        </li>
-        {% endfor %}
-      </ol>
-      <div class="home-grid home-grid-4 home-safeguards">
-        {% for item in section.extra.steward_safeguards %}
-        <article class="home-card home-card-emerald-border">
-          <h3>{{ item.title }}</h3>
-          <p>{{ item.description }}</p>
-        </article>
-        {% endfor %}
       </div>
     </div>
   </section>

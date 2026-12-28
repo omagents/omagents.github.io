@@ -10,13 +10,12 @@ sectionid = "homepage"
 eyebrow = "OMAGENTS PROJECTS · OPEN AGENT INFRASTRUCTURE"
 title = "Build beyond the prompt."
 subtitle = "Capabilities for your agents. Momentum for your repositories."
-description = "OmAgents extends OpenCode, Codex, DeepSeek Harness, and Pi with skills, MCP, durable jobs, research, and code intelligence. Steward is a design-phase, self-hosted maintenance agent built around sandboxed Pi workers, draft changes, and human-controlled delivery."
+description = "OmAgents adds durable skills, MCP, background work, research, and code intelligence to your agent host. Steward is a design-phase agent for allowlisted repository maintenance."
 primary_text = "Install OmAgents"
 primary_url = "/topics/install/"
 secondary_text = "Explore Steward"
 secondary_url = "/topics/steward/"
-map_label = "SYSTEM MAP · CONCEPT"
-map_caption = "Two independent projects, one engineering direction. Steward is designed to use Pi directly; no OmAgents package dependency is implied."
+tablist_label = "Choose product"
 
 [extra.projects]
 title = "Two projects. One engineering direction."
@@ -64,6 +63,23 @@ kicker = "02 / MAINTENANCE PLANE"
 title = "Repositories that keep moving."
 description = "A self-hosted, single-machine maintenance agent designed for explicitly allowlisted repositories on GitHub, Gitea, and GitLab. Sandboxed Pi workers prepare changes; a trusted publisher validates every write; people retain approval and merge authority."
 status_note = "Runtime not implemented. The approved design, implementation plan, and runbooks are available now."
+quickstart_eyebrow = "DESIGN BLUEPRINT · config/steward.yaml"
+quickstart_title = "Approved configuration, not a running session"
+quickstart_note = "This is the approved configuration model, not a running session."
+quickstart_command = '''# config/steward.yaml · approved design
+version: 1
+
+agent:
+  runtime: pi-rpc
+  sandbox: podman
+
+repos:
+  - url: https://github.com/openstor/openstor
+    provider: github
+    mode: draft-pr
+    required_checks: [test]
+    review: true'''
+quickstart_endpoint_note = "Runtime not implemented. The approved design, implementation plan, and runbooks are available now."
 providers = ["GitHub", "Gitea", "GitLab"]
 workflow_summary = ["Sandboxed Pi workers", "Trusted Publisher", "Draft PR/MR", "Human review"]
 overview_link_text = "Read Steward overview"
@@ -218,28 +234,16 @@ title = "Choose your next layer"
 description = "Start with an available host integration, explore the agent capability surface, or inspect Steward's approved design and operating boundaries."
 
 [[extra.documentation_cards]]
-title = "OmAgents installation and hosts"
-description = "Choose the right package for OpenCode, Codex, DeepSeek Harness, or Pi and understand what each integration installs."
-button_text = "Installation guide"
-button_url = "/topics/install/"
-
-[[extra.documentation_cards]]
-title = "Agent capabilities and research"
-description = "Browse skills, MCP, parallel jobs, Loop Engineering, Deep Research, LSP, Python tooling, and development guides."
-button_text = "Documentation by topic"
+title = "OmAgents Documentation"
+description = "Installation, hosts, skills, MCP, background jobs, Deep Research, LSP, Python tooling, security, and development."
+button_text = "Browse OmAgents docs"
 button_url = "/topics/"
 
 [[extra.documentation_cards]]
-title = "Steward overview and approved design"
-description = "Read the operating model and safety boundaries, then follow the canonical design spec, implementation plan, runbooks, and repository."
+title = "Steward Documentation"
+description = "Overview, safety model, approved design, implementation plan, runbooks, and source repository."
 button_text = "Explore Steward"
 button_url = "/topics/steward/"
-
-[[extra.documentation_cards]]
-title = "Security and operating boundaries"
-description = "Review trust boundaries, Linux-only secure reads and mutation, and the offline verification gates used for releases."
-button_text = "Security guide"
-button_url = "/topics/security/"
 
 [extra.cta]
 title = "Start where your work is."

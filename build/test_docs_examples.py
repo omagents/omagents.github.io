@@ -65,6 +65,19 @@ dsh plugin --profile web add @omagents/omagents-dsh
 
 # Pi
 npx @omagents/omagents-pi"""
+EXPECTED_STEWARD_QUICKSTART = """# config/steward.yaml · approved design
+version: 1
+
+agent:
+  runtime: pi-rpc
+  sandbox: podman
+
+repos:
+  - url: https://github.com/openstor/openstor
+    provider: github
+    mode: draft-pr
+    required_checks: [test]
+    review: true"""
 
 
 def load_home_data(relative_path):
@@ -341,15 +354,19 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertEqual(len(extra["steward_safeguards"]), 4)
                 self.assertEqual(len(extra["shared_principles"]), 3)
                 self.assertEqual(len(extra["provider_cards"]), 3)
-                self.assertEqual(len(extra["documentation_cards"]), 4)
+                self.assertEqual(len(extra["documentation_cards"]), 2)
                 self.assertEqual(steward["providers"], ["GitHub", "Gitea", "GitLab"])
                 self.assertEqual(extra["maintenance"]["workflow_label"], locale["workflow"])
                 self.assertEqual(extra["steward_steps"][0]["title"], locale["authorize"])
                 self.assertEqual(extra["steward_steps"][-1]["title"], locale["human"])
-                self.assertIn("Pi", hero["map_caption"])
+                self.assertTrue(hero["tablist_label"].strip())
+                self.assertTrue(steward["quickstart_eyebrow"].strip())
+                self.assertTrue(steward["quickstart_title"].strip())
+                self.assertTrue(steward["quickstart_note"].strip())
+                self.assertTrue(steward["quickstart_endpoint_note"].strip())
+                self.assertEqual(steward["quickstart_command"], EXPECTED_STEWARD_QUICKSTART)
                 if lang == "ja":
                     self.assertNotIn("PROJECTS", hero["eyebrow"])
-                    self.assertNotIn("telemetry", hero["map_label"].lower())
                     self.assertNotIn("承認", extra["steward_steps"][0]["title"])
                     self.assertIn("権限", extra["steward_steps"][0]["description"])
                     principle = extra["shared_principles"][2]["description"]
@@ -357,7 +374,6 @@ class InstallationDocumentationTests(unittest.TestCase):
                     self.assertNotIn("承認されない", principle)
                 elif lang == "ko":
                     self.assertNotIn("PROJECTS", hero["eyebrow"])
-                    self.assertNotIn("telemetry", hero["map_label"].lower())
                     final_description = extra["steward_steps"][-1]["description"]
                     self.assertIn("ready validator 검증을 통과하면", final_description)
                     self.assertNotIn("ready validator가 승인하면", final_description)
@@ -396,18 +412,36 @@ class InstallationDocumentationTests(unittest.TestCase):
 
                 hero = scoped_element(document, class_name="home-hero")
                 self.assertIsNotNone(hero)
-                self.assertIn("home-system-map", hero)
-                self.assertIn("home-product-track-omagents", hero)
-                self.assertIn("home-product-track-steward", hero)
-                hero_text = visible_text(hero)
-                self.assertIn("OmAgents", hero_text)
-                self.assertIn("Steward", hero_text)
-                self.assertIn(locale["available"], hero_text)
-                self.assertIn(locale["design"], hero_text)
-                self.assertNotIn('role="tabpanel"', hero)
-                self.assertNotIn("<template", hero)
+                self.assertIn("data-product-carousel", hero)
+                self.assertNotIn("home-system-map", hero)
+                self.assertIn('role="tablist"', hero)
+                self.assertIn(f'aria-label="{extra["hero"]["tablist_label"]}"', hero)
+                for product in ("omagents", "steward"):
+                    self.assertIn(f'id="product-tab-{product}" role="tab"', hero)
+                    self.assertIn(f'id="product-panel-{product}" role="tabpanel"', hero)
+                    self.assertIn(f'href="#product-panel-{product}"', hero)
+                panels = re.findall(r'<div\b[^>]*\bclass="[^"]*\bhome-product-slide(?:\s|\")[^"]*"[^>]*>', hero)
+                self.assertEqual(len(panels), 2)
+                self.assertNotIn("inert", " ".join(panels))
+                self.assertNotIn('aria-hidden="true"', " ".join(panels))
 
-                section_ids = ["projects", "capabilities", "maintenance-loop", "principles", "ecosystem", "documentation"]
+                omagents_start = hero.index('id="product-panel-omagents"')
+                steward_start = hero.index('id="product-panel-steward"')
+                omagents_panel = hero[omagents_start:steward_start]
+                steward_panel = hero[steward_start:]
+                for command in EXPECTED_QUICKSTART.splitlines():
+                    if command and not command.startswith("#"):
+                        self.assertIn(command, visible_text(omagents_panel))
+                self.assertIn(extra["omagents"]["install_link_url"], omagents_panel)
+                self.assertIn(extra["omagents"]["hosts_link_url"], omagents_panel)
+                for line in EXPECTED_STEWARD_QUICKSTART.splitlines():
+                    if line.strip() and not line.startswith("#"):
+                        self.assertIn(line.strip(), visible_text(steward_panel))
+                self.assertIn(extra["steward"]["overview_link_url"], steward_panel)
+                self.assertIn(extra["steward"]["design_link_url"], steward_panel)
+                self.assertIn(locale["runtime"], visible_text(steward_panel))
+
+                section_ids = ["projects", "principles", "ecosystem", "documentation"]
                 positions = []
                 for section_id in section_ids:
                     position = document.find(f'id="{section_id}"')
@@ -419,42 +453,34 @@ class InstallationDocumentationTests(unittest.TestCase):
 
                 omagents = scoped_element(document, element_id="omagents")
                 steward = scoped_element(document, element_id="steward")
-                maintenance = scoped_element(document, element_id="maintenance-loop")
                 self.assertIsNotNone(omagents)
                 self.assertIsNotNone(steward)
-                self.assertIsNotNone(maintenance)
-                for command in EXPECTED_QUICKSTART.splitlines():
-                    if command and not command.startswith("#"):
-                        self.assertIn(command, visible_text(omagents))
-                self.assertIn(extra["omagents"]["install_link_url"], omagents)
-                self.assertIn(extra["omagents"]["hosts_link_url"], omagents)
                 self.assertIn(extra["omagents"]["releases_link_url"], omagents)
                 self.assertIn(extra["omagents"]["repository_link_url"], omagents)
-                self.assertIn(extra["steward"]["overview_link_url"], steward)
-                self.assertIn(extra["steward"]["design_link_url"], steward)
                 self.assertIn(extra["steward"]["plan_link_url"], steward)
                 self.assertIn(extra["steward"]["runbooks_link_url"], steward)
                 self.assertIn(extra["steward"]["repository_link_url"], steward)
-                self.assertIn(locale["runtime"], visible_text(steward))
-
-                loop = re.search(r'<ol\b[^>]*\bclass="[^"]*\bhome-steward-loop\b[^"]*"[^>]*>(.*?)</ol>', maintenance, re.DOTALL)
+                loop = re.search(r'<ol\b[^>]*\bclass="[^"]*\bhome-steward-loop\b[^"]*"[^>]*>(.*?)</ol>', steward, re.DOTALL)
                 self.assertIsNotNone(loop)
-                self.assertIn(locale["workflow"], visible_text(maintenance))
+                self.assertIn(locale["workflow"], visible_text(steward))
                 steps = re.findall(r"<li\b[^>]*>(.*?)</li>", loop.group(1), re.DOTALL)
                 self.assertEqual(len(steps), 5)
                 self.assertIn(locale["human"], visible_text(steps[-1]))
+
+                documentation = scoped_element(document, element_id="documentation")
+                self.assertIsNotNone(documentation)
+                self.assertEqual(documentation.count('class="home-card home-card-doc"'), 2)
 
     def test_unified_homepage_visual_contract(self):
         scss = (ROOT / "sass/_site.scss").read_text(encoding="utf-8")
         css = (ROOT / "public/css/styles.css").read_text(encoding="utf-8")
         for selector in (
-            ".home-system-map",
-            ".home-product-track-omagents",
-            ".home-product-track-steward",
-            ".home-hero-statuses",
+            ".home-product-slide",
+            ".home-product-tab",
+            ".home-product-terminal",
+            ".home-product-facts",
             ".home-projects-grid",
             ".home-product-panel",
-            ".home-design-notice",
             ".home-steward-loop",
             ".home-steward-summary",
             ".pill-emerald",
@@ -464,7 +490,7 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertIn(selector, css)
         self.assertIn("linear-gradient", scss)
         self.assertIn("background-size: 5.6rem 5.6rem", scss)
-        self.assertIn("@media (max-width: 1279px)", scss)
+        self.assertIn("@media (max-width: 1023px)", scss)
         self.assertIn("@media (max-width: 767px)", scss)
         for document in (scss, css):
             self.assertIn("@media (prefers-reduced-motion: no-preference)", document)
@@ -475,6 +501,7 @@ class InstallationDocumentationTests(unittest.TestCase):
         self.assertIn("transform: none !important", scss)
         self.assertIn("overflow-x: auto", scss)
         self.assertIn("word-break: keep-all", scss)
+        self.assertNotIn(".home-system-map", scss)
         self.assertNotIn("home-hero-slider.js", scss)
         for lang in HOME_ROUTES:
             with self.subTest(lang=lang, assets="local only"):
@@ -541,6 +568,18 @@ class InstallationDocumentationTests(unittest.TestCase):
                     alt = unescape(match.group(1))
                     self.assertIn("OmAgents", alt)
                     self.assertIn("Steward", alt)
+
+    def test_product_carousel_javascript_contract(self):
+        path = ROOT / "static/assets/js/home-product-carousel.js"
+        self.assertTrue(path.is_file(), "missing product carousel controller")
+        script = path.read_text(encoding="utf-8")
+        for required in ("inert", "aria-selected", "ArrowLeft", "ArrowRight", "Home", "End"):
+            self.assertIn(required, script)
+        for forbidden in ("setInterval", "setTimeout", "innerHTML", "autoplay", "pushState", "replaceState"):
+            self.assertNotIn(forbidden, script)
+        self.assertIn("home-product-carousel.js", (ROOT / "templates/includes/head.html").read_text(encoding="utf-8"))
+        for lang in HOME_ROUTES:
+            self.assertIn("home-product-carousel.js", generated_home(lang))
 
         svg = (ROOT / "static/img/omagents-banner.svg").read_text(encoding="utf-8")
         self.assertIn('width="1200"', svg)

@@ -10,13 +10,12 @@ sectionid = "homepage"
 eyebrow = "OMAGENTS 项目 · 开放 Agent 基础设施"
 title = "让 Agent 走出对话框。"
 subtitle = "为 Agent 扩展能力，让仓库持续向前。"
-description = "OmAgents 为 OpenCode、Codex、DeepSeek Harness 与 Pi 扩展 skills、MCP、持久任务、研究与代码智能。Steward 是处于设计阶段的自托管维护 Agent，围绕沙箱化 Pi worker、Draft 变更与人工可控的交付而设计。"
+description = "OmAgents 为你的 Agent 宿主扩展持久 skills、MCP、后台任务、研究与代码智能。Steward 是处于设计阶段、面向显式允许仓库的维护 Agent。"
 primary_text = "安装 OmAgents"
 primary_url = "/topics/zh-cn-install/"
 secondary_text = "探索 Steward"
 secondary_url = "/topics/zh-cn-steward/"
-map_label = "系统概念图 · 非实时运行数据"
-map_caption = "两个独立项目，同一工程方向。Steward 的设计直接使用 Pi，不表示依赖任何 OmAgents 软件包。"
+tablist_label = "选择产品"
 
 [extra.projects]
 title = "两个项目，同一工程方向。"
@@ -64,6 +63,23 @@ kicker = "02 / 维护层"
 title = "让仓库持续向前。"
 description = "一个自托管、单机的维护 Agent，专为 GitHub、Gitea 与 GitLab 上显式允许的仓库而设计。沙箱化 Pi worker 负责准备变更，可信 Publisher 校验每次写入，批准与合并权始终由人掌握。"
 status_note = "运行时尚未实现。已批准的设计规格、实施计划与 runbooks 现已发布。"
+quickstart_eyebrow = "DESIGN BLUEPRINT · config/steward.yaml"
+quickstart_title = "已批准的配置模型，不是运行会话"
+quickstart_note = "此处展示的是已批准的设计配置，不是正在运行的 Steward。"
+quickstart_command = '''# config/steward.yaml · approved design
+version: 1
+
+agent:
+  runtime: pi-rpc
+  sandbox: podman
+
+repos:
+  - url: https://github.com/openstor/openstor
+    provider: github
+    mode: draft-pr
+    required_checks: [test]
+    review: true'''
+quickstart_endpoint_note = "运行时尚未实现。已批准的设计规格、实施计划与 runbooks 现已发布。"
 providers = ["GitHub", "Gitea", "GitLab"]
 workflow_summary = ["沙箱化 Pi worker", "可信 Publisher", "Draft PR/MR", "人工评审"]
 overview_link_text = "查看 Steward 概览"
@@ -218,28 +234,16 @@ title = "选择你的下一层"
 description = "从已发布的宿主集成开始，探索 Agent 能力面，或查看 Steward 已批准的设计与运行边界。"
 
 [[extra.documentation_cards]]
-title = "OmAgents 安装与宿主"
-description = "为 OpenCode、Codex、DeepSeek Harness 或 Pi 选择正确的软件包，并了解每个集成安装了什么。"
-button_text = "安装指南"
-button_url = "/topics/zh-cn-install/"
-
-[[extra.documentation_cards]]
-title = "Agent 能力与研究"
-description = "浏览 skills、MCP、并行任务、循环工程、Deep Research、LSP、Python 工具链与开发指南。"
-button_text = "按主题浏览文档"
+title = "OmAgents 文档"
+description = "安装、宿主、skills、MCP、后台任务、Deep Research、LSP、Python 工具链、安全与开发。"
+button_text = "浏览 OmAgents 文档"
 button_url = "/topics/zh-cn/"
 
 [[extra.documentation_cards]]
-title = "Steward 概览与已批准设计"
-description = "阅读运行模型与安全边界，再查看设计规格、实施计划、runbooks 与仓库的规范链接。"
+title = "Steward 文档"
+description = "概览、安全模型、已批准设计、实施计划、runbooks 与源代码仓库。"
 button_text = "探索 Steward"
 button_url = "/topics/zh-cn-steward/"
-
-[[extra.documentation_cards]]
-title = "安全与运行边界"
-description = "查看信任边界、仅限 Linux 的安全读取与变更能力，以及发布使用的离线验证门禁。"
-button_text = "安全指南"
-button_url = "/topics/zh-cn-security/"
 
 [extra.cta]
 title = "从你的工作现场开始。"
