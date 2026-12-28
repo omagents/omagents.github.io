@@ -16,6 +16,8 @@ primary_url = "/topics/install/"
 secondary_text = "Explore Steward"
 secondary_url = "/topics/steward/"
 tablist_label = "Choose product"
+pause_text = "Pause"
+play_text = "Play"
 
 [extra.projects]
 title = "Two projects. One engineering direction."
@@ -94,6 +96,36 @@ runbooks_link_text = "Runbooks"
 runbooks_link_url = "https://github.com/omagents/steward/tree/main/docs/runbooks"
 repository_link_text = "Steward on GitHub"
 repository_link_url = "https://github.com/omagents/steward"
+
+[extra.release]
+title = "Latest from the projects"
+heading = "Two flagship projects. One engineering direction."
+description = "OmAgents is available now. Steward is an approved design, not a released runtime."
+link_text = "Explore releases"
+link_url = "https://github.com/omagents/omagents/releases"
+
+[[extra.release_cards]]
+id = "omagents"
+eyebrow = "OMAGENTS · AVAILABLE"
+title = "OmAgents 0.29.0"
+description = "31 skills, MCP, durable jobs, adaptive Deep Research, and shared LSP across four native agent hosts."
+link_text = "OmAgents releases"
+link_url = "https://github.com/omagents/omagents/releases"
+
+[[extra.release_cards]]
+id = "steward"
+eyebrow = "STEWARD · DESIGN PHASE"
+title = "Approved maintenance architecture"
+description = "Sandboxed Pi RPC workers, a trusted Publisher, external platform CI, and human-controlled draft changes."
+link_text = "Read the approved design"
+link_url = "https://github.com/omagents/steward/blob/main/docs/specs/2026-12-27-steward-design.md"
+
+[[extra.release_cards]]
+eyebrow = "SHARED DIRECTION"
+title = "Native tools. Inspectable state. Human authority."
+description = "Two independent codebases grounded in deterministic guardrails and real workflows, not a second agent loop."
+link_text = "Explore both projects"
+link_url = "https://github.com/omagents"
 
 [extra.capabilities_intro]
 eyebrow = "OMAGENTS · AVAILABLE"

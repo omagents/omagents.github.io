@@ -16,6 +16,8 @@ primary_url = "/topics/tr-install/"
 secondary_text = "Steward'ı keşfet"
 secondary_url = "/topics/tr-steward/"
 tablist_label = "Ürün seçin"
+pause_text = "Duraklat"
+play_text = "Oynat"
 
 [extra.projects]
 title = "İki proje. Ortak bir mühendislik yönü."
@@ -94,6 +96,36 @@ runbooks_link_text = "Runbook'lar"
 runbooks_link_url = "https://github.com/omagents/steward/tree/main/docs/runbooks"
 repository_link_text = "Steward GitHub'da"
 repository_link_url = "https://github.com/omagents/steward"
+
+[extra.release]
+title = "Projelerden son gelişmeler"
+heading = "İki güçlü proje, ortak mühendislik yönü."
+description = "OmAgents kullanılabilir. Steward onaylanmış bir tasarımdır, yayınlanmış bir çalışma zamanı değildir."
+link_text = "Sürümleri gör"
+link_url = "https://github.com/omagents/omagents/releases"
+
+[[extra.release_cards]]
+id = "omagents"
+eyebrow = "OMAGENTS · KULLANILABİLİR"
+title = "OmAgents 0.29.0"
+description = "Dört yerel agent host'u için 31 beceri, MCP, kalıcı işler, uyarlanabilir Deep Research ve paylaşılan LSP."
+link_text = "OmAgents sürümleri"
+link_url = "https://github.com/omagents/omagents/releases"
+
+[[extra.release_cards]]
+id = "steward"
+eyebrow = "STEWARD · TASARIM AŞAMASI"
+title = "Onaylanmış bakım mimarisi"
+description = "Sandbox'lı Pi RPC worker'ları, güvenilir Publisher, harici platform CI'ı ve insan denetimli Draft değişiklikler."
+link_text = "Onaylanmış tasarımı oku"
+link_url = "https://github.com/omagents/steward/blob/main/docs/specs/2026-12-27-steward-design.md"
+
+[[extra.release_cards]]
+eyebrow = "ORTAK YÖN"
+title = "Yerel araçlar, incelenebilir durum, insan yetkisi."
+description = "Deterministik guardrail'ler ve gerçek iş akışları üzerine kurulu bağımsız iki kod tabanı; ikinci bir agent loop değil."
+link_text = "İki projeyi görüntüle"
+link_url = "https://github.com/omagents"
 
 [extra.capabilities_intro]
 eyebrow = "OMAGENTS · KULLANILABİLİR"

@@ -16,6 +16,8 @@ primary_url = "/topics/zh-cn-install/"
 secondary_text = "探索 Steward"
 secondary_url = "/topics/zh-cn-steward/"
 tablist_label = "选择产品"
+pause_text = "暂停"
+play_text = "播放"
 
 [extra.projects]
 title = "两个项目，同一工程方向。"
@@ -94,6 +96,36 @@ runbooks_link_text = "Runbooks"
 runbooks_link_url = "https://github.com/omagents/steward/tree/main/docs/runbooks"
 repository_link_text = "Steward GitHub 仓库"
 repository_link_url = "https://github.com/omagents/steward"
+
+[extra.release]
+title = "项目最新进展"
+heading = "两款拳头产品，同一工程方向。"
+description = "OmAgents 已发布可用。Steward 是已批准的设计，不是已发布的运行时。"
+link_text = "查看版本发布"
+link_url = "https://github.com/omagents/omagents/releases"
+
+[[extra.release_cards]]
+id = "omagents"
+eyebrow = "OMAGENTS · 已发布"
+title = "OmAgents 0.29.0"
+description = "面向四个原生 Agent 宿主的 31 个 skills、MCP、持久任务、自适应 Deep Research 与共享 LSP。"
+link_text = "OmAgents 版本发布"
+link_url = "https://github.com/omagents/omagents/releases"
+
+[[extra.release_cards]]
+id = "steward"
+eyebrow = "STEWARD · 设计阶段"
+title = "已批准的维护架构"
+description = "沙箱化 Pi RPC worker、可信 Publisher、外部平台 CI，以及人工控制的 Draft 变更。"
+link_text = "阅读已批准的设计"
+link_url = "https://github.com/omagents/steward/blob/main/docs/specs/2026-12-27-steward-design.md"
+
+[[extra.release_cards]]
+eyebrow = "共同方向"
+title = "原生工具、可检查状态、人工权威。"
+description = "两个独立代码库，坚持确定性护栏与真实工作流，而不是第二套 Agent Loop。"
+link_text = "查看两个项目"
+link_url = "https://github.com/omagents"
 
 [extra.capabilities_intro]
 eyebrow = "OMAGENTS · 已发布"

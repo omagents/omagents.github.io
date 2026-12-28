@@ -16,6 +16,8 @@ primary_url = "/topics/ko-install/"
 secondary_text = "Steward 살펴보기"
 secondary_url = "/topics/ko-steward/"
 tablist_label = "제품 선택"
+pause_text = "일시 중지"
+play_text = "재생"
 
 [extra.projects]
 title = "두 프로젝트, 하나의 방향."
@@ -94,6 +96,36 @@ runbooks_link_text = "Runbooks"
 runbooks_link_url = "https://github.com/omagents/steward/tree/main/docs/runbooks"
 repository_link_text = "Steward GitHub"
 repository_link_url = "https://github.com/omagents/steward"
+
+[extra.release]
+title = "프로젝트 최신 소식"
+heading = "두 주력 프로젝트, 하나의 엔지니어링 방향."
+description = "OmAgents는 사용할 수 있습니다. Steward는 승인된 설계이며 출시된 런타임이 아닙니다."
+link_text = "릴리스 보기"
+link_url = "https://github.com/omagents/omagents/releases"
+
+[[extra.release_cards]]
+id = "omagents"
+eyebrow = "OMAGENTS · 사용 가능"
+title = "OmAgents 0.29.0"
+description = "네 가지 네이티브 agent 호스트를 위한 31개 skills, MCP, 영구 작업, 적응형 Deep Research, 공유 LSP."
+link_text = "OmAgents 릴리스"
+link_url = "https://github.com/omagents/omagents/releases"
+
+[[extra.release_cards]]
+id = "steward"
+eyebrow = "STEWARD · 설계 단계"
+title = "승인된 유지보수 아키텍처"
+description = "샌드박스 Pi RPC worker, 신뢰된 Publisher, 외부 플랫폼 CI, 사람이 제어하는 Draft 변경."
+link_text = "승인된 설계 읽기"
+link_url = "https://github.com/omagents/steward/blob/main/docs/specs/2026-12-27-steward-design.md"
+
+[[extra.release_cards]]
+eyebrow = "공유 방향"
+title = "네이티브 도구, 검사 가능한 상태, 사람의 권한."
+description = "두 개의 독립 코드베이스가 결정론적 guardrail과 실제 워크플로를 공유하며, 두 번째 agent loop가 아닙니다."
+link_text = "두 프로젝트 보기"
+link_url = "https://github.com/omagents"
 
 [extra.capabilities_intro]
 eyebrow = "OMAGENTS · 사용 가능"

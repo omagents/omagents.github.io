@@ -304,8 +304,9 @@ class InstallationDocumentationTests(unittest.TestCase):
                 text = home.read_text(encoding="utf-8")
                 self.assertIn("description = ", text)
                 self.assertIn("[extra.ecosystem]", text)
-                self.assertNotIn("[extra.release]", text)
-                self.assertNotIn("[[extra.release_cards]]", text)
+                self.assertIn("[extra.release]", text)
+                self.assertEqual(text.count("[[extra.release_cards]]"), 3)
+                self.assertNotIn("home-system-map", text)
                 self.assertNotIn("[extra.why]", text)
                 self.assertNotIn("hero_slides", text)
                 self.assertNotIn("kubernetes", text)
@@ -357,6 +358,7 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertEqual(len(extra["shared_principles"]), 3)
                 self.assertEqual(len(extra["provider_cards"]), 3)
                 self.assertEqual(len(extra["documentation_cards"]), 2)
+                self.assertEqual(len(extra["release_cards"]), 3)
                 self.assertEqual(steward["providers"], ["GitHub", "Gitea", "GitLab"])
                 self.assertEqual(extra["maintenance"]["workflow_label"], locale["workflow"])
                 self.assertEqual(extra["steward_steps"][0]["title"], locale["authorize"])
@@ -422,6 +424,8 @@ class InstallationDocumentationTests(unittest.TestCase):
                     self.assertIn(f'id="product-tab-{product}" role="tab"', hero)
                     self.assertIn(f'id="product-panel-{product}" role="tabpanel"', hero)
                     self.assertIn(f'href="#product-panel-{product}"', hero)
+                self.assertIn('data-carousel-playpause', hero)
+                self.assertIn('aria-current="true"', hero)
                 panels = re.findall(r'<div\b[^>]*\bclass="[^"]*\bhome-product-slide(?:\s|\")[^"]*"[^>]*>', hero)
                 self.assertEqual(len(panels), 2)
                 self.assertNotIn("inert", " ".join(panels))
@@ -448,7 +452,7 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertIn(extra["steward"]["design_link_url"], steward_panel)
                 self.assertIn(locale["runtime"], visible_text(steward_panel))
 
-                section_ids = ["projects", "principles", "ecosystem", "documentation"]
+                section_ids = ["release", "capabilities", "why", "hosts", "documentation"]
                 positions = []
                 for section_id in section_ids:
                     position = document.find(f'id="{section_id}"')
@@ -467,6 +471,8 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertIn(extra["steward"]["plan_link_url"], steward)
                 self.assertIn(extra["steward"]["runbooks_link_url"], steward)
                 self.assertIn(extra["steward"]["repository_link_url"], steward)
+                for required_class in ("home-section-release", "home-section-capabilities", "home-section-why", "home-section-hosts", "home-section-docs", "home-cta-banner-emerald"):
+                    self.assertIn(required_class, document)
                 loop = re.search(r'<ol\b[^>]*\bclass="[^"]*\bhome-steward-loop\b[^"]*"[^>]*>(.*?)</ol>', steward, re.DOTALL)
                 self.assertIsNotNone(loop)
                 self.assertIn(locale["workflow"], visible_text(steward))
@@ -482,26 +488,29 @@ class InstallationDocumentationTests(unittest.TestCase):
         scss = (ROOT / "sass/_site.scss").read_text(encoding="utf-8")
         css = (ROOT / "public/css/styles.css").read_text(encoding="utf-8")
         for selector in (
-            ".home-product-slide",
-            ".home-product-tab",
-            ".home-product-terminal",
-            ".home-product-facts",
-            ".home-projects-grid",
-            ".home-product-panel",
-            ".home-steward-loop",
-            ".home-steward-summary",
+            ".home-hero-grid",
+            ".home-quickstart",
+            ".home-badges",
+            ".home-section-release",
+            ".home-section-capabilities",
+            ".home-section-why",
+            ".home-section-hosts",
+            ".home-cta-banner-emerald",
+            ".home-carousel-controls",
+            ".home-carousel-dot",
+            ".home-carousel-playpause",
             ".pill-emerald",
         ):
             with self.subTest(selector=selector):
                 self.assertIn(selector, scss)
                 self.assertIn(selector, css)
+        self.assertIn("grid-template-columns: 1.15fr 0.85fr", scss)
         self.assertIn("repeat(2, minmax(0, 1fr))", scss)
         self.assertIn("align-items: stretch", scss)
         self.assertIn("width: 100%", scss)
         self.assertIn("height: 100%", scss)
         self.assertNotIn("minmax(0, 7fr) minmax(0, 5fr)", scss)
         self.assertIn("linear-gradient", scss)
-        self.assertIn("background-size: 5.6rem 5.6rem", scss)
         self.assertIn("@media (max-width: 1023px)", scss)
         self.assertIn("@media (max-width: 767px)", scss)
         for document in (scss, css):
@@ -615,9 +624,9 @@ class InstallationDocumentationTests(unittest.TestCase):
         path = ROOT / "static/assets/js/home-product-carousel.js"
         self.assertTrue(path.is_file(), "missing product carousel controller")
         script = path.read_text(encoding="utf-8")
-        for required in ("inert", "aria-selected", "ArrowLeft", "ArrowRight", "Home", "End"):
+        for required in ("inert", "aria-selected", "aria-current", "ArrowLeft", "ArrowRight", "Home", "End", "setInterval", "clearInterval", "7000", "mouseenter", "mouseleave", "focusin", "focusout", "visibilitychange", "prefers-reduced-motion"):
             self.assertIn(required, script)
-        for forbidden in ("setInterval", "setTimeout", "innerHTML", "autoplay", "pushState", "replaceState"):
+        for forbidden in ("innerHTML", "pushState", "replaceState"):
             self.assertNotIn(forbidden, script)
         self.assertIn("home-product-carousel.js", (ROOT / "templates/includes/head.html").read_text(encoding="utf-8"))
         for lang in HOME_ROUTES:
