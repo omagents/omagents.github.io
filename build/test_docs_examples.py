@@ -42,11 +42,11 @@ HOME_ROUTES = {
 }
 DOCS_URLS = {"en": "/topics/", "zh": "/topics/zh-cn/", "ja": "/topics/ja/", "ko": "/topics/ko/", "tr": "/topics/tr/"}
 HOME_LOCALES = {
-    "en": {"prefix": "", "available": "Available", "design": "Design phase", "runtime": "Runtime not implemented. The approved design, implementation plan, and runbooks are available now.", "authorize": "Authorize", "workflow": "Designed workflow", "human": "Human review and merge"},
-    "zh": {"prefix": "zh-cn-", "available": "已发布", "design": "设计阶段", "runtime": "运行时尚未实现。已批准的设计规格、实施计划与 runbooks 现已发布。", "authorize": "授权", "workflow": "设计工作流", "human": "人工评审与合并"},
-    "ja": {"prefix": "ja-", "available": "利用可能", "design": "設計段階", "runtime": "ランタイムは未実装です。承認済みの設計仕様、実装計画、runbooks を公開しています。", "authorize": "認可", "workflow": "設計されたワークフロー", "human": "人間によるレビューとマージ"},
-    "ko": {"prefix": "ko-", "available": "사용 가능", "design": "설계 단계", "runtime": "런타임은 아직 구현되지 않았습니다. 승인된 설계 사양, 구현 계획, runbooks를 지금 확인할 수 있습니다.", "authorize": "권한 부여", "workflow": "설계된 워크플로", "human": "사람의 검토 및 병합"},
-    "tr": {"prefix": "tr-", "available": "Kullanılabilir", "design": "Tasarım aşaması", "runtime": "Çalışma zamanı henüz uygulanmadı. Onaylanmış tasarım belirtimi, uygulama planı ve runbook'lar şimdi kullanılabilir.", "authorize": "Yetkilendir", "workflow": "Tasarlanmış iş akışı", "human": "İnsan incelemesi ve birleştirme"},
+    "en": {"prefix": "", "available": "Available", "design": "Design phase", "runtime": "Runtime not implemented. The approved design, implementation plan, and runbooks are available now.", "authorize": "Authorize", "workflow": "Designed workflow", "human": "Human review and merge", "job_board": "Job Board state and recovery remain host-specific", "overbroad_job_board": "durable Job Board state"},
+    "zh": {"prefix": "zh-cn-", "available": "已发布", "design": "设计阶段", "runtime": "运行时尚未实现。已批准的设计规格、实施计划与 runbooks 现已发布。", "authorize": "授权", "workflow": "设计工作流", "human": "人工评审与合并", "job_board": "Job Board 状态与恢复语义按宿主区分", "overbroad_job_board": "持久 Job Board 状态"},
+    "ja": {"prefix": "ja-", "available": "利用可能", "design": "設計段階", "runtime": "ランタイムは未実装です。承認済みの設計仕様、実装計画、runbooks を公開しています。", "authorize": "認可", "workflow": "設計されたワークフロー", "human": "人間によるレビューとマージ", "job_board": "Job Board の状態と復旧の意味はホストごとに異なります", "overbroad_job_board": "永続 Job Board 状態"},
+    "ko": {"prefix": "ko-", "available": "사용 가능", "design": "설계 단계", "runtime": "런타임은 아직 구현되지 않았습니다. 승인된 설계 사양, 구현 계획, runbooks를 지금 확인할 수 있습니다.", "authorize": "권한 부여", "workflow": "설계된 워크플로", "human": "사람의 검토 및 병합", "job_board": "Job Board 상태와 복구 의미는 호스트에 따라 다릅니다", "overbroad_job_board": "영구 Job Board 상태"},
+    "tr": {"prefix": "tr-", "available": "Kullanılabilir", "design": "Tasarım aşaması", "runtime": "Çalışma zamanı henüz uygulanmadı. Onaylanmış tasarım belirtimi, uygulama planı ve runbook'lar şimdi kullanılabilir.", "authorize": "Yetkilendir", "workflow": "Tasarlanmış iş akışı", "human": "İnsan incelemesi ve birleştirme", "job_board": "Job Board durumu ve kurtarma anlamı host'a göre değişir", "overbroad_job_board": "kalıcı Job Board durumu"},
 }
 EXPECTED_QUICKSTART = """# OpenCode
 npx @omagents/omagents
@@ -334,6 +334,8 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertEqual(steward["status"], locale["design"])
                 self.assertEqual(steward["status_note"], locale["runtime"])
                 self.assertEqual(omagents["version"], "0.30.0")
+                self.assertIn(locale["job_board"], omagents["description"])
+                self.assertNotIn(locale["overbroad_job_board"], omagents["description"])
                 for product in (omagents, steward):
                     self.assertGreaterEqual(len(product["title"]), 34)
                     self.assertGreaterEqual(len(product["description"]), 200)
@@ -537,6 +539,9 @@ class InstallationDocumentationTests(unittest.TestCase):
         self.assertIn("word-break: keep-all", scss)
         self.assertNotIn(".home-system-map", scss)
         self.assertNotIn(".home-carousel-playpause", scss)
+        version_style = re.search(r"\.home-version\s*\{(.*?)\}", scss, re.DOTALL)
+        self.assertIsNotNone(version_style)
+        self.assertNotIn("font-size", version_style.group(1))
         self.assertIn(".home-product-terminal .home-quickstart-code pre", scss)
         self.assertIn("line-height: 1.4", scss)
         self.assertIn("@media (min-width: 1024px) {\n  .home-hero-inner {\n    padding-bottom: 4rem;", scss)
