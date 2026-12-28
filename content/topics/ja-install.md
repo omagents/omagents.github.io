@@ -25,6 +25,6 @@ npx @omagents/omagents-pi
 
 ## 実行要件
 
-Pythonを使用するskillsには、PATH上のPython 3.11+が必要です（[Python 環境](/topics/ja-python-environments/)を参照）。DSHにはNode.js `^24.22.3 || >=26.13.1`とDSH `>=0.3.0-rc.4 <0.3.1-0`が必要です。PiにはPi `>=1.10.0 <2`が必要です。profileごとのBoard Serviceや独立したBoardランタイムはありません。OpenCodeとDSHはプロセス内Boardを使い、Piはホストプロセス内で各parent Sessionのイベントを書き込みます。
+Pythonを使用するskillsには、PATH上のPython 3.11+が必要です（[Python 環境](/topics/ja-python-environments/)を参照）。DSHにはNode.js `^24.22.3 || >=26.13.1`とDSH `>=0.4.0-rc.1 <0.4.1-0`が必要です。PiにはPi `>=1.10.0 <2`が必要です。profileごとのBoard Serviceや独立したBoardランタイムはありません。OpenCodeとDSHはプロセス内Boardを使い、Piはホストプロセス内で各parent Sessionのイベントを書き込みます。
 
 統合サーフェスの比較は[ホストとサポートマトリクス](/topics/ja-hosts/)を、ホスト別のアップデート規則は[アップデートと設定](/topics/ja-updating/)を参照してください。

@@ -25,6 +25,6 @@ npx @omagents/omagents-pi
 
 ## 运行时要求
 
-Python 驱动的 skills 要求 PATH 中可使用 Python 3.11+（参见 [Python 环境](/topics/zh-cn-python-environments/)）。DSH 要求 Node.js `^24.22.3 || >=26.13.1` 和 DSH `>=0.3.0-rc.4 <0.3.1-0`。Pi 要求 Pi `>=1.10.0 <2`。不再有按 profile 运行的 Board Service 或独立 Board 运行时：OpenCode 和 DSH 使用进程内 Board，Pi 在宿主进程内写入各 parent Session 的事件。
+Python 驱动的 skills 要求 PATH 中可使用 Python 3.11+（参见 [Python 环境](/topics/zh-cn-python-environments/)）。DSH 要求 Node.js `^24.22.3 || >=26.13.1` 和 DSH `>=0.4.0-rc.1 <0.4.1-0`。Pi 要求 Pi `>=1.10.0 <2`。不再有按 profile 运行的 Board Service 或独立 Board 运行时：OpenCode 和 DSH 使用进程内 Board，Pi 在宿主进程内写入各 parent Session 的事件。
 
 可在 [宿主与支持矩阵](/topics/zh-cn-hosts/) 中对比各宿主的集成边界，并在 [更新与配置](/topics/zh-cn-updating/) 中查看各宿主的升级规则。

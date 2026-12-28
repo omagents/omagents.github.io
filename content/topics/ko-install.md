@@ -25,6 +25,6 @@ npx @omagents/omagents-pi
 
 ## 런타임 요구 사항
 
-Python 기반 skills를 사용하려면 PATH에서 Python 3.11+를 사용할 수 있어야 합니다([Python 환경](/topics/ko-python-environments/) 참조). DSH에는 Node.js `^24.22.3 || >=26.13.1` 및 DSH `>=0.3.0-rc.4 <0.3.1-0`이 필요합니다. Pi에는 Pi `>=1.10.0 <2`가 필요합니다. 프로필별 Board Service나 별도 Board 런타임은 없습니다. OpenCode와 DSH는 프로세스 내 Board를 사용하고 Pi는 호스트 프로세스에서 각 parent Session의 이벤트를 기록합니다.
+Python 기반 skills를 사용하려면 PATH에서 Python 3.11+를 사용할 수 있어야 합니다([Python 환경](/topics/ko-python-environments/) 참조). DSH에는 Node.js `^24.22.3 || >=26.13.1` 및 DSH `>=0.4.0-rc.1 <0.4.1-0`이 필요합니다. Pi에는 Pi `>=1.10.0 <2`가 필요합니다. 프로필별 Board Service나 별도 Board 런타임은 없습니다. OpenCode와 DSH는 프로세스 내 Board를 사용하고 Pi는 호스트 프로세스에서 각 parent Session의 이벤트를 기록합니다.
 
 통합 표면 비교는 [호스트 및 지원 매트릭스](/topics/ko-hosts/)에서, 호스트별 업그레이드 규칙은 [업데이트 및 구성](/topics/ko-updating/)에서 확인하세요.
