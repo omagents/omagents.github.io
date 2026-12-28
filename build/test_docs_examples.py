@@ -488,6 +488,11 @@ class InstallationDocumentationTests(unittest.TestCase):
             with self.subTest(selector=selector):
                 self.assertIn(selector, scss)
                 self.assertIn(selector, css)
+        self.assertIn("repeat(2, minmax(0, 1fr))", scss)
+        self.assertIn("align-items: stretch", scss)
+        self.assertIn("width: 100%", scss)
+        self.assertIn("height: 100%", scss)
+        self.assertNotIn("minmax(0, 7fr) minmax(0, 5fr)", scss)
         self.assertIn("linear-gradient", scss)
         self.assertIn("background-size: 5.6rem 5.6rem", scss)
         self.assertIn("@media (max-width: 1023px)", scss)
