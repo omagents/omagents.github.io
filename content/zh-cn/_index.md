@@ -47,6 +47,8 @@ npx @omagents/omagents-pi'''
 quickstart_endpoint_note = "Node.js ^24.22.3 || >=26.13.1（DSH）· Python 驱动的 skills 需要 PATH 中有 Python 3.11+"
 quickstart_link_text = "安装指南"
 quickstart_link_url = "/topics/zh-cn-install/"
+docs_link_text = "文档"
+docs_link_url = "/topics/zh-cn/"
 install_link_text = "安装 OmAgents"
 install_link_url = "/topics/zh-cn-install/"
 hosts_link_text = "宿主与支持矩阵"
@@ -60,6 +62,7 @@ version = "0.30.0"
 [extra.steward]
 name = "Steward"
 status = "设计阶段"
+badges = ["设计阶段", "自托管", "Podman 沙箱", "GitHub / Gitea / GitLab", "Draft PR/MR", "人工评审"]
 kicker = "02 / 维护层"
 title = "让仓库持续向前。"
 description = "一个自托管、单机的维护 Agent，专为 GitHub、Gitea 与 GitLab 上显式允许的仓库而设计。沙箱化 Pi worker 负责准备变更，可信 Publisher 校验每次写入，批准与合并权始终由人掌握。"

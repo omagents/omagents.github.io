@@ -11,10 +11,11 @@
         var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         var activeIndex = 0;
         var timer = null;
-        var interactionPaused = false;
+        var hoverPaused = false;
+        var focusPaused = false;
 
         function canRotate() {
-            return !interactionPaused && !document.hidden && !reducedMotion.matches;
+            return !hoverPaused && !focusPaused && !document.hidden && !reducedMotion.matches;
         }
 
         function stopTimer() {
@@ -53,13 +54,23 @@
             if (moveFocus) tabs[activeIndex].focus();
         }
 
-        function pauseInteraction() {
-            interactionPaused = true;
+        function pauseHover() {
+            hoverPaused = true;
             stopTimer();
         }
 
-        function resumeInteraction() {
-            interactionPaused = false;
+        function resumeHover() {
+            hoverPaused = false;
+            startTimer();
+        }
+
+        function pauseFocus() {
+            focusPaused = true;
+            stopTimer();
+        }
+
+        function resumeFocus() {
+            focusPaused = false;
             startTimer();
         }
 
@@ -80,11 +91,11 @@
             });
         });
 
-        carousel.addEventListener('mouseenter', pauseInteraction);
-        carousel.addEventListener('mouseleave', resumeInteraction);
-        carousel.addEventListener('focusin', pauseInteraction);
+        carousel.addEventListener('mouseenter', pauseHover);
+        carousel.addEventListener('mouseleave', resumeHover);
+        carousel.addEventListener('focusin', pauseFocus);
         carousel.addEventListener('focusout', function(event) {
-            if (!carousel.contains(event.relatedTarget)) resumeInteraction();
+            if (!carousel.contains(event.relatedTarget)) resumeFocus();
         });
         document.addEventListener('visibilitychange', function() {
             if (document.hidden) stopTimer();

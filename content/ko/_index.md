@@ -47,6 +47,8 @@ npx @omagents/omagents-pi'''
 quickstart_endpoint_note = "Node.js ^24.22.3 || >=26.13.1(DSH) · Python 기반 skills에는 PATH에 Python 3.11+ 필요"
 quickstart_link_text = "설치 가이드"
 quickstart_link_url = "/topics/ko-install/"
+docs_link_text = "문서"
+docs_link_url = "/topics/ko/"
 install_link_text = "OmAgents 설치"
 install_link_url = "/topics/ko-install/"
 hosts_link_text = "호스트 및 지원 매트릭스"
@@ -60,6 +62,7 @@ version = "0.30.0"
 [extra.steward]
 name = "Steward"
 status = "설계 단계"
+badges = ["설계 단계", "자체 호스팅", "Podman 샌드박스", "GitHub / Gitea / GitLab", "Draft PR/MR", "사람 검토"]
 kicker = "02 / 유지보수 플레인"
 title = "리포지토리에 지속적인 추진력을."
 description = "GitHub, Gitea, GitLab에서 명시적으로 허용된 리포지토리를 위해 설계된 자체 호스팅 단일 머신 유지보수 agent입니다. 샌드박스 Pi worker가 변경을 준비하고 신뢰된 Publisher가 모든 쓰기를 검증하며, 승인과 병합 권한은 사람이 유지합니다."

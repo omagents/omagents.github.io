@@ -1789,17 +1789,6 @@ html[data-lang="ja"] .home-hero-title {
   word-break: normal;
 }
 
-@media (max-width: 1023px) {
-  .js .home-product-slide {
-    display: none;
-    height: auto;
-  }
-
-  .js .home-product-slide.is-active {
-    display: block;
-  }
-}
-
 @media (max-width: 767px) {
   .home-hero-inner {
     padding-top: 4.8rem;

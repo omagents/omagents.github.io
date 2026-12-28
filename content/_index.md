@@ -47,6 +47,8 @@ npx @omagents/omagents-pi'''
 quickstart_endpoint_note = "Node.js ^24.22.3 || >=26.13.1 (DSH) · Python 3.11+ on PATH for Python-backed skills"
 quickstart_link_text = "Installation guide"
 quickstart_link_url = "/topics/install/"
+docs_link_text = "Documentation"
+docs_link_url = "/topics/"
 install_link_text = "Install OmAgents"
 install_link_url = "/topics/install/"
 hosts_link_text = "Hosts and support matrix"
@@ -60,6 +62,7 @@ version = "0.30.0"
 [extra.steward]
 name = "Steward"
 status = "Design phase"
+badges = ["Design phase", "Self-hosted", "Podman sandbox", "GitHub / Gitea / GitLab", "Draft PR/MR", "Human review"]
 kicker = "02 / MAINTENANCE PLANE"
 title = "Repositories that keep moving."
 description = "A self-hosted, single-machine maintenance agent designed for explicitly allowlisted repositories on GitHub, Gitea, and GitLab. Sandboxed Pi workers prepare changes; a trusted publisher validates every write; people retain approval and merge authority."

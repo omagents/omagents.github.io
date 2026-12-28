@@ -20,7 +20,7 @@ Each slide is a real `home-hero-grid`:
 - Left: eyebrow, large product name (`OmAgents` or `Steward`), product title, description, actions, and badges.
 - Right: the original rounded quickstart terminal with the same padding, border, shadow, code typography, copy button, and guide action.
 - Desktop uses the original `1.15fr / 0.85fr` grid proportions at 1280px and above. The user's equality concern is addressed by giving each product the same complete stage, not by making the terminal smaller or removing it.
-- Below the original 1280px breakpoint, the grid becomes one column and the active slide uses its natural height; the inactive enhanced slide does not contribute layout height.
+- Below the original 1280px breakpoint, the grid becomes one column. Enhanced slides share one grid row, so the larger slide reserves a stable height and automatic/manual changes never move following content. Without JavaScript, both slides remain in document flow.
 - Dots sit below the hero grid and indicate the active product. They are clickable anchors with accessible labels, not decorative images.
 
 ### OmAgents slide
@@ -50,8 +50,8 @@ Use one small controller, `static/assets/js/home-product-carousel.js`, replacing
 - Automatic alternation every 7 seconds. OmAgents is the initial slide.
 - Both copy and terminal switch atomically. Dots show `aria-selected`/`aria-current` and allow direct selection.
 - Support ArrowLeft, ArrowRight, Home, and End without moving focus during timed changes.
-- Autoplay pauses on hero hover, focus inside the hero, document hidden, and explicit Pause action. It resumes on mouseleave, focus leaving the hero, visible document, and explicit Play action.
-- A small Pause/Play control sits beside the dots and reflects actual timer state. Automatic changes never move focus.
+- Autoplay pauses on hero hover, focus inside the hero, and document hidden. Hover and focus pause states are independent; clearing one must not resume the timer while the other remains active. It resumes on mouseleave, focus leaving the hero, and visible document. Page lifecycle events stop/restart the timer safely.
+- There is no Pause/Play control. Automatic changes never move focus.
 - `prefers-reduced-motion` disables autoplay and transitions from the outset. Manual selection remains available.
 - No autoplay when JavaScript is unavailable; both slides and dot anchors remain usable in document order. Static markup does not put `tabindex="-1"` on the Steward tab/dot.
 - No timer survives page hide/unload or controller destruction. No remote content or front-matter `innerHTML` rendering.
@@ -88,9 +88,9 @@ The previous standalone abstract system map, 7/5 product grid, and manual-only p
 
 ## 7. Verification
 
-- Exact install/YAML data and all five front-matter shapes.
-- Automatic alternation, dot state, click/keyboard activation, pause on hover/focus/hidden/Pause, resume, and reduced-motion no-timer behavior.
-- No-JS content and keyboard access, both terminal copy buttons, no hidden focusable content, and no layout jump or hidden mobile whitespace.
+- Exact install/YAML data, localized badges/actions, and all five front-matter shapes.
+- Automatic alternation, dot state, click/keyboard activation, independent pause on hover/focus/hidden, resume, and reduced-motion no-timer behavior. No Pause/Play control is rendered.
+- No-JS content and keyboard access, both terminal copy buttons, no hidden focusable content, generic hero region naming, and stable mobile geometry across slide changes.
 - Original OpenStor class structure and section order; no abstract system map or 7/5 product grid.
 - Documentation index/sidebar split and the two Projects menu groups in all languages.
 - Zola, links, Python tests, Pagefind, full Chromium matrix, screenshots, and independent internal review before merge and deployment.

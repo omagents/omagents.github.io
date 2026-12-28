@@ -7,7 +7,7 @@
 {% set rel = section.extra.release %}
 <main>
 <div class="home-page">
-  <section class="home-hero" aria-labelledby="home-hero-title" data-product-carousel data-interval="7000">
+  <section class="home-hero" aria-label="{{ hero.tablist_label }}" data-product-carousel data-interval="7000">
     <div class="home-hero-backdrop" aria-hidden="true"></div>
     <div class="site-container home-hero-inner">
       <div class="home-product-slides">
@@ -20,7 +20,7 @@
             <div class="home-actions">
               <a class="btn btn-primary" href="{{ om.install_link_url }}">{{ om.install_link_text }}</a>
               <a class="btn btn-blue-outline" href="{{ om.hosts_link_url }}">{{ om.hosts_link_text }}</a>
-              <a class="btn btn-neutral" href="/topics/">{{ om.quickstart_link_text }}</a>
+              <a class="btn btn-neutral" href="{{ om.docs_link_url }}">{{ om.docs_link_text }}</a>
             </div>
             <div class="home-badges">
               <span class="badge">{{ om.status }}</span>
@@ -54,12 +54,7 @@
               <a class="btn btn-neutral" href="{{ steward.repository_link_url }}" target="_blank" rel="noopener noreferrer">{{ steward.repository_link_text }}</a>
             </div>
             <div class="home-badges">
-              <span class="badge">{{ steward.status }}</span>
-              <span class="badge">Self-hosted</span>
-              <span class="badge">Podman sandbox</span>
-              <span class="badge">GitHub / Gitea / GitLab</span>
-              <span class="badge">Draft PR/MR</span>
-              <span class="badge">Human review</span>
+              {% for badge in steward.badges %}<span class="badge {% if loop.first %}badge-steward{% endif %}">{{ badge }}</span>{% endfor %}
             </div>
           </div>
           <div class="home-quickstart home-product-terminal">

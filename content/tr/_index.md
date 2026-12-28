@@ -47,6 +47,8 @@ npx @omagents/omagents-pi'''
 quickstart_endpoint_note = "Node.js ^24.22.3 || >=26.13.1 (DSH) · Python tabanlı beceriler için PATH'te Python 3.11+"
 quickstart_link_text = "Kurulum kılavuzu"
 quickstart_link_url = "/topics/tr-install/"
+docs_link_text = "Belgeler"
+docs_link_url = "/topics/tr/"
 install_link_text = "OmAgents'ı kur"
 install_link_url = "/topics/tr-install/"
 hosts_link_text = "Host'lar ve destek matrisi"
@@ -60,6 +62,7 @@ version = "0.30.0"
 [extra.steward]
 name = "Steward"
 status = "Tasarım aşaması"
+badges = ["Tasarım aşaması", "Kendi kendine barındırılan", "Podman sandbox", "GitHub / Gitea / GitLab", "Draft PR/MR", "İnsan incelemesi"]
 kicker = "02 / BAKIM KATMANI"
 title = "Sürekli ilerleyen depolar."
 description = "GitHub, Gitea ve GitLab'de açıkça izin verilen depolar için tasarlanmış, kendi kendine barındırılan tek makineli bir bakım agent'ıdır. Sandbox'lı Pi worker'ları değişiklikleri hazırlar; güvenilir Publisher her yazmayı doğrular; onay ve birleştirme yetkisi insanlarda kalır."

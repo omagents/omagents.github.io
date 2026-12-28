@@ -21,23 +21,23 @@
 
 ## Final verification
 
-Executed after the pause-control removal:
+Executed after the independent review fixes:
 
 ```text
 /tmp/omagents-zola-0.23.6/zola build
-→ Creating 70 pages (0 orphan) and 5 sections; done in 100ms
+→ Creating 70 pages (0 orphan) and 5 sections; done in 93ms
 
 python3 build/check_links.py
 → check_links: OK
 
 python3 build/test_docs_examples.py -v
-→ Ran 13 tests in 0.478s; OK
+→ Ran 13 tests in 0.456s; OK
 
 /tmp/omagents-pagefind-1.6.0/pagefind_extended --site public
-→ Indexed 5 languages, 75 pages, 17,289 words, 10 filters
+→ Indexed 5 languages, 75 pages, 17,293 words, 10 filters
 
 python3 /tmp/openstor-auto-carousel-browser-verify.py
-→ 392 checks, 0 failed checks, 0 console/page/resource failures
+→ 413 checks, 0 failed checks, 0 console/page/resource failures
 
 git diff --check
 → no errors
@@ -53,7 +53,7 @@ git diff --check
 - All five homepages at 1440×900, 390×844, and 320×800.
 - English and Chinese additionally at 1280×800, 1024×768, and 768×1024.
 - The original `1.15fr / 0.85fr` hero ratio is verified at desktop sizes.
-- Below 1024px, the active slide uses its natural height; the inactive enhanced slide contributes no layout height.
+- Below 1024px, enhanced slides share one grid row; the larger slide reserves a stable height, and cross-slide assertions confirm that following content does not move.
 - Original release/capabilities/why/runtime/docs section order and classes are present.
 - No document overflow, ancestor-clipped H1, invisible focusable element, or covered target below 44px.
 - Chinese and Japanese titles remain unclipped, and the original terminal styling remains intact.
@@ -62,7 +62,7 @@ git diff --check
 
 - Initial OmAgents selection, automatic Steward selection after 7 seconds, and return to OmAgents after another 7 seconds.
 - Dot selection updates `aria-selected`, `aria-current`, active classes, and inert state.
-- Hover pauses timed switching; mouseleave resumes it. Focus pauses switching; focusout resumes it.
+- Hover and focus have independent pause states. Overlapping-state regressions confirm that clearing one does not resume rotation while the other remains active; mouseleave/focusout resume only when both are clear.
 - Document-hidden simulation pauses switching; visible resumes it.
 - Reduced motion never starts the timer, but dot selection works.
 - No pause/play control is rendered, including reduced-motion mode.
@@ -74,9 +74,10 @@ git diff --check
 
 - `/topics/` contains four OmAgents cards and no Steward card.
 - `/topics/steward/` excludes the OmAgents installation topic from its sidebar while retaining the current Steward overview.
-- The Projects dropdown contains exactly two group labels, OmAgents and Steward, with the required links and the design-phase status label.
+- The Projects dropdown contains exactly two group labels, OmAgents and Steward, with the required links and the design-phase status label. OmAgents Docs and the third hero action use the exact localized documentation index, not a release card or the English index.
+- Steward badges are localized in all five languages, and the hero region retains a generic product-selection accessible name on either slide.
 
 ## Not verified / remaining limits
 
 - No external social-crawler preview, dedicated NVDA/JAWS/VoiceOver session, independent native-language editorial review, Lighthouse/Web Vitals score, or search-relevance evaluation is claimed.
-- This report is written before the independent internal review. Any review findings and their resolution will be appended before deployment.
+- Independent internal review completed at `/tmp/openstor-auto-carousel-internal-review.md`. Its overlapping-pause, documentation-link, mobile-geometry, localization, region-name, and spec/plan findings were fixed with RED→GREEN regressions; the final browser matrix is 413/413.

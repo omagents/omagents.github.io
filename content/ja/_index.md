@@ -47,6 +47,8 @@ npx @omagents/omagents-pi'''
 quickstart_endpoint_note = "Node.js ^24.22.3 || >=26.13.1（DSH）· Python ベースの skills には PATH 上の Python 3.11+ が必要"
 quickstart_link_text = "インストールガイド"
 quickstart_link_url = "/topics/ja-install/"
+docs_link_text = "ドキュメント"
+docs_link_url = "/topics/ja/"
 install_link_text = "OmAgents をインストール"
 install_link_url = "/topics/ja-install/"
 hosts_link_text = "ホストとサポートマトリクス"
@@ -60,6 +62,7 @@ version = "0.30.0"
 [extra.steward]
 name = "Steward"
 status = "設計段階"
+badges = ["設計段階", "セルフホスト", "Podman サンドボックス", "GitHub / Gitea / GitLab", "Draft PR/MR", "人間によるレビュー"]
 kicker = "02 / 保守プレーン"
 title = "リポジトリを、前へ進め続ける。"
 description = "GitHub、Gitea、GitLab で明示的に許可されたリポジトリを対象に設計された、セルフホスト型のシングルマシン保守 agent です。サンドボックス化された Pi worker が変更を準備し、信頼された Publisher がすべての書き込みを検証します。承認とマージの権限は人間が保持します。"

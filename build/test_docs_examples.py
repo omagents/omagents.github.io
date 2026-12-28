@@ -40,6 +40,7 @@ HOME_ROUTES = {
     "ko": "ko/index.html",
     "tr": "tr/index.html",
 }
+DOCS_URLS = {"en": "/topics/", "zh": "/topics/zh-cn/", "ja": "/topics/ja/", "ko": "/topics/ko/", "tr": "/topics/tr/"}
 PROJECTS_LABELS = {
     "en": "Projects",
     "zh": "项目",
@@ -78,6 +79,13 @@ repos:
     mode: draft-pr
     required_checks: [test]
     review: true"""
+EXPECTED_STEWARD_BADGES = {
+    "en": ["Design phase", "Self-hosted", "Podman sandbox", "GitHub / Gitea / GitLab", "Draft PR/MR", "Human review"],
+    "zh": ["设计阶段", "自托管", "Podman 沙箱", "GitHub / Gitea / GitLab", "Draft PR/MR", "人工评审"],
+    "ja": ["設計段階", "セルフホスト", "Podman サンドボックス", "GitHub / Gitea / GitLab", "Draft PR/MR", "人間によるレビュー"],
+    "ko": ["설계 단계", "자체 호스팅", "Podman 샌드박스", "GitHub / Gitea / GitLab", "Draft PR/MR", "사람 검토"],
+    "tr": ["Tasarım aşaması", "Kendi kendine barındırılan", "Podman sandbox", "GitHub / Gitea / GitLab", "Draft PR/MR", "İnsan incelemesi"],
+}
 
 
 def load_home_data(relative_path):
@@ -337,6 +345,9 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertTrue(omagents["quickstart_eyebrow"].strip())
                 self.assertTrue(omagents["quickstart_kind"].strip())
                 self.assertTrue(steward["quickstart_status"].strip())
+                self.assertTrue(omagents["docs_link_text"].strip())
+                self.assertEqual(omagents["docs_link_url"], DOCS_URLS[lang])
+                self.assertEqual(steward["badges"], EXPECTED_STEWARD_BADGES[lang])
 
                 for product, prefixes in {
                     "omagents": ["quickstart_link", "install_link", "hosts_link", "releases_link", "repository_link"],
@@ -440,11 +451,16 @@ class InstallationDocumentationTests(unittest.TestCase):
                         self.assertIn(command, visible_text(omagents_panel))
                 self.assertIn(extra["omagents"]["install_link_url"], omagents_panel)
                 self.assertIn(extra["omagents"]["hosts_link_url"], omagents_panel)
+                self.assertIn(extra["omagents"]["docs_link_text"], omagents_panel)
+                self.assertIn(extra["omagents"]["docs_link_url"], omagents_panel)
+                self.assertIn(f'aria-label="{extra["hero"]["tablist_label"]}"', hero)
                 self.assertIn("quickstart_kind", extra["omagents"])
                 self.assertIn("quickstart_status", extra["steward"])
                 self.assertIn(f'{extra["omagents"]["quickstart_eyebrow"]} · {extra["omagents"]["quickstart_kind"]}', visible_text(omagents_panel))
                 self.assertIn(f'OMAGENTS v{extra["omagents"]["version"]}', visible_text(omagents_panel))
                 self.assertIn(extra["steward"]["quickstart_status"], visible_text(steward_panel))
+                for badge in EXPECTED_STEWARD_BADGES[lang]:
+                    self.assertIn(f'>{badge}<', steward_panel)
                 for line in EXPECTED_STEWARD_QUICKSTART.splitlines():
                     if line.strip() and not line.startswith("#"):
                         self.assertIn(line.strip(), visible_text(steward_panel))
@@ -583,7 +599,7 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertIn(f"/topics/{prefix}install/", document, "existing Guides menu must remain")
                 self.assertIn(f"/topics/{prefix}deep-research/", document, "existing Research menu must remain")
                 self.assertIn(f"/topics/{prefix}python-environments/", document, "existing Operations menu must remain")
-                self.assertIn("#omagents", content)
+                self.assertIn(f'href="{DOCS_URLS[lang]}"', content)
                 self.assertIn(f'href="/topics/{prefix}steward/"', content)
                 omagents_repo = "https://github.com/omagents/omagents"
                 steward_repo = "https://github.com/omagents/steward"
@@ -611,6 +627,7 @@ class InstallationDocumentationTests(unittest.TestCase):
                 home_prefix = "/" if lang == "en" else f"/{lang}/"
                 if lang == "zh":
                     home_prefix = "/zh-cn/"
+                docs_url = DOCS_URLS[lang]
                 self.assertIn("projects:", nav_text)
                 self.assertIn("footer_blurb:", nav_text)
                 description = load_home_data(HOME_PAGES[lang])["description"]
@@ -622,7 +639,7 @@ class InstallationDocumentationTests(unittest.TestCase):
                     document = (ROOT / "public" / route).read_text(encoding="utf-8")
                     self.assertIn("site-nav-projects", document)
                     self.assertIn(PROJECTS_LABELS[lang], document)
-                    self.assertIn(f'href="{home_prefix}#omagents"', document)
+                    self.assertIn(f'href="{docs_url}"', document)
                     self.assertIn(f'href="/topics/{prefix}steward/"', document)
                     self.assertIn(HOME_LOCALES[lang]["design"], document)
                     self.assertIn("https://github.com/omagents/omagents/releases", document)
