@@ -16,8 +16,6 @@ primary_url = "/topics/install/"
 secondary_text = "Explore Steward"
 secondary_url = "/topics/steward/"
 tablist_label = "Choose product"
-pause_text = "Pause"
-play_text = "Play"
 
 [extra.projects]
 title = "Two projects. One engineering direction."

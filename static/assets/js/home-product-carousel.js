@@ -9,25 +9,12 @@
 
         var interval = Number(carousel.getAttribute('data-interval')) || 7000;
         var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        var playPause = carousel.querySelector('[data-carousel-playpause]');
-        var playPauseText = playPause ? playPause.querySelector('[data-playpause-text]') : null;
-        var pauseLabel = playPause ? playPause.getAttribute('aria-label') : 'Pause';
-        var playLabel = playPause && playPause.getAttribute('data-play-label') ? playPause.getAttribute('data-play-label') : 'Play';
         var activeIndex = 0;
         var timer = null;
         var interactionPaused = false;
-        var userPaused = reducedMotion.matches;
 
         function canRotate() {
-            return !userPaused && !interactionPaused && !document.hidden && !reducedMotion.matches;
-        }
-
-        function updatePlayPause() {
-            if (!playPause) return;
-            var running = timer !== null;
-            playPause.setAttribute('aria-label', running ? pauseLabel : playLabel);
-            playPause.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
-            if (playPauseText) playPauseText.textContent = running ? pauseLabel : playLabel;
+            return !interactionPaused && !document.hidden && !reducedMotion.matches;
         }
 
         function stopTimer() {
@@ -35,7 +22,6 @@
                 clearInterval(timer);
                 timer = null;
             }
-            updatePlayPause();
         }
 
         function startTimer() {
@@ -44,7 +30,6 @@
                     activate(activeIndex + 1, false);
                 }, interval);
             }
-            updatePlayPause();
         }
 
         function activate(index, moveFocus) {
@@ -108,19 +93,9 @@
         document.addEventListener('pagehide', stopTimer);
         document.addEventListener('pageshow', startTimer);
         reducedMotion.addEventListener('change', function() {
-            userPaused = reducedMotion.matches;
-            if (userPaused) stopTimer();
+            if (reducedMotion.matches) stopTimer();
             else startTimer();
         });
-
-        if (playPause) {
-            playPause.setAttribute('data-play-label', playLabel);
-            playPause.addEventListener('click', function() {
-                userPaused = !userPaused;
-                if (userPaused) stopTimer();
-                else resumeInteraction();
-            });
-        }
 
         var hashIndex = panels.findIndex(function(panel) {
             return '#' + panel.id === window.location.hash;

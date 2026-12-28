@@ -1725,29 +1725,6 @@ pagefind-results .search-result-breadcrumb {
   box-shadow: 0 0 0 0.4rem rgba(52, 211, 153, 0.18);
 }
 
-.home-carousel-playpause {
-  min-width: 4.4rem;
-  min-height: 4.4rem;
-  padding: 0.6rem 1rem;
-  border: 1px solid var(--os-border);
-  border-radius: 0.6rem;
-  background: rgba(38, 38, 38, 0.65);
-  color: var(--os-text-300);
-  font-family: 'Fira Mono', Consolas, monospace;
-  font-size: 1.1rem;
-  cursor: pointer;
-
-  &:hover {
-    border-color: var(--os-blue-400);
-    color: #fff;
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--os-blue-400);
-    outline-offset: 2px;
-  }
-}
-
 .home-workflow-label {
   display: flex;
   align-items: center;

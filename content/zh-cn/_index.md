@@ -16,8 +16,6 @@ primary_url = "/topics/zh-cn-install/"
 secondary_text = "探索 Steward"
 secondary_url = "/topics/zh-cn-steward/"
 tablist_label = "选择产品"
-pause_text = "暂停"
-play_text = "播放"
 
 [extra.projects]
 title = "两个项目，同一工程方向。"

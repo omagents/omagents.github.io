@@ -16,8 +16,6 @@ primary_url = "/topics/tr-install/"
 secondary_text = "Steward'ı keşfet"
 secondary_url = "/topics/tr-steward/"
 tablist_label = "Ürün seçin"
-pause_text = "Duraklat"
-play_text = "Oynat"
 
 [extra.projects]
 title = "İki proje. Ortak bir mühendislik yönü."

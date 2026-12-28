@@ -16,8 +16,6 @@ primary_url = "/topics/ja-install/"
 secondary_text = "Steward を見る"
 secondary_url = "/topics/ja-steward/"
 tablist_label = "製品を選択"
-pause_text = "一時停止"
-play_text = "再生"
 
 [extra.projects]
 title = "2つのプロジェクト、1つの方向性。"

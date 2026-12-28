@@ -16,8 +16,6 @@ primary_url = "/topics/ko-install/"
 secondary_text = "Steward 살펴보기"
 secondary_url = "/topics/ko-steward/"
 tablist_label = "제품 선택"
-pause_text = "일시 중지"
-play_text = "재생"
 
 [extra.projects]
 title = "두 프로젝트, 하나의 방향."

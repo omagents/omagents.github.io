@@ -424,7 +424,7 @@ class InstallationDocumentationTests(unittest.TestCase):
                     self.assertIn(f'id="product-tab-{product}" role="tab"', hero)
                     self.assertIn(f'id="product-panel-{product}" role="tabpanel"', hero)
                     self.assertIn(f'href="#product-panel-{product}"', hero)
-                self.assertIn('data-carousel-playpause', hero)
+                self.assertNotIn('data-carousel-playpause', hero)
                 self.assertIn('aria-current="true"', hero)
                 panels = re.findall(r'<div\b[^>]*\bclass="[^"]*\bhome-product-slide(?:\s|\")[^"]*"[^>]*>', hero)
                 self.assertEqual(len(panels), 2)
@@ -498,7 +498,6 @@ class InstallationDocumentationTests(unittest.TestCase):
             ".home-cta-banner-emerald",
             ".home-carousel-controls",
             ".home-carousel-dot",
-            ".home-carousel-playpause",
             ".pill-emerald",
         ):
             with self.subTest(selector=selector):
@@ -523,6 +522,7 @@ class InstallationDocumentationTests(unittest.TestCase):
         self.assertIn("overflow-x: auto", scss)
         self.assertIn("word-break: keep-all", scss)
         self.assertNotIn(".home-system-map", scss)
+        self.assertNotIn(".home-carousel-playpause", scss)
         self.assertNotIn("home-hero-slider.js", scss)
         for lang in HOME_ROUTES:
             with self.subTest(lang=lang, assets="local only"):
@@ -648,6 +648,10 @@ class InstallationDocumentationTests(unittest.TestCase):
                     self.assertIn("Steward", alt)
 
     def test_product_carousel_javascript_contract(self):
+        for relative_path in HOME_PAGES.values():
+            text = (ROOT / "content" / relative_path).read_text(encoding="utf-8")
+            self.assertNotIn("pause_text", text)
+            self.assertNotIn("play_text", text)
         path = ROOT / "static/assets/js/home-product-carousel.js"
         self.assertTrue(path.is_file(), "missing product carousel controller")
         script = path.read_text(encoding="utf-8")
