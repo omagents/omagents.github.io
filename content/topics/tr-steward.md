@@ -11,7 +11,7 @@ description = "GitHub, Gitea ve GitLab için kendi kendine barındırılan çokl
 
 ## Güvenlik modeli
 
-- **Platform CI dışarıda kalır.** Steward depo CI'sını entegre etmez veya çalıştırmaz. Yalnızca `steward/` dallarını push eder, Draft değişiklik istekleri açar ve sağlayıcı API'leri üzerinden check/pipeline sonuçları ile hata günlüklerini okur.
+- **Platform CI dışarıda kalır.** Steward depo CI'sını entegre etmez veya çalıştırmaz. Yalnızca `steward/` dallarını push eder, Draft değişiklik istekleri açar ve sağlayıcı API'leri üzerinden check/pipeline sonuçları ve mevcut hata log'larını okur. MVP'de Gitea hata log'ları alınamaz; ilgili onarımlar tahmin yerine insan incelemesi için durur.
 - **Güvenilmeyen worker, güvenilir Publisher.** Pi worker'ları `--network=none` Podman sandbox'ında çalışır; SCM token'ı, daemon sırları veya gerçek model anahtarları yoktur. Daemon tarafındaki egress proxy üst kaynak kimlik bilgilerini tutar ve kısa ömürlü, role sınırlı proxy token'ları verir.
 - **Fail-closed yayın doğrulaması.** Her push, ready geçişi, review, reply ve label değişikliği güncel yetkilendirme, head, diff, sanitizasyon ve quick-action/chat-ops doğrulamasından geçer. Belirsizlik otomasyonu durdurur, tahmin etmez.
 - **Yalnızca Draft, birleştirme insanda.** Steward asla approve veya merge etmez. Retro belleği insan onayına kadar beklemede kalır; retro değişiklikleri prompts/docs önerileri ve bekleyen bellek ile sınırlıdır.

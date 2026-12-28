@@ -70,7 +70,7 @@ status_note = "MVP 런타임, CLI, 오프라인 테스트가 구현되었지만 
 quickstart_eyebrow = "구현된 CLI · OBSERVE 모드"
 quickstart_status = "pilot 미완료"
 quickstart_title = "소스 설치 및 observe-only 사전 검사"
-quickstart_note = "observe-only 구성(mode: observe, sandbox: process)을 사용하세요. db migrate는 로컬 상태만 기록하고 scan은 clone이나 provider 쓰기를 수행하지 않습니다."
+quickstart_note = "$HOME/.config/steward/config.yaml을 만들고(mode: observe, sandbox: process) 두 secret을 먼저 설정하세요. db migrate는 로컬 상태만 기록하고 scan은 clone/provider 쓰기를 수행하지 않습니다."
 quickstart_command = '''# Source install (Python 3.12+)
 git clone https://github.com/omagents/steward.git
 cd steward
@@ -79,6 +79,7 @@ python3.12 -m venv .venv
 python -m pip install -e .
 
 # Observe-only preflight
+# First create $HOME/.config/steward/config.yaml (observe + process)
 export STEWARD_CONFIG="$HOME/.config/steward/config.yaml"
 export STEWARD_GITHUB_TOKEN='<your-token>'
 export STEWARD_MODEL_API_KEY='<your-model-key>'

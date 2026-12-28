@@ -70,7 +70,7 @@ status_note = "MVP çalışma zamanı, CLI ve çevrimdışı testler uygulandı;
 quickstart_eyebrow = "UYGULANMIŞ CLI · OBSERVE MODU"
 quickstart_status = "Pilot tamamlanmadı"
 quickstart_title = "Kaynak kurulum ve observe-only ön kontrol"
-quickstart_note = "observe-only yapılandırma (mode: observe, sandbox: process) kullanın. db migrate yerel durumu yazar; scan clone veya provider yazması yapmaz."
+quickstart_note = "$HOME/.config/steward/config.yaml dosyasını oluşturun (mode: observe, sandbox: process) ve iki secret'ı ayarlayın; scan clone/provider yazması yapmaz."
 quickstart_command = '''# Source install (Python 3.12+)
 git clone https://github.com/omagents/steward.git
 cd steward
@@ -79,6 +79,7 @@ python3.12 -m venv .venv
 python -m pip install -e .
 
 # Observe-only preflight
+# First create $HOME/.config/steward/config.yaml (observe + process)
 export STEWARD_CONFIG="$HOME/.config/steward/config.yaml"
 export STEWARD_GITHUB_TOKEN='<your-token>'
 export STEWARD_MODEL_API_KEY='<your-model-key>'

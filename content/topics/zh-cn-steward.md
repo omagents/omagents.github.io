@@ -11,7 +11,7 @@ description = "面向 GitHub、Gitea 与 GitLab 的自托管多仓库维护 Agen
 
 ## 安全模型
 
-- **平台 CI 保持外部运行。** Steward 不集成也不运行仓库 CI，只推送 `steward/` 分支、创建 Draft 变更请求，并通过平台 API 读取 check/pipeline 结果和失败日志。
+- **平台 CI 保持外部运行。** Steward 不集成也不运行仓库 CI，只推送 `steward/` 分支、创建 Draft 变更请求，并通过平台 API 读取 check/pipeline 结果与可用的失败日志。Gitea 在 MVP 中不提供失败日志，因此相关修复会停止并交由人工处理，而不是猜测。
 - **不可信 worker，可信 Publisher。** Pi worker 运行在 `--network=none` 的 Podman 沙箱中，没有 SCM token、daemon secret 或真实模型 key。daemon 侧的 egress proxy 持有上游凭据，并签发短期、按角色限权的代理 token。
 - **fail-closed 发布校验。** 每次 push、ready 转换、review、reply 和 label 变更都重新执行授权、head、diff、敏感信息清理以及 quick-action/chat-ops 校验。任何不确定状态都会停止自动化，而不是猜测。
 - **仅 Draft，人工合并。** Steward 从不 approve 或 merge。Retro 记忆默认待人工批准；retro 变更仅限于 prompts/docs 提案和待批准记忆。

@@ -11,7 +11,7 @@ description = "Self-hosted multi-repository maintenance agent for GitHub, Gitea,
 
 ## Safety model
 
-- **Platform CI stays external.** Steward never integrates or runs repository CI. It only pushes `steward/` branches, opens draft change requests, and reads platform check/pipeline results and failure logs through provider APIs.
+- **Platform CI stays external.** Steward never integrates or runs repository CI. It only pushes `steward/` branches, opens draft change requests, and reads platform check/pipeline results and available failure logs through provider APIs. Gitea does not provide failure logs in the MVP, so affected repairs stop for human review instead of guessing.
 - **Untrusted worker, trusted publisher.** Pi workers run in a Podman sandbox over `--network=none` with no SCM tokens, daemon secrets, or real model keys. A daemon-side egress proxy holds upstream credentials and issues short-lived role-scoped proxy tokens.
 - **Fail-closed publication.** Every push, ready transition, review, reply, and label mutation passes fresh authorization, head, diff, sanitization, and quick-action/chat-ops validation. Uncertainty stops automation instead of guessing.
 - **Draft only, human merge.** Steward never approves or merges. Retro memory stays pending until a human approves it, and retro changes are limited to prompts/docs proposals and pending memory.

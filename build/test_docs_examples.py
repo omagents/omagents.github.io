@@ -55,6 +55,13 @@ STEWARD_STATUS = {
     "ko": {"status": "구현된 MVP · 미공개", "status_note": "MVP 런타임, CLI, 오프라인 테스트가 구현되었지만 아직 미공개이며 pilot은 완료되지 않았습니다. 프로덕션 draft-pr 쓰기에는 real-Podman, 적대적 수용 검사, openstor go/no-go 체크리스트가 필요합니다.", "quickstart_status": "pilot 미완료", "workflow": "구현된 워크플로", "legacy_design": "설계 단계", "legacy_runtime": "런타임은 아직 구현되지 않았습니다"},
     "tr": {"status": "Uygulanmış MVP · Yayımlanmamış", "status_note": "MVP çalışma zamanı, CLI ve çevrimdışı testler uygulandı; ancak yayımlanmadı ve pilot tamamlanmadı. Üretim draft-pr yazmaları için real-Podman, adversarial kabul ve openstor go/no-go listesi gerekir.", "quickstart_status": "Pilot tamamlanmadı", "workflow": "Uygulanmış iş akışı", "legacy_design": "Tasarım aşaması", "legacy_runtime": "çalışma zamanı henüz uygulanmadı"},
 }
+GITEA_LIMITS = {
+    "en": ("available failure logs", "Gitea does not provide failure logs in the MVP"),
+    "zh": ("可用的失败日志", "Gitea 在 MVP 中不提供失败日志"),
+    "ja": ("利用可能な失敗ログ", "MVP では Gitea の失敗ログを取得できない"),
+    "ko": ("사용 가능한 실패 로그", "MVP에서는 Gitea 실패 로그를 사용할 수 없"),
+    "tr": ("mevcut hata log'ları", "MVP'de Gitea hata log'ları alınamaz"),
+}
 EXPECTED_QUICKSTART = """# OpenCode
 npx @omagents/omagents
 
@@ -74,6 +81,7 @@ python3.12 -m venv .venv
 python -m pip install -e .
 
 # Observe-only preflight
+# First create $HOME/.config/steward/config.yaml (observe + process)
 export STEWARD_CONFIG="$HOME/.config/steward/config.yaml"
 export STEWARD_GITHUB_TOKEN='<your-token>'
 export STEWARD_MODEL_API_KEY='<your-model-key>'
@@ -392,8 +400,12 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertTrue(steward["quickstart_eyebrow"].strip())
                 self.assertTrue(steward["quickstart_title"].strip())
                 self.assertTrue(steward["quickstart_note"].strip())
+                self.assertIn("$HOME/.config/steward/config.yaml", steward["quickstart_note"])
+                self.assertIn("mode: observe", steward["quickstart_note"])
+                self.assertIn("sandbox: process", steward["quickstart_note"])
                 self.assertTrue(steward["quickstart_endpoint_note"].strip())
                 self.assertEqual(steward["quickstart_command"], EXPECTED_STEWARD_QUICKSTART)
+                self.assertLess(steward["quickstart_command"].index("# First create"), steward["quickstart_command"].index("steward validate-config"))
                 if lang == "ja":
                     self.assertNotIn("PROJECTS", hero["eyebrow"])
                     self.assertNotIn("承認", extra["steward_steps"][0]["title"])
@@ -664,6 +676,9 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertIn(status["status_note"].lower(), text)
                 self.assertNotIn(status["legacy_design"].lower(), text)
                 self.assertNotIn(status["legacy_runtime"], text)
+                available_logs, gitea_limit = GITEA_LIMITS[lang]
+                self.assertIn(available_logs, text)
+                self.assertIn(gitea_limit.lower(), text)
 
     def test_unified_homepage_shell_and_social_contract(self):
         nav_text = (ROOT / "_data/nav.yml").read_text(encoding="utf-8")

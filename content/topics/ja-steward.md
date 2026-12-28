@@ -11,7 +11,7 @@ description = "GitHub、Gitea、GitLab 向けのセルフホスト型マルチ�
 
 ## 安全モデル
 
-- **プラットフォーム CI は外部のまま。** Steward はリポジトリ CI を統合も実行もせず、`steward/` ブランチの push、Draft 変更リクエストの作成、プロバイダー API からの check/pipeline 結果と失敗ログの読み取りのみを行います。
+- **プラットフォーム CI は外部のまま。** Steward はリポジトリ CI を統合も実行もせず、`steward/` ブランチの push、Draft 変更リクエストの作成、プロバイダー API からの check/pipeline 結果と利用可能な失敗ログの読み取りのみを行います。MVP では Gitea の失敗ログを取得できないため、該当する修復は推測せず人間のレビューで停止します。
 - **不可信な worker、信頼できる Publisher。** Pi worker は `--network=none` の Podman サンドボックスで動作し、SCM token、daemon の秘密情報、実際のモデルキーを持ちません。daemon 側の egress proxy が上流資格情報を保持し、短期間・ロール限定のプロキシ token を発行します。
 - **fail-closed な公開検証。** push、ready 移行、review、reply、label 変更のたびに、認可、head、diff、サニタイズ、quick-action/chat-ops 検証を新たに実行します。不確実な場合は推測せず自動化を停止します。
 - **Draft のみ、マージは人間。** Steward は approve も merge も行いません。Retro メモリは人間が承認するまで保留され、retro の変更は prompts/docs 提案と保留メモリに限定されます。

@@ -70,7 +70,7 @@ status_note = "MVP 运行时、CLI 与离线测试已实现；尚未发布，也
 quickstart_eyebrow = "已实现 CLI · OBSERVE 模式"
 quickstart_status = "尚未通过 pilot"
 quickstart_title = "源码安装与 observe-only 预检"
-quickstart_note = "使用 observe-only 配置（mode: observe、sandbox: process）。db migrate 仅写本地状态；scan 不 clone，也不写入 provider。"
+quickstart_note = "先创建 $HOME/.config/steward/config.yaml（mode: observe、sandbox: process），并设置两个环境密钥。db migrate 仅写本地状态；scan 不 clone，也不写入 provider。"
 quickstart_command = '''# Source install (Python 3.12+)
 git clone https://github.com/omagents/steward.git
 cd steward
@@ -79,6 +79,7 @@ python3.12 -m venv .venv
 python -m pip install -e .
 
 # Observe-only preflight
+# First create $HOME/.config/steward/config.yaml (observe + process)
 export STEWARD_CONFIG="$HOME/.config/steward/config.yaml"
 export STEWARD_GITHUB_TOKEN='<your-token>'
 export STEWARD_MODEL_API_KEY='<your-model-key>'

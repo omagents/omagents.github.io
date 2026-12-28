@@ -11,7 +11,7 @@ description = "GitHub, Gitea, GitLab을 위한 자체 호스팅 멀티 리포지
 
 ## 안전 모델
 
-- **플랫폼 CI는 외부에 유지됩니다.** Steward는 리포지토리 CI를 통합하거나 실행하지 않습니다. `steward/` 브랜치를 push하고 Draft 변경 요청을 생성하며, 프로바이더 API를 통해 check/pipeline 결과와 실패 로그만 읽습니다.
+- **플랫폼 CI는 외부에 유지됩니다.** Steward는 리포지토리 CI를 통합하거나 실행하지 않습니다. `steward/` 브랜치를 push하고 Draft 변경 요청을 생성하며, 프로바이더 API를 통해 check/pipeline 결과와 사용 가능한 실패 로그만 읽습니다. MVP에서는 Gitea 실패 로그를 사용할 수 없으므로 관련 수정은 추측하지 않고 사람의 검토를 위해 중지됩니다.
 - **신뢰할 수 없는 worker, 신뢰할 수 있는 Publisher.** Pi worker는 `--network=none` Podman 샌드박스에서 실행되며 SCM token, daemon 비밀 정보, 실제 모델 키가 없습니다. daemon 측 egress proxy가 업스트림 자격 증명을 보유하고 단기·역할 제한 프록시 token을 발급합니다.
 - **fail-closed 게시 검증.** 모든 push, ready 전환, review, reply, label 변경은 최신 권한 부여, head, diff, 정제, quick-action/chat-ops 검증을 다시 수행합니다. 불확실한 상태에서는 추측하지 않고 자동화를 중지합니다.
 - **Draft만, 병합은 사람이.** Steward는 approve나 merge를 하지 않습니다. Retro 메모리는 사람이 승인할 때까지 보류되며, retro 변경은 prompts/docs 제안과 보류 메모리로 제한됩니다.
