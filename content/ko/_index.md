@@ -67,29 +67,32 @@ kicker = "02 / 유지보수 플레인"
 title = "샌드박스 검증과 사람의 승인 아래 저장소 유지보수를 지속적으로 진행합니다."
 description = "Steward는 GitHub, Gitea, GitLab을 위한 구현된 미공개 MVP 런타임을 갖춘 자체 호스팅 단일 머신 유지보수 agent입니다. 샌드박스 Pi worker와 신뢰된 daemon Publisher가 권한이 부여된 Issue 작업, Draft PR/MR, 신뢰된 리뷰, 제한된 네이티브 CI 대응, opt-in 의존성 업데이트 호환성 리뷰를 지원합니다. API-only observe 모드로 시작하세요. 프로덕션 draft-pr에는 real-Podman, 적대적 수용 검사, openstor go/no-go 체크리스트가 필요하며 Steward는 저장소 CI 실행, approve, merge, 기본 브랜치 직접 push를 하지 않습니다."
 status_note = "MVP 런타임, CLI, 오프라인 테스트가 구현되었지만 아직 미공개이며 pilot은 완료되지 않았습니다. 프로덕션 draft-pr 쓰기에는 real-Podman, 적대적 수용 검사, openstor go/no-go 체크리스트가 필요합니다."
-quickstart_eyebrow = "구현된 CLI · OBSERVE 모드"
+quickstart_eyebrow = "배포 이미지 · DOCKER COMPOSE"
 quickstart_status = "pilot 미완료"
-quickstart_title = "소스 설치 및 observe-only 사전 검사"
-quickstart_note = "$HOME/.config/steward/config.yaml을 만들고(mode: observe, sandbox: process) 두 secret을 먼저 설정하세요. db migrate는 로컬 상태만 기록하고 scan은 clone/provider 쓰기를 수행하지 않습니다."
-quickstart_command = '''# Source install (Python 3.12+)
-git clone https://github.com/omagents/steward.git
-cd steward
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install -e .
+quickstart_title = "docker compose로 Steward 실행"
+quickstart_note = "하나의 이미지가 daemon과 샌드박스 worker를 모두 실행합니다. steward.yaml(config/steward.example.yaml에서 시작)과 설정에서 env:NAME으로 참조되는 시크릿을 담은 .env를 준비한 뒤 doctor로 검증하세요."
+quickstart_command = '''# 1. Get the delivery image and the compose file
+docker pull ghcr.io/omagents/steward:canary
+curl -fsSL -o docker-compose.yaml \
+  https://raw.githubusercontent.com/omagents/steward/main/deploy/compose/docker-compose.yaml
+curl -fsSL -o steward.yaml \
+  https://raw.githubusercontent.com/omagents/steward/main/config/steward.example.yaml
 
-# Observe-only preflight
-# First create $HOME/.config/steward/config.yaml (observe + process)
-export STEWARD_CONFIG="$HOME/.config/steward/config.yaml"
-export STEWARD_GITHUB_TOKEN='<your-token>'
-export STEWARD_MODEL_API_KEY='<your-model-key>'
-steward validate-config
-steward db migrate
-steward doctor
-steward scan --once --kind issue'''
-quickstart_endpoint_note = "구현된 MVP · 미공개 · pilot 미완료. draft-pr에는 Linux, Podman 및 수용 게이트가 필요합니다."
-quickstart_link_text = "observe 모드 배포 가이드"
-quickstart_link_url = "https://github.com/omagents/steward/blob/main/docs/runbooks/deployment.md"
+# 2. In steward.yaml set agent.image to the image you pulled and fill in
+#    providers/repos; secrets referenced as env:NAME go into .env
+printf 'STEWARD_GITHUB_TOKEN=<your-token>
+STEWARD_MODEL_API_KEY=<your-model-key>
+' > .env
+
+# 3. Migrate once, then start (compose has no init step; the Helm chart does)
+docker compose -f docker-compose.yaml run --rm steward steward db migrate --config /etc/steward/steward.yaml
+docker compose -f docker-compose.yaml up -d
+
+# 4. Verify
+docker compose -f docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml'''
+quickstart_endpoint_note = "구현된 MVP · 미출시 · 파일럿 전. daemon 컨테이너는 중첩 rootless Podman을 위해 특권으로 실행되며, worker는 네트워크 격리를 유지합니다. Helm chart는 튜토리얼을 참조."
+quickstart_link_text = "Steward 설치 튜토리얼"
+quickstart_link_url = "/topics/ko-steward/"
 providers = ["GitHub", "Gitea", "GitLab"]
 workflow_summary = ["샌드박스 Pi worker", "신뢰된 Publisher", "Draft PR/MR", "사람 검토"]
 overview_link_text = "Steward 개요 읽기"

@@ -67,29 +67,32 @@ kicker = "02 / BAKIM KATMANI"
 title = "Sandbox ve insan onayıyla depoları sürekli ileri taşıyın."
 description = "Steward, GitHub, Gitea ve GitLab için uygulanmış, yayımlanmamış bir MVP'ye sahip, kendi kendine barındırılan tek makineli bakım agent'ıdır. Sandbox'lı Pi worker'ları ve güvenilir Publisher; Issue çalışmaları, Draft PR/MR, incelemeler, sınırlı CI yanıtları ve opt-in bağımlılık incelemeleri sunar. observe moduyla başlayın; üretim draft-pr için real-Podman, adversarial kabul ve openstor pilot gerekir. Depo CI'sı, approve, merge veya varsayılan dala doğrudan push yapmaz."
 status_note = "MVP çalışma zamanı, CLI ve çevrimdışı testler uygulandı; ancak yayımlanmadı ve pilot tamamlanmadı. Üretim draft-pr yazmaları için real-Podman, adversarial kabul ve openstor go/no-go listesi gerekir."
-quickstart_eyebrow = "UYGULANMIŞ CLI · OBSERVE MODU"
+quickstart_eyebrow = "TESLİM İMAJI · DOCKER COMPOSE"
 quickstart_status = "Pilot tamamlanmadı"
-quickstart_title = "Kaynak kurulum ve observe-only ön kontrol"
-quickstart_note = "$HOME/.config/steward/config.yaml dosyasını oluşturun (mode: observe, sandbox: process) ve iki secret'ı ayarlayın; scan clone/provider yazması yapmaz."
-quickstart_command = '''# Source install (Python 3.12+)
-git clone https://github.com/omagents/steward.git
-cd steward
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install -e .
+quickstart_title = "Steward'ı docker compose ile çalıştırın"
+quickstart_note = "Tek bir imaj daemon'u ve korumalı alan (sandbox) worker'larını çalıştırır. steward.yaml hazırlayın (config/steward.example.yaml ile başlayın) ve yapılandırmada env:NAME olarak başvurulan gizli değerleri içeren bir .env dosyası ekleyin, ardından doctor ile doğrulayın."
+quickstart_command = '''# 1. Get the delivery image and the compose file
+docker pull ghcr.io/omagents/steward:canary
+curl -fsSL -o docker-compose.yaml \
+  https://raw.githubusercontent.com/omagents/steward/main/deploy/compose/docker-compose.yaml
+curl -fsSL -o steward.yaml \
+  https://raw.githubusercontent.com/omagents/steward/main/config/steward.example.yaml
 
-# Observe-only preflight
-# First create $HOME/.config/steward/config.yaml (observe + process)
-export STEWARD_CONFIG="$HOME/.config/steward/config.yaml"
-export STEWARD_GITHUB_TOKEN='<your-token>'
-export STEWARD_MODEL_API_KEY='<your-model-key>'
-steward validate-config
-steward db migrate
-steward doctor
-steward scan --once --kind issue'''
-quickstart_endpoint_note = "Uygulanmış MVP · Yayımlanmamış · Pilot tamamlanmadı. draft-pr için Linux, Podman ve kabul kapıları gerekir."
-quickstart_link_text = "observe modu dağıtım kılavuzu"
-quickstart_link_url = "https://github.com/omagents/steward/blob/main/docs/runbooks/deployment.md"
+# 2. In steward.yaml set agent.image to the image you pulled and fill in
+#    providers/repos; secrets referenced as env:NAME go into .env
+printf 'STEWARD_GITHUB_TOKEN=<your-token>
+STEWARD_MODEL_API_KEY=<your-model-key>
+' > .env
+
+# 3. Migrate once, then start (compose has no init step; the Helm chart does)
+docker compose -f docker-compose.yaml run --rm steward steward db migrate --config /etc/steward/steward.yaml
+docker compose -f docker-compose.yaml up -d
+
+# 4. Verify
+docker compose -f docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml'''
+quickstart_endpoint_note = "Uygulanan MVP · yayınlanmadı · pilot öncesi. Daemon konteyneri iç içe rootless Podman için ayrıcalıklı çalışır; worker'lar ağ yalıtımında kalır. Helm chart için öğreticiye bakın."
+quickstart_link_text = "Steward kurulum öğreticisi"
+quickstart_link_url = "/topics/tr-steward/"
 providers = ["GitHub", "Gitea", "GitLab"]
 workflow_summary = ["Sandbox'lı Pi worker'ları", "Güvenilir Publisher", "Draft PR/MR", "İnsan incelemesi"]
 overview_link_text = "Steward genel bakışını oku"

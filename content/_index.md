@@ -67,29 +67,32 @@ kicker = "02 / MAINTENANCE PLANE"
 title = "Sandboxed maintenance with human approval and merge control."
 description = "Steward is a self-hosted, single-machine maintenance agent with an implemented, unreleased MVP for GitHub, Gitea, and GitLab. Sandboxed Pi workers and a trusted Publisher support issue work, Draft PR/MRs, reviews, bounded CI responses, and opt-in dependency reviews. Start in observe mode; production draft-pr requires real-Podman, adversarial acceptance, and the openstor pilot, with no repository CI, approval, merge, or default-branch push."
 status_note = "Implemented MVP runtime, CLI, and offline tests; unreleased and pre-pilot. Production draft-pr writes still require real-Podman, adversarial acceptance, and the openstor go/no-go checklist."
-quickstart_eyebrow = "IMPLEMENTED CLI · OBSERVE MODE"
+quickstart_eyebrow = "DELIVERY IMAGE · DOCKER COMPOSE"
 quickstart_status = "Pre-pilot"
-quickstart_title = "Source install and observe-only preflight"
-quickstart_note = "Create $HOME/.config/steward/config.yaml (mode: observe, sandbox: process) and set both secrets first. db migrate writes local state; scan performs no clone or provider write."
-quickstart_command = '''# Source install (Python 3.12+)
-git clone https://github.com/omagents/steward.git
-cd steward
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install -e .
+quickstart_title = "Run Steward with docker compose"
+quickstart_note = "One image runs the daemon and its sandboxed workers. Provide steward.yaml (start from config/steward.example.yaml) and a .env holding the secrets it references as env:NAME, then verify with doctor."
+quickstart_command = '''# 1. Get the delivery image and the compose file
+docker pull ghcr.io/omagents/steward:canary
+curl -fsSL -o docker-compose.yaml \
+  https://raw.githubusercontent.com/omagents/steward/main/deploy/compose/docker-compose.yaml
+curl -fsSL -o steward.yaml \
+  https://raw.githubusercontent.com/omagents/steward/main/config/steward.example.yaml
 
-# Observe-only preflight
-# First create $HOME/.config/steward/config.yaml (observe + process)
-export STEWARD_CONFIG="$HOME/.config/steward/config.yaml"
-export STEWARD_GITHUB_TOKEN='<your-token>'
-export STEWARD_MODEL_API_KEY='<your-model-key>'
-steward validate-config
-steward db migrate
-steward doctor
-steward scan --once --kind issue'''
-quickstart_endpoint_note = "Implemented MVP · unreleased · pre-pilot. draft-pr requires Linux, Podman, and acceptance gates."
-quickstart_link_text = "Observe-mode deployment"
-quickstart_link_url = "https://github.com/omagents/steward/blob/main/docs/runbooks/deployment.md"
+# 2. In steward.yaml set agent.image to the image you pulled and fill in
+#    providers/repos; secrets referenced as env:NAME go into .env
+printf 'STEWARD_GITHUB_TOKEN=<your-token>
+STEWARD_MODEL_API_KEY=<your-model-key>
+' > .env
+
+# 3. Migrate once, then start (compose has no init step; the Helm chart does)
+docker compose -f docker-compose.yaml run --rm steward steward db migrate --config /etc/steward/steward.yaml
+docker compose -f docker-compose.yaml up -d
+
+# 4. Verify
+docker compose -f docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml'''
+quickstart_endpoint_note = "Implemented MVP · unreleased · pre-pilot. The daemon container runs privileged for nested rootless Podman; workers stay network-isolated. Helm chart: see the tutorial."
+quickstart_link_text = "Steward installation tutorial"
+quickstart_link_url = "/topics/steward/"
 providers = ["GitHub", "Gitea", "GitLab"]
 workflow_summary = ["Sandboxed Pi workers", "Trusted Publisher", "Draft PR/MR", "Human review"]
 overview_link_text = "Read Steward overview"

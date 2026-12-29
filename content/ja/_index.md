@@ -67,29 +67,32 @@ kicker = "02 / 保守プレーン"
 title = "サンドボックス化された変更と人間の承認で、リポジトリの保守を前へ進める。"
 description = "Steward は、GitHub、Gitea、GitLab 向けの実装済み・未公開 MVP を持つ、セルフホスト型の保守 agent です。Pi worker と信頼された Publisher が、Issue 作業、Draft PR/MR、レビュー、CI 応答、依存関係レビューを処理します。observe モードから開始し、本番 draft-pr には real-Podman、敵対的受入れ検査、openstor pilot が必要です。リポジトリ CI、approve、merge、default branch への直接 push は行いません。"
 status_note = "MVP ランタイム、CLI、オフライン tests は実装済みですが、未公開かつ pilot 未完了です。本番 draft-pr 書き込みには real-Podman、敵対的受入れ検査、openstor go/no-go チェックリストが必要です。"
-quickstart_eyebrow = "実装済み CLI · OBSERVE モード"
+quickstart_eyebrow = "配布イメージ · DOCKER COMPOSE"
 quickstart_status = "pilot 未完了"
-quickstart_title = "ソースインストールと observe-only プレフライト"
-quickstart_note = "$HOME/.config/steward/config.yaml を先に作成（mode: observe、sandbox: process）し、2つの secret を設定。scan は clone/provider への書き込みなし。"
-quickstart_command = '''# Source install (Python 3.12+)
-git clone https://github.com/omagents/steward.git
-cd steward
-python3.12 -m venv .venv
-. .venv/bin/activate
-python -m pip install -e .
+quickstart_title = "docker compose で Steward を実行"
+quickstart_note = "1 つのイメージが daemon とそのサンドボックス worker の両方を実行します。steward.yaml（config/steward.example.yaml から始めます）と、設定内で env:NAME として参照されるシークレットを格納した .env を用意し、doctor で検証します。"
+quickstart_command = '''# 1. Get the delivery image and the compose file
+docker pull ghcr.io/omagents/steward:canary
+curl -fsSL -o docker-compose.yaml \
+  https://raw.githubusercontent.com/omagents/steward/main/deploy/compose/docker-compose.yaml
+curl -fsSL -o steward.yaml \
+  https://raw.githubusercontent.com/omagents/steward/main/config/steward.example.yaml
 
-# Observe-only preflight
-# First create $HOME/.config/steward/config.yaml (observe + process)
-export STEWARD_CONFIG="$HOME/.config/steward/config.yaml"
-export STEWARD_GITHUB_TOKEN='<your-token>'
-export STEWARD_MODEL_API_KEY='<your-model-key>'
-steward validate-config
-steward db migrate
-steward doctor
-steward scan --once --kind issue'''
-quickstart_endpoint_note = "実装済み MVP · 未公開 · pilot 未完了。draft-pr には Linux、Podman、受入れゲートが必要です。"
-quickstart_link_text = "observe モードのデプロイガイド"
-quickstart_link_url = "https://github.com/omagents/steward/blob/main/docs/runbooks/deployment.md"
+# 2. In steward.yaml set agent.image to the image you pulled and fill in
+#    providers/repos; secrets referenced as env:NAME go into .env
+printf 'STEWARD_GITHUB_TOKEN=<your-token>
+STEWARD_MODEL_API_KEY=<your-model-key>
+' > .env
+
+# 3. Migrate once, then start (compose has no init step; the Helm chart does)
+docker compose -f docker-compose.yaml run --rm steward steward db migrate --config /etc/steward/steward.yaml
+docker compose -f docker-compose.yaml up -d
+
+# 4. Verify
+docker compose -f docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml'''
+quickstart_endpoint_note = "実装済み MVP · 未リリース · パイロット前。daemon コンテナはネストされた rootless Podman のために特権で動作します。worker はネットワーク分離を保ちます。Helm chart はチュートリアルを参照。"
+quickstart_link_text = "Steward インストールガイド"
+quickstart_link_url = "/topics/ja-steward/"
 providers = ["GitHub", "Gitea", "GitLab"]
 workflow_summary = ["サンドボックス化 Pi worker", "信頼された Publisher", "Draft PR/MR", "人間によるレビュー"]
 overview_link_text = "Steward の概要を読む"
