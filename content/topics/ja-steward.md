@@ -37,6 +37,34 @@ Steward は**単一のコンテナイメージ** `ghcr.io/omagents/steward` と�
 
 `ghcr.io/omagents/steward`: `:canary` は `main` を追跡し、push のたびに公開されます（まだリリースは公開されていません）。リリース（git tag `v*`）では `:<version>` と `:latest`、および chart `ghcr.io/omagents/charts/steward:<version>` が公開され、chart がビルドされるのはリリース時のみです。本番環境では `agent.image`（worker イメージ。daemon と同じアーティファクト）を digest で固定します: `ghcr.io/omagents/steward@sha256:...`。daemon にも同じイメージを使います（chart の `image.tag`、compose の `image:`）。
 
+### ワンラインインストーラー
+
+[`deploy/install.sh`](https://github.com/omagents/steward/blob/main/deploy/install.sh) は、デフォルトで `observe` モードの Steward を起動します。このモードはプロバイダーから読み取るだけで、リポジトリに書き込むことはありません。`steward.yaml` と `docker-compose.yaml` をレンダリングし、secret を表示せずに `0600` モードで `.env` を書き込み、設定を検証してイメージを pull し、`steward db migrate` を実行し、`up -d` で daemon を起動し、`steward doctor` を実行します。再実行も安全です。
+
+```bash
+STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
+```
+
+すべては環境変数から渡します。対話入力はなく、secret も表示されません。書き込みを許可するには、必須変数に加えて `STEWARD_MODE=draft-pr STEWARD_REQUIRED_CHECKS=<check names>`（パスする必要があるプラットフォーム CI のチェック名）を指定して再実行し、pilot go/no-go チェックリストを完了してください。以下の Helm と docker compose は引き続き手動の方法です。
+
+| 変数 | 必須 | デフォルト | 用途 |
+| --- | --- | --- | --- |
+| `STEWARD_REPO_URL` | はい | — | 1 つ以上のリポジトリ URL（スペース区切り）。それぞれが `repos[]` のエントリになります |
+| `STEWARD_REPO_TOKEN` | はい | — | プロバイダー API token。`.env` に書き込まれ、`env:STEWARD_REPO_TOKEN` として参照されます |
+| `STEWARD_MODEL_API_KEY` | はい | — | モデルアップストリームのキー。`.env` に書き込まれ、`env:STEWARD_MODEL_API_KEY` として参照されます |
+| `STEWARD_REQUIRED_CHECKS` | `draft-pr` の場合は必須 | — | パスする必要があるプラットフォーム CI のチェック名（スペース区切り） |
+| `STEWARD_MODE` | いいえ | `observe` | `observe` または `draft-pr` |
+| `STEWARD_PROVIDER` | いいえ | `github` | `github`、`gitea`、`gitlab` |
+| `STEWARD_PROVIDER_URL` | いいえ | プロバイダータイプのパブリックインスタンス（例: `https://github.com`） | プロバイダーのベース URL。Gitea のデフォルトはプレースホルダー `https://gitea.example.com` のため、明示的に設定してください |
+| `STEWARD_IMAGE` | いいえ | `ghcr.io/omagents/steward:canary` | daemon とその worker の両方で使われる配布イメージ |
+| `STEWARD_INSTALL_DIR` | いいえ | `./steward` | `steward.yaml`、`docker-compose.yaml`、`.env` が置かれるディレクトリ |
+| `STEWARD_NO_START` | いいえ | 未設定 | `1` でファイルをレンダリングして終了し、docker コマンドは一切実行しません |
+| `STEWARD_MODEL_UPSTREAM_URL` | いいえ | `https://api.openai.com` | `egress_proxy.model_upstream_url` |
+| `STEWARD_API_PROTOCOL` | いいえ | `openai-responses` | `agent.api_protocol` |
+| `STEWARD_MODEL` | いいえ | `gpt-5.4` | `agent.model` |
+| `STEWARD_AGENT_PROVIDER` | いいえ | `openai` | `agent.provider` |
+| `STEWARD_LOG_LEVEL` | いいえ | `info` | `server.log_level` |
+
 ### Helm でインストール
 
 chart はリリース時にのみ OCI アーティファクトとして公開されます（`ghcr.io/omagents/charts/steward:<version>`）。daemon の設定、設定が参照する secret、永続ボリュームを指定した `values.yaml` でインストールします。

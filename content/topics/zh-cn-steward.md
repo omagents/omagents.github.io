@@ -37,6 +37,34 @@ Steward 以**单一容器镜像** `ghcr.io/omagents/steward` 交付，同时承�
 
 `ghcr.io/omagents/steward`：`:canary` 跟踪 `main`，每次推送都会发布（目前尚未发布任何版本）；发布（git tag `v*`）会发布 `:<version>` 和 `:latest`，以及 chart `ghcr.io/omagents/charts/steward:<version>`，chart 仅在发布时构建。生产环境请把 `agent.image`（worker 镜像，与 daemon 是同一制品）按 digest 固定：`ghcr.io/omagents/steward@sha256:...`。daemon 使用同一镜像（chart 中的 `image.tag`，compose 中的 `image:`）。
 
+### 一行安装器
+
+[`deploy/install.sh`](https://github.com/omagents/steward/blob/main/deploy/install.sh) 默认以 `observe` 模式启动 Steward，该模式只从 provider 读取，绝不写入仓库。它会渲染 `steward.yaml` 和 `docker-compose.yaml`，以 `0600` 权限写入 `.env` 且不回显 secret，校验配置，拉取镜像，运行 `steward db migrate`，用 `up -d` 启动 daemon，运行 `steward doctor`，并且可以安全地重复执行。
+
+```bash
+STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
+```
+
+一切都来自环境变量；不会有任何交互提示，也不会打印任何 secret。要允许写入，请在必填变量之外再加上 `STEWARD_MODE=draft-pr STEWARD_REQUIRED_CHECKS=<check names>`（必须通过的平台上 CI 检查名）重新运行，并通过 pilot go/no-go 清单。下方的 Helm 与 docker compose 仍是手动路径。
+
+| 变量 | 必填 | 默认值 | 用途 |
+| --- | --- | --- | --- |
+| `STEWARD_REPO_URL` | 是 | — | 一个或多个仓库 URL，以空格分隔；每一项都会成为一个 `repos[]` 条目 |
+| `STEWARD_REPO_TOKEN` | 是 | — | provider API token；写入 `.env` 并以 `env:STEWARD_REPO_TOKEN` 引用 |
+| `STEWARD_MODEL_API_KEY` | 是 | — | 模型上游 key；写入 `.env` 并以 `env:STEWARD_MODEL_API_KEY` 引用 |
+| `STEWARD_REQUIRED_CHECKS` | `draft-pr` 时必填 | — | 以空格分隔、必须通过的平台上 CI 检查名 |
+| `STEWARD_MODE` | 否 | `observe` | `observe` 或 `draft-pr` |
+| `STEWARD_PROVIDER` | 否 | `github` | `github`、`gitea` 或 `gitlab` |
+| `STEWARD_PROVIDER_URL` | 否 | 该 provider 类型的公共实例（例如 `https://github.com`） | provider 基础 URL；Gitea 的默认值只是占位符 `https://gitea.example.com`，因此必须显式设置 |
+| `STEWARD_IMAGE` | 否 | `ghcr.io/omagents/steward:canary` | daemon 与其 worker 共用的交付镜像 |
+| `STEWARD_INSTALL_DIR` | 否 | `./steward` | 接收 `steward.yaml`、`docker-compose.yaml` 和 `.env` 的目录 |
+| `STEWARD_NO_START` | 否 | 未设置 | `1` 表示只渲染文件并退出，不运行任何 docker 命令 |
+| `STEWARD_MODEL_UPSTREAM_URL` | 否 | `https://api.openai.com` | `egress_proxy.model_upstream_url` |
+| `STEWARD_API_PROTOCOL` | 否 | `openai-responses` | `agent.api_protocol` |
+| `STEWARD_MODEL` | 否 | `gpt-5.4` | `agent.model` |
+| `STEWARD_AGENT_PROVIDER` | 否 | `openai` | `agent.provider` |
+| `STEWARD_LOG_LEVEL` | 否 | `info` | `server.log_level` |
+
 ### 使用 Helm
 
 chart 仅在发布时以 OCI artifact 形式发布（`ghcr.io/omagents/charts/steward:<version>`）。用一份提供 daemon 配置、配置所引用的 secret 以及持久卷的 `values.yaml` 安装：

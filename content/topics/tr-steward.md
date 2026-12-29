@@ -37,6 +37,34 @@ Steward, güvenilir daemon (Python 3.12 + steward + rootless Podman + Git, uid 1
 
 `ghcr.io/omagents/steward`: `:canary` `main` dalını izler ve her push'ta yayımlanır (henüz yayımlanmış bir sürüm yoktur). Bir sürüm (git etiketi `v*`) `:<version>` ve `:latest` imajlarını ve `ghcr.io/omagents/charts/steward:<version>` chart'ını yayımlar; chart yalnızca sürümde oluşturulur. Üretimde `agent.image` (worker imajı; daemon ile aynı artefakt) digest ile sabitlenir: `ghcr.io/omagents/steward@sha256:...`. Daemon da aynı imajı kullanır (chart'ta `image.tag`, compose'ta `image:`).
 
+### Tek satır kurulum
+
+[`deploy/install.sh`](https://github.com/omagents/steward/blob/main/deploy/install.sh), Steward'ı varsayılan olarak `observe` modunda başlatır; bu mod yalnızca sağlayıcıdan okur ve depoya asla yazmaz. `steward.yaml` ve `docker-compose.yaml` dosyalarını işler, secret'ları yazdırmadan `.env` dosyasını `0600` modunda yazar, yapılandırmayı doğrular, imajı çeker, `steward db migrate` çalıştırır, daemon'u `up -d` ile başlatır, `steward doctor` çalıştırır ve yeniden çalıştırmak güvenlidir.
+
+```bash
+STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
+```
+
+Her şey ortam değişkenlerinden gelir; hiçbir şey sorulmaz ve hiçbir secret yazdırılmaz. Yazmaları etkinleştirmek için gerekli değişkenlere ek olarak `STEWARD_MODE=draft-pr STEWARD_REQUIRED_CHECKS=<check names>` (geçmesi gereken platform CI kontrol adları) ile yeniden çalıştırın ve pilot go/no-go listesini tamamlayın. Aşağıdaki Helm ve docker compose seçenekleri manuel yollar olarak kalır.
+
+| Değişken | Gerekli | Varsayılan | Amaç |
+| --- | --- | --- | --- |
+| `STEWARD_REPO_URL` | evet | — | Bir veya daha fazla depo URL'si (boşlukla ayrılmış); her biri bir `repos[]` girdisi olur |
+| `STEWARD_REPO_TOKEN` | evet | — | Sağlayıcı API token'ı; `.env` dosyasına yazılır ve `env:STEWARD_REPO_TOKEN` olarak başvurulur |
+| `STEWARD_MODEL_API_KEY` | evet | — | Model upstream anahtarı; `.env` dosyasına yazılır ve `env:STEWARD_MODEL_API_KEY` olarak başvurulur |
+| `STEWARD_REQUIRED_CHECKS` | `draft-pr` ile gerekli | — | Geçmesi gereken, boşlukla ayrılmış platform CI kontrol adları |
+| `STEWARD_MODE` | hayır | `observe` | `observe` veya `draft-pr` |
+| `STEWARD_PROVIDER` | hayır | `github` | `github`, `gitea` veya `gitlab` |
+| `STEWARD_PROVIDER_URL` | hayır | sağlayıcı türünün genel örneği (ör. `https://github.com`) | Sağlayıcı temel URL'si; Gitea için varsayılan yalnızca `https://gitea.example.com` yer tutucusudur, bu yüzden açıkça ayarlayın |
+| `STEWARD_IMAGE` | hayır | `ghcr.io/omagents/steward:canary` | Hem daemon hem worker'ları için kullanılan dağıtım imajı |
+| `STEWARD_INSTALL_DIR` | hayır | `./steward` | `steward.yaml`, `docker-compose.yaml` ve `.env` dosyalarının oluşturulduğu dizin |
+| `STEWARD_NO_START` | hayır | ayarlı değil | `1` dosyaları işler ve hiçbir docker komutu çalıştırmadan çıkar |
+| `STEWARD_MODEL_UPSTREAM_URL` | hayır | `https://api.openai.com` | `egress_proxy.model_upstream_url` |
+| `STEWARD_API_PROTOCOL` | hayır | `openai-responses` | `agent.api_protocol` |
+| `STEWARD_MODEL` | hayır | `gpt-5.4` | `agent.model` |
+| `STEWARD_AGENT_PROVIDER` | hayır | `openai` | `agent.provider` |
+| `STEWARD_LOG_LEVEL` | hayır | `info` | `server.log_level` |
+
 ### Helm ile kurulum
 
 Chart yalnızca sürümde bir OCI artefaktı olarak yayımlanır (`ghcr.io/omagents/charts/steward:<version>`). Daemon yapılandırmasını, yapılandırmanın başvurduğu secret'ları ve kalıcı birimi sağlayan bir `values.yaml` ile kurun:

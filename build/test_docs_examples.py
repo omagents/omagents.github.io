@@ -73,25 +73,10 @@ dsh plugin --profile web add @omagents/omagents-dsh
 
 # Pi
 npx @omagents/omagents-pi"""
-EXPECTED_STEWARD_QUICKSTART = r"""# 1. Get the delivery image and the compose file
-docker pull ghcr.io/omagents/steward:canary
-curl -fsSL -o docker-compose.yaml \
-  https://raw.githubusercontent.com/omagents/steward/main/deploy/compose/docker-compose.yaml
-curl -fsSL -o steward.yaml \
-  https://raw.githubusercontent.com/omagents/steward/main/config/steward.example.yaml
-
-# 2. In steward.yaml set agent.image to the image you pulled and fill in
-#    providers/repos; secrets referenced as env:NAME go into .env
-printf 'STEWARD_GITHUB_TOKEN=<your-token>
-STEWARD_MODEL_API_KEY=<your-model-key>
-' > .env
-
-# 3. Migrate once, then start (compose has no init step; the Helm chart does)
-docker compose -f docker-compose.yaml run --rm steward steward db migrate --config /etc/steward/steward.yaml
-docker compose -f docker-compose.yaml up -d
-
-# 4. Verify
-docker compose -f docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml"""
+EXPECTED_STEWARD_QUICKSTART = r"""# Required env prefix: STEWARD_REPO_URL (one or more, space-separated), STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
+STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... \
+  curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
+# then: docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml"""
 EXPECTED_STEWARD_BADGES = {
     "en": ["Implemented MVP · unreleased", "Self-hosted", "Podman sandbox", "GitHub / Gitea / GitLab", "Draft PR/MR", "Human review"],
     "zh": ["已实现 MVP · 未发布", "自托管", "Podman 沙箱", "GitHub / Gitea / GitLab", "Draft PR/MR", "人工评审"],
@@ -403,14 +388,15 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertTrue(steward["quickstart_eyebrow"].strip())
                 self.assertTrue(steward["quickstart_title"].strip())
                 self.assertTrue(steward["quickstart_note"].strip())
-                # docker compose quickstart contract (single delivery image)
-                self.assertIn("steward.yaml", steward["quickstart_note"])
-                self.assertIn(".env", steward["quickstart_note"])
-                self.assertIn("env:NAME", steward["quickstart_note"])
+                # one-line installer quickstart contract (docker compose; observe by default, env vars only)
+                self.assertIn("STEWARD_REPO_TOKEN", steward["quickstart_note"])
+                self.assertIn("observe", steward["quickstart_note"])
                 self.assertTrue(steward["quickstart_endpoint_note"].strip())
                 self.assertEqual(steward["quickstart_command"], EXPECTED_STEWARD_QUICKSTART)
-                self.assertLess(steward["quickstart_command"].index("steward db migrate"), steward["quickstart_command"].index("up -d"))
-                self.assertLess(steward["quickstart_command"].index("up -d"), steward["quickstart_command"].index("steward doctor"))
+                quickstart_lines = steward["quickstart_command"].splitlines()
+                installer_line = next(i for i, line in enumerate(quickstart_lines) if "install.sh | bash" in line)
+                doctor_comment = next(i for i, line in enumerate(quickstart_lines) if line.startswith("# then:") and "steward doctor" in line)
+                self.assertLess(installer_line, doctor_comment)
                 if lang == "ja":
                     self.assertNotIn("PROJECTS", hero["eyebrow"])
                     self.assertNotIn("承認", extra["steward_steps"][0]["title"])

@@ -37,6 +37,34 @@ Steward is distributed as **one container image**, `ghcr.io/omagents/steward`, t
 
 `ghcr.io/omagents/steward`: `:canary` tracks `main` and is published on every push (no release has been published yet); a release (git tag `v*`) publishes `:<version>` and `:latest` together with the chart `ghcr.io/omagents/charts/steward:<version>`, and the chart is built only on release. In production, pin `agent.image` — the worker image, the same artifact as the daemon — by digest: `ghcr.io/omagents/steward@sha256:...`. The same image is used for the daemon (`image.tag` in the chart, `image:` in compose).
 
+### One-line installer
+
+[`deploy/install.sh`](https://github.com/omagents/steward/blob/main/deploy/install.sh) starts Steward in `observe` mode by default, which only reads from the provider and never writes to a repository. It renders `steward.yaml` and `docker-compose.yaml`, writes `.env` with mode `0600` without echoing secrets, validates the configuration, pulls the image, runs `steward db migrate`, starts the daemon with `up -d`, runs `steward doctor`, and is safe to re-run.
+
+```bash
+STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
+```
+
+Everything comes from environment variables; nothing is prompted and no secret is printed. To allow writes, re-run with `STEWARD_MODE=draft-pr STEWARD_REQUIRED_CHECKS=<check names>` (the platform CI check names that must pass) in addition to the required variables, after the pilot go/no-go checklist. Helm and docker compose remain the manual paths below.
+
+| Variable | Required | Default | Purpose |
+| --- | --- | --- | --- |
+| `STEWARD_REPO_URL` | yes | — | One or more repository URLs, space-separated; each becomes a `repos[]` entry |
+| `STEWARD_REPO_TOKEN` | yes | — | Provider API token; written to `.env` and referenced as `env:STEWARD_REPO_TOKEN` |
+| `STEWARD_MODEL_API_KEY` | yes | — | Model upstream key; written to `.env` and referenced as `env:STEWARD_MODEL_API_KEY` |
+| `STEWARD_REQUIRED_CHECKS` | with `draft-pr` | — | Space-separated platform CI check names that must pass |
+| `STEWARD_MODE` | no | `observe` | `observe` or `draft-pr` |
+| `STEWARD_PROVIDER` | no | `github` | `github`, `gitea`, or `gitlab` |
+| `STEWARD_PROVIDER_URL` | no | public instance of the provider type (e.g. `https://github.com`) | Provider base URL; for Gitea the default is only the placeholder `https://gitea.example.com`, so set it explicitly |
+| `STEWARD_IMAGE` | no | `ghcr.io/omagents/steward:canary` | Delivery image used for both the daemon and its workers |
+| `STEWARD_INSTALL_DIR` | no | `./steward` | Directory that receives `steward.yaml`, `docker-compose.yaml`, and `.env` |
+| `STEWARD_NO_START` | no | unset | `1` renders the files and exits without running any docker command |
+| `STEWARD_MODEL_UPSTREAM_URL` | no | `https://api.openai.com` | `egress_proxy.model_upstream_url` |
+| `STEWARD_API_PROTOCOL` | no | `openai-responses` | `agent.api_protocol` |
+| `STEWARD_MODEL` | no | `gpt-5.4` | `agent.model` |
+| `STEWARD_AGENT_PROVIDER` | no | `openai` | `agent.provider` |
+| `STEWARD_LOG_LEVEL` | no | `info` | `server.log_level` |
+
 ### With Helm
 
 The chart is published as an OCI artifact only on release (`ghcr.io/omagents/charts/steward:<version>`). Install it with a `values.yaml` that provides the daemon configuration, the secrets it references, and the persistent volume:

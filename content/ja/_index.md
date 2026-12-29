@@ -67,30 +67,15 @@ kicker = "02 / 保守プレーン"
 title = "サンドボックス化された変更と人間の承認で、リポジトリの保守を前へ進める。"
 description = "Steward は、GitHub、Gitea、GitLab 向けの実装済み・未公開 MVP を持つ、セルフホスト型の保守 agent です。Pi worker と信頼された Publisher が、Issue 作業、Draft PR/MR、レビュー、CI 応答、依存関係レビューを処理します。observe モードから開始し、本番 draft-pr には real-Podman、敵対的受入れ検査、openstor pilot が必要です。リポジトリ CI、approve、merge、default branch への直接 push は行いません。"
 status_note = "MVP ランタイム、CLI、オフライン tests は実装済みですが、未公開かつ pilot 未完了です。本番 draft-pr 書き込みには real-Podman、敵対的受入れ検査、openstor go/no-go チェックリストが必要です。"
-quickstart_eyebrow = "配布イメージ · DOCKER COMPOSE"
+quickstart_eyebrow = "ワンラインインストーラー · DOCKER COMPOSE"
 quickstart_status = "pilot 未完了"
-quickstart_title = "docker compose で Steward を実行"
-quickstart_note = "1 つのイメージが daemon とそのサンドボックス worker の両方を実行します。steward.yaml（config/steward.example.yaml から始めます）と、設定内で env:NAME として参照されるシークレットを格納した .env を用意し、doctor で検証します。"
-quickstart_command = '''# 1. Get the delivery image and the compose file
-docker pull ghcr.io/omagents/steward:canary
-curl -fsSL -o docker-compose.yaml \
-  https://raw.githubusercontent.com/omagents/steward/main/deploy/compose/docker-compose.yaml
-curl -fsSL -o steward.yaml \
-  https://raw.githubusercontent.com/omagents/steward/main/config/steward.example.yaml
-
-# 2. In steward.yaml set agent.image to the image you pulled and fill in
-#    providers/repos; secrets referenced as env:NAME go into .env
-printf 'STEWARD_GITHUB_TOKEN=<your-token>
-STEWARD_MODEL_API_KEY=<your-model-key>
-' > .env
-
-# 3. Migrate once, then start (compose has no init step; the Helm chart does)
-docker compose -f docker-compose.yaml run --rm steward steward db migrate --config /etc/steward/steward.yaml
-docker compose -f docker-compose.yaml up -d
-
-# 4. Verify
-docker compose -f docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml'''
-quickstart_endpoint_note = "実装済み MVP · 未リリース · パイロット前。daemon コンテナはネストされた rootless Podman のために特権で動作します。worker はネットワーク分離を保ちます。Helm chart はチュートリアルを参照。"
+quickstart_title = "ワンラインインストーラーで Steward を実行"
+quickstart_note = "STEWARD_REPO_URL、STEWARD_REPO_TOKEN、STEWARD_MODEL_API_KEY を設定します。インストーラは設定を生成し、.env を書き込み（モード 0600、シークレットは表示しません）、検証、マイグレーション、docker compose での起動、doctor の実行までを行います。既定は observe モードで、リポジトリには書き込みません。draft-pr には STEWARD_MODE=draft-pr と STEWARD_REQUIRED_CHECKS が必要です。"
+quickstart_command = '''# Required env prefix: STEWARD_REPO_URL (one or more, space-separated), STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
+STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... \
+  curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
+# then: docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml'''
+quickstart_endpoint_note = "実装済み MVP · 未リリース · パイロット前。デフォルトは observe モード（リポジトリへの書き込みなし）。draft-pr にはさらに STEWARD_MODE=draft-pr と STEWARD_REQUIRED_CHECKS が必要です。daemon コンテナはネストされた rootless Podman のために特権で動作します。worker はネットワーク分離を保ちます。Helm chart はチュートリアルを参照。"
 quickstart_link_text = "Steward インストールガイド"
 quickstart_link_url = "/topics/ja-steward/"
 providers = ["GitHub", "Gitea", "GitLab"]

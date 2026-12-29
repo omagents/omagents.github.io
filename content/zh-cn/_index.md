@@ -67,30 +67,15 @@ kicker = "02 / 维护层"
 title = "让仓库持续向前，并让每一次变更都始终经过沙箱验证、可信发布与人工审批。"
 description = "Steward 是自托管、单机的维护 Agent，已为 GitHub、Gitea 与 GitLab 实现未发布的 MVP 运行时。沙箱化 Pi worker 与可信 daemon Publisher 支持授权 Issue 工作、Draft PR/MR、可信评审、有界原生 CI 响应和可选依赖更新兼容性评审。请从仅调用 API 的 observe 模式开始；生产 draft-pr 写入仍需 real-Podman、对抗性验收与 openstor go/no-go 清单，Steward 不运行仓库 CI，也不 approve、merge 或直接推送默认分支。"
 status_note = "MVP 运行时、CLI 与离线测试已实现；尚未发布，也尚未通过 pilot。生产 draft-pr 写入仍需 real-Podman、对抗性验收与 openstor go/no-go 清单。"
-quickstart_eyebrow = "交付镜像 · DOCKER COMPOSE"
+quickstart_eyebrow = "一行安装器 · DOCKER COMPOSE"
 quickstart_status = "尚未通过 pilot"
-quickstart_title = "用 docker compose 运行 Steward"
-quickstart_note = "同一个镜像同时运行 daemon 与其沙箱 worker。准备 steward.yaml（可从 config/steward.example.yaml 起步）和 .env（存放配置中以 env:NAME 引用的密钥），然后用 doctor 验证。"
-quickstart_command = '''# 1. Get the delivery image and the compose file
-docker pull ghcr.io/omagents/steward:canary
-curl -fsSL -o docker-compose.yaml \
-  https://raw.githubusercontent.com/omagents/steward/main/deploy/compose/docker-compose.yaml
-curl -fsSL -o steward.yaml \
-  https://raw.githubusercontent.com/omagents/steward/main/config/steward.example.yaml
-
-# 2. In steward.yaml set agent.image to the image you pulled and fill in
-#    providers/repos; secrets referenced as env:NAME go into .env
-printf 'STEWARD_GITHUB_TOKEN=<your-token>
-STEWARD_MODEL_API_KEY=<your-model-key>
-' > .env
-
-# 3. Migrate once, then start (compose has no init step; the Helm chart does)
-docker compose -f docker-compose.yaml run --rm steward steward db migrate --config /etc/steward/steward.yaml
-docker compose -f docker-compose.yaml up -d
-
-# 4. Verify
-docker compose -f docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml'''
-quickstart_endpoint_note = "已实现 MVP · 未发布 · 尚未通过 pilot。daemon 容器以特权运行以支持嵌套 rootless Podman；worker 保持网络隔离。Helm chart 见教程。"
+quickstart_title = "用一行安装器运行 Steward"
+quickstart_note = "设置 STEWARD_REPO_URL、STEWARD_REPO_TOKEN 与 STEWARD_MODEL_API_KEY；安装器会渲染配置、写入 .env（权限 0600，不打印密钥）、校验、迁移、以 docker compose 启动并运行 doctor。默认 observe 模式，不向任何仓库写入；draft-pr 需额外设置 STEWARD_MODE=draft-pr 与 STEWARD_REQUIRED_CHECKS。"
+quickstart_command = '''# Required env prefix: STEWARD_REPO_URL (one or more, space-separated), STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
+STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... \
+  curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
+# then: docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml'''
+quickstart_endpoint_note = "已实现 MVP · 未发布 · 尚未通过 pilot。默认 observe 模式（不写入仓库）；draft-pr 还需要 STEWARD_MODE=draft-pr 和 STEWARD_REQUIRED_CHECKS。daemon 容器以特权运行以支持嵌套 rootless Podman；worker 保持网络隔离。Helm chart 见教程。"
 quickstart_link_text = "Steward 安装教程"
 quickstart_link_url = "/topics/zh-cn-steward/"
 providers = ["GitHub", "Gitea", "GitLab"]
