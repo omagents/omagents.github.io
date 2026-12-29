@@ -62,20 +62,20 @@ version = "0.31.0"
 [extra.steward]
 name = "Steward"
 status = "Uygulanmış MVP · Yayımlanmamış"
-badges = ["Uygulanmış MVP · Yayımlanmamış", "Kendi kendine barındırılan", "Podman sandbox", "GitHub / Gitea / GitLab", "Draft PR/MR", "İnsan incelemesi"]
+badges = ["Uygulanmış MVP · Yayımlanmamış", "Podman sandbox", "İnsan incelemesi"]
 kicker = "02 / BAKIM KATMANI"
 title = "Sandbox ve insan onayıyla depoları sürekli ileri taşıyın."
-description = "Steward, GitHub, Gitea ve GitLab için uygulanmış, yayımlanmamış bir MVP'ye sahip, kendi kendine barındırılan tek makineli bakım agent'ıdır. Sandbox'lı Pi worker'ları ve güvenilir Publisher; Issue çalışmaları, Draft PR/MR, incelemeler, sınırlı CI yanıtları ve opt-in bağımlılık incelemeleri sunar. observe moduyla başlayın; üretim draft-pr için real-Podman, adversarial kabul ve openstor pilot gerekir. Depo CI'sı, approve, merge veya varsayılan dala doğrudan push yapmaz."
+description = "Steward, GitHub, Gitea ve GitLab için uygulanmış, yayımlanmamış bir MVP'ye sahip, kendi kendine barındırılan bakım agent'ıdır. Sandbox'lı Pi worker'ları ve güvenilir Publisher; Issue, Draft PR/MR ve incelemeler sunar, onay ve birleştirme insanlarda kalır. observe ile başlayın; üretim draft-pr için Podman ve openstor pilot gerekir. Depo CI'sı veya varsayılan dala push yapmaz."
 status_note = "MVP çalışma zamanı, CLI ve çevrimdışı testler uygulandı; ancak yayımlanmadı ve pilot tamamlanmadı. Üretim draft-pr yazmaları için real-Podman, adversarial kabul ve openstor go/no-go listesi gerekir."
 quickstart_eyebrow = "TEK SATIR KURULUM · DOCKER COMPOSE"
 quickstart_status = "Pilot tamamlanmadı"
 quickstart_title = "Steward'ı tek satır kurulum ile çalıştırın"
-quickstart_note = "STEWARD_REPO_URL, STEWARD_REPO_TOKEN ve STEWARD_MODEL_API_KEY değerlerini ayarlayın. Yükleyici yapılandırmayı oluşturur, .env dosyasını yazar (mod 0600, gizli değerler yazdırılmaz), doğrular, veritabanını geçirir, docker compose ile başlatır ve doctor çalıştırır. Varsayılan observe modudur ve depoya yazmaz; draft-pr için STEWARD_MODE=draft-pr ve STEWARD_REQUIRED_CHECKS gerekir."
-quickstart_command = '''# Required env prefix: STEWARD_REPO_URL (one or more, space-separated), STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
+quickstart_note = "STEWARD_REPO_URL, STEWARD_REPO_TOKEN ve STEWARD_MODEL_API_KEY değerlerini ayarlayın. Yükleyici .env (0600) yazar, doğrular, geçirir, başlatır ve doctor çalıştırır. Varsayılan observe; draft-pr için STEWARD_MODE=draft-pr ve STEWARD_REQUIRED_CHECKS gerekir."
+quickstart_command = '''# Required: STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
 STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... \
   curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
 # then: docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml'''
-quickstart_endpoint_note = "Uygulanan MVP · yayınlanmadı · pilot öncesi. Varsayılan observe modu (depoya yazma yok); draft-pr için ek olarak STEWARD_MODE=draft-pr ve STEWARD_REQUIRED_CHECKS gerekir. Daemon konteyneri iç içe rootless Podman için ayrıcalıklı çalışır; worker'lar ağ yalıtımında kalır. Helm chart için öğreticiye bakın."
+quickstart_endpoint_note = "Uygulanmış MVP · Yayımlanmamış · Pilot tamamlanmadı. Varsayılan observe; draft-pr için STEWARD_MODE ve STEWARD_REQUIRED_CHECKS gerekir. Daemon, nested rootless Podman için privileged çalışır; worker'lar ağ yalıtımındadır."
 quickstart_link_text = "Steward kurulum öğreticisi"
 quickstart_link_url = "/topics/tr-steward/"
 providers = ["GitHub", "Gitea", "GitLab"]

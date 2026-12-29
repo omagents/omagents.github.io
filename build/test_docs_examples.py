@@ -73,16 +73,16 @@ dsh plugin --profile web add @omagents/omagents-dsh
 
 # Pi
 npx @omagents/omagents-pi"""
-EXPECTED_STEWARD_QUICKSTART = r"""# Required env prefix: STEWARD_REPO_URL (one or more, space-separated), STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
+EXPECTED_STEWARD_QUICKSTART = r"""# Required: STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
 STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... \
   curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
 # then: docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml"""
 EXPECTED_STEWARD_BADGES = {
-    "en": ["Implemented MVP · unreleased", "Self-hosted", "Podman sandbox", "GitHub / Gitea / GitLab", "Draft PR/MR", "Human review"],
-    "zh": ["已实现 MVP · 未发布", "自托管", "Podman 沙箱", "GitHub / Gitea / GitLab", "Draft PR/MR", "人工评审"],
-    "ja": ["実装済み MVP · 未公開", "セルフホスト", "Podman サンドボックス", "GitHub / Gitea / GitLab", "Draft PR/MR", "人間によるレビュー"],
-    "ko": ["구현된 MVP · 미공개", "자체 호스팅", "Podman 샌드박스", "GitHub / Gitea / GitLab", "Draft PR/MR", "사람 검토"],
-    "tr": ["Uygulanmış MVP · Yayımlanmamış", "Kendi kendine barındırılan", "Podman sandbox", "GitHub / Gitea / GitLab", "Draft PR/MR", "İnsan incelemesi"],
+    "en": ["Implemented MVP · unreleased", "Podman sandbox", "Human review"],
+    "zh": ["已实现 MVP · 未发布", "Podman 沙箱", "人工评审"],
+    "ja": ["実装済み MVP · 未公開", "Podman サンドボックス", "人間によるレビュー"],
+    "ko": ["구현된 MVP · 미공개", "Podman 샌드박스", "사람 검토"],
+    "tr": ["Uygulanmış MVP · Yayımlanmamış", "Podman sandbox", "İnsan incelemesi"],
 }
 
 
@@ -349,6 +349,9 @@ class InstallationDocumentationTests(unittest.TestCase):
                     self.assertGreaterEqual(len(product["title"]), 34)
                     self.assertGreaterEqual(len(product["description"]), 200)
                     self.assertGreaterEqual(len(re.findall(r"[.!?。！？]", product["description"])), 3)
+                self.assertLessEqual(len(steward["description"]), 380)
+                self.assertLessEqual(len(steward["quickstart_note"]), 300)
+                self.assertLessEqual(len(steward["quickstart_endpoint_note"]), 260)
                 self.assertEqual(omagents["quickstart_command"], EXPECTED_QUICKSTART)
                 self.assertTrue(omagents["quickstart_eyebrow"].strip())
                 self.assertTrue(omagents["quickstart_kind"].strip())

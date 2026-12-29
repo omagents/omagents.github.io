@@ -62,16 +62,16 @@ version = "0.31.0"
 [extra.steward]
 name = "Steward"
 status = "구현된 MVP · 미공개"
-badges = ["구현된 MVP · 미공개", "자체 호스팅", "Podman 샌드박스", "GitHub / Gitea / GitLab", "Draft PR/MR", "사람 검토"]
+badges = ["구현된 MVP · 미공개", "Podman 샌드박스", "사람 검토"]
 kicker = "02 / 유지보수 플레인"
 title = "샌드박스 검증과 사람의 승인 아래 저장소 유지보수를 지속적으로 진행합니다."
-description = "Steward는 GitHub, Gitea, GitLab을 위한 구현된 미공개 MVP 런타임을 갖춘 자체 호스팅 단일 머신 유지보수 agent입니다. 샌드박스 Pi worker와 신뢰된 daemon Publisher가 권한이 부여된 Issue 작업, Draft PR/MR, 신뢰된 리뷰, 제한된 네이티브 CI 대응, opt-in 의존성 업데이트 호환성 리뷰를 지원합니다. API-only observe 모드로 시작하세요. 프로덕션 draft-pr에는 real-Podman, 적대적 수용 검사, openstor go/no-go 체크리스트가 필요하며 Steward는 저장소 CI 실행, approve, merge, 기본 브랜치 직접 push를 하지 않습니다."
+description = "Steward는 GitHub, Gitea, GitLab을 위한 구현된 미공개 MVP를 갖춘 자체 호스팅 유지보수 agent입니다. Pi worker와 신뢰된 Publisher가 Issue 작업, Draft PR/MR, 리뷰를 지원하며 승인과 병합은 사람이 담당합니다. observe 모드로 시작하며, 프로덕션 draft-pr에는 real-Podman과 openstor pilot이 필요합니다. 저장소 CI나 기본 브랜치 직접 push는 수행하지 않습니다."
 status_note = "MVP 런타임, CLI, 오프라인 테스트가 구현되었지만 아직 미공개이며 pilot은 완료되지 않았습니다. 프로덕션 draft-pr 쓰기에는 real-Podman, 적대적 수용 검사, openstor go/no-go 체크리스트가 필요합니다."
 quickstart_eyebrow = "원라인 설치 스크립트 · DOCKER COMPOSE"
 quickstart_status = "pilot 미완료"
 quickstart_title = "원라인 설치 스크립트로 Steward 실행"
-quickstart_note = "STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY를 설정합니다. 설치 스크립트는 설정을 렌더링하고 .env를 작성하며(모드 0600, 시크릿은 출력하지 않음) 검증, 마이그레이션, docker compose 시작, doctor 실행을 수행합니다. 기본은 observe 모드로 저장소에 쓰지 않습니다. draft-pr에는 STEWARD_MODE=draft-pr와 STEWARD_REQUIRED_CHECKS가 필요합니다."
-quickstart_command = '''# Required env prefix: STEWARD_REPO_URL (one or more, space-separated), STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
+quickstart_note = "STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY를 설정하세요. 설치 스크립트는 .env(0600) 작성, 검증, 마이그레이션, 시작, doctor 실행을 수행합니다. 기본은 observe이며 draft-pr에는 STEWARD_MODE=draft-pr와 STEWARD_REQUIRED_CHECKS가 필요합니다."
+quickstart_command = '''# Required: STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
 STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... \
   curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
 # then: docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml'''
