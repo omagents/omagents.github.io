@@ -70,11 +70,13 @@ status_note = "MVP ランタイム、CLI、オフライン tests は実装済み
 quickstart_eyebrow = "ワンラインインストーラー · DOCKER COMPOSE"
 quickstart_status = "pilot 未完了"
 quickstart_title = "ワンラインインストーラーで Steward を実行"
-quickstart_note = "STEWARD_REPO_URL、STEWARD_REPO_TOKEN、STEWARD_MODEL_API_KEY を設定します。インストーラは .env（0600、シークレットは表示しません）を書き込み、検証、マイグレーション、起動、doctor を実行します。observe はリポジトリに書き込みません。draft-pr には STEWARD_MODE=draft-pr と STEWARD_REQUIRED_CHECKS が必要です。"
+quickstart_note = "STEWARD_REPO_URL、STEWARD_REPO_TOKEN、STEWARD_MODEL_API_KEY を設定。インストーラは .env（0600、シークレットは表示しません）を生成し、検証・起動・doctor を実行。observe はリポジトリに書き込みません。draft-pr には STEWARD_MODE=draft-pr と STEWARD_REQUIRED_CHECKS が必要です。生成された設定を確認。"
 quickstart_command = '''# Required: STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
 STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... \
   curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
-# then: docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml'''
+# then: docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml
+docker compose -f ./steward/docker-compose.yaml ps
+docker compose -f ./steward/docker-compose.yaml logs --tail 50 steward'''
 quickstart_endpoint_note = "実装済み MVP · 未リリース · パイロット前。デフォルトは observe モード（リポジトリへの書き込みなし）。draft-pr にはさらに STEWARD_MODE=draft-pr と STEWARD_REQUIRED_CHECKS が必要です。daemon コンテナはネストされた rootless Podman のために特権で動作します。worker はネットワーク分離を保ちます。Helm chart はチュートリアルを参照。"
 quickstart_link_text = "Steward インストールガイド"
 quickstart_link_url = "/topics/ja-steward/"

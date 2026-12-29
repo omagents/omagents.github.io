@@ -76,6 +76,13 @@ INSTALLER_SAFETY = {
     "ko": ("시크릿은 출력하지 않음", "저장소에 쓰지 않"),
     "tr": ("gizli değerler yazdırılmaz", "depoya yazmaz"),
 }
+PREFLIGHT_REVIEW = {
+    "en": "Review the generated configuration",
+    "zh": "检查生成的配置",
+    "ja": "生成された設定を確認",
+    "ko": "생성된 구성을 확인",
+    "tr": "oluşturulan yapılandırmayı incele",
+}
 EXPECTED_QUICKSTART = """# OpenCode
 npx @omagents/omagents
 
@@ -90,7 +97,9 @@ npx @omagents/omagents-pi"""
 EXPECTED_STEWARD_QUICKSTART = r"""# Required: STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
 STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... \
   curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
-# then: docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml"""
+# then: docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml
+docker compose -f ./steward/docker-compose.yaml ps
+docker compose -f ./steward/docker-compose.yaml logs --tail 50 steward"""
 EXPECTED_STEWARD_BADGES = {
     "en": ["Implemented MVP · unreleased", "Podman sandbox", "Human review"],
     "zh": ["已实现 MVP · 未发布", "Podman 沙箱", "人工评审"],
@@ -369,7 +378,8 @@ class InstallationDocumentationTests(unittest.TestCase):
                 for required in INSTALLER_SAFETY[lang]:
                     self.assertIn(required, steward["quickstart_note"])
                 self.assertIn("STEWARD_MODE=draft-pr", steward["quickstart_endpoint_note"])
-                self.assertLessEqual(len(steward["quickstart_note"]), 300)
+                self.assertIn(PREFLIGHT_REVIEW[lang], steward["quickstart_note"])
+                self.assertLessEqual(len(steward["quickstart_note"]), 360)
                 self.assertLessEqual(len(steward["quickstart_endpoint_note"]), 260)
                 self.assertEqual(omagents["quickstart_command"], EXPECTED_QUICKSTART)
                 self.assertTrue(omagents["quickstart_eyebrow"].strip())
@@ -580,11 +590,16 @@ class InstallationDocumentationTests(unittest.TestCase):
         self.assertIn("word-break: keep-all", scss)
         self.assertNotIn(".home-system-map", scss)
         self.assertNotIn(".home-carousel-playpause", scss)
+        terminal_style = re.search(r"\.home-product-terminal\s*\{(.*?)\n\}", scss, re.DOTALL)
+        self.assertIsNotNone(terminal_style)
+        self.assertIn("height: auto", terminal_style.group(1))
+        self.assertIn("padding: 1.8rem", terminal_style.group(1))
+        self.assertNotIn("height: 100%", terminal_style.group(1))
         version_style = re.search(r"\.home-version\s*\{(.*?)\}", scss, re.DOTALL)
         self.assertIsNotNone(version_style)
         self.assertNotIn("font-size", version_style.group(1))
         self.assertIn(".home-product-terminal .home-quickstart-code pre", scss)
-        self.assertIn("line-height: 1.4", scss)
+        self.assertIn("line-height: 1.5", scss)
         self.assertIn("@media (min-width: 1024px) {\n  .home-hero-inner {\n    padding-bottom: 4rem;", scss)
         self.assertIn(".home-section-release {\n  background: var(--os-bg);\n\n  @media (min-width: 1024px) {\n    padding-top: 6.4rem;", scss)
         controls = re.search(r"\.home-carousel-controls\s*\{(.*?)\n\}", scss, re.DOTALL)

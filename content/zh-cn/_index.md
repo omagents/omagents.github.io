@@ -70,11 +70,13 @@ status_note = "MVP 运行时、CLI 与离线测试已实现；尚未发布，也
 quickstart_eyebrow = "一行安装器 · DOCKER COMPOSE"
 quickstart_status = "尚未通过 pilot"
 quickstart_title = "用一行安装器运行 Steward"
-quickstart_note = "设置 STEWARD_REPO_URL、STEWARD_REPO_TOKEN 与 STEWARD_MODEL_API_KEY。安装器写入 .env（0600，不打印密钥）、校验、迁移、启动并运行 doctor。observe 默认不向任何仓库写入；draft-pr 还需 STEWARD_MODE=draft-pr 和 STEWARD_REQUIRED_CHECKS。"
+quickstart_note = "设置 STEWARD_REPO_URL、STEWARD_REPO_TOKEN 与 STEWARD_MODEL_API_KEY。安装器写入 .env（0600，不打印密钥）、校验、迁移、启动并运行 doctor。observe 默认不向任何仓库写入；draft-pr 还需 STEWARD_MODE=draft-pr 和 STEWARD_REQUIRED_CHECKS。启用 draft-pr 写入前，先检查生成的配置。"
 quickstart_command = '''# Required: STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
 STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... \
   curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
-# then: docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml'''
+# then: docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml
+docker compose -f ./steward/docker-compose.yaml ps
+docker compose -f ./steward/docker-compose.yaml logs --tail 50 steward'''
 quickstart_endpoint_note = "已实现 MVP · 未发布 · 尚未通过 pilot。默认 observe 模式（不写入仓库）；draft-pr 还需要 STEWARD_MODE=draft-pr 和 STEWARD_REQUIRED_CHECKS。daemon 容器以特权运行以支持嵌套 rootless Podman；worker 保持网络隔离。Helm chart 见教程。"
 quickstart_link_text = "Steward 安装教程"
 quickstart_link_url = "/topics/zh-cn-steward/"

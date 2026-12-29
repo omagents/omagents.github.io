@@ -70,11 +70,13 @@ status_note = "MVP 런타임, CLI, 오프라인 테스트가 구현되었지만 
 quickstart_eyebrow = "원라인 설치 스크립트 · DOCKER COMPOSE"
 quickstart_status = "pilot 미완료"
 quickstart_title = "원라인 설치 스크립트로 Steward 실행"
-quickstart_note = "STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY를 설정하세요. 설치 스크립트는 .env(0600, 시크릿은 출력하지 않음) 작성, 검증, 마이그레이션, 시작, doctor 실행을 수행합니다. observe는 저장소에 쓰지 않으며 draft-pr에는 STEWARD_MODE=draft-pr와 STEWARD_REQUIRED_CHECKS가 필요합니다."
+quickstart_note = "STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY를 설정하세요. 설치 스크립트는 .env(0600, 시크릿은 출력하지 않음) 작성, 검증, 마이그레이션, 시작, doctor 실행을 수행합니다. observe는 저장소에 쓰지 않으며 draft-pr에는 STEWARD_MODE=draft-pr와 STEWARD_REQUIRED_CHECKS가 필요합니다. draft-pr 쓰기를 활성화하기 전에 생성된 구성을 확인하세요."
 quickstart_command = '''# Required: STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
 STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... \
   curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
-# then: docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml'''
+# then: docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml
+docker compose -f ./steward/docker-compose.yaml ps
+docker compose -f ./steward/docker-compose.yaml logs --tail 50 steward'''
 quickstart_endpoint_note = "구현된 MVP · 미출시 · 파일럿 전. 기본값은 observe 모드(저장소 쓰기 없음)이며, draft-pr에는 STEWARD_MODE=draft-pr와 STEWARD_REQUIRED_CHECKS가 추가로 필요합니다. daemon 컨테이너는 중첩 rootless Podman을 위해 특권으로 실행되며, worker는 네트워크 격리를 유지합니다. Helm chart는 튜토리얼을 참조."
 quickstart_link_text = "Steward 설치 튜토리얼"
 quickstart_link_url = "/topics/ko-steward/"

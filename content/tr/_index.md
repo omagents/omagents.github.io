@@ -70,11 +70,13 @@ status_note = "MVP çalışma zamanı, CLI ve çevrimdışı testler uygulandı;
 quickstart_eyebrow = "TEK SATIR KURULUM · DOCKER COMPOSE"
 quickstart_status = "Pilot tamamlanmadı"
 quickstart_title = "Steward'ı tek satır kurulum ile çalıştırın"
-quickstart_note = "STEWARD_REPO_URL, STEWARD_REPO_TOKEN ve STEWARD_MODEL_API_KEY değerlerini ayarlayın. Yükleyici .env (0600, gizli değerler yazdırılmaz) yazar, doğrular, geçirir, başlatır ve doctor çalıştırır. observe depoya yazmaz; draft-pr için STEWARD_MODE=draft-pr ve STEWARD_REQUIRED_CHECKS gerekir."
+quickstart_note = "STEWARD_REPO_URL, STEWARD_REPO_TOKEN ve STEWARD_MODEL_API_KEY değerlerini ayarlayın. Yükleyici .env (0600, gizli değerler yazdırılmaz) yazar, doğrular, geçirir, başlatır ve doctor çalıştırır. observe depoya yazmaz; draft-pr için STEWARD_MODE=draft-pr ve STEWARD_REQUIRED_CHECKS gerekir. draft-pr öncesi oluşturulan yapılandırmayı inceleyin."
 quickstart_command = '''# Required: STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
 STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... \
   curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
-# then: docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml'''
+# then: docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml
+docker compose -f ./steward/docker-compose.yaml ps
+docker compose -f ./steward/docker-compose.yaml logs --tail 50 steward'''
 quickstart_endpoint_note = "Uygulanmış MVP · Yayımlanmamış · Pilot tamamlanmadı. Varsayılan observe; draft-pr için STEWARD_MODE=draft-pr ve STEWARD_REQUIRED_CHECKS gerekir. Daemon, nested rootless Podman için privileged çalışır; worker'lar ağ yalıtımındadır."
 quickstart_link_text = "Steward kurulum öğreticisi"
 quickstart_link_url = "/topics/tr-steward/"
