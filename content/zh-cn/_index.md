@@ -72,11 +72,9 @@ quickstart_status = "尚未通过 pilot"
 quickstart_title = "用一行安装器运行 Steward"
 quickstart_note = "设置 STEWARD_REPO_URL、STEWARD_REPO_TOKEN 与 STEWARD_MODEL_API_KEY 并运行安装器，不打印密钥。observe 默认不向任何仓库写入；draft-pr 还需 STEWARD_MODE=draft-pr 和 STEWARD_REQUIRED_CHECKS。先检查生成的配置。"
 quickstart_command = '''# Required: STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
-STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... \
-  curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... bash
 # then: run steward doctor and inspect the deployment
 docker compose -f ./steward/docker-compose.yaml exec steward steward validate-config --config /etc/steward/steward.yaml
-docker compose -f ./steward/docker-compose.yaml exec steward steward db migrate --config /etc/steward/steward.yaml
 docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml
 docker compose -f ./steward/docker-compose.yaml exec steward steward scan --once --kind issue --config /etc/steward/steward.yaml
 docker compose -f ./steward/docker-compose.yaml ps

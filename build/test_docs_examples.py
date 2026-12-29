@@ -81,7 +81,7 @@ PREFLIGHT_REVIEW = {
     "zh": "检查生成的配置",
     "ja": "生成された設定を確認",
     "ko": "생성된 구성을 확인",
-    "tr": "oluşturulan yapılandırmayı incele",
+    "tr": "Oluşturulan yapılandırmayı incele",
 }
 EXPECTED_QUICKSTART = """# OpenCode
 npx @omagents/omagents
@@ -95,11 +95,9 @@ dsh plugin --profile web add @omagents/omagents-dsh
 # Pi
 npx @omagents/omagents-pi"""
 EXPECTED_STEWARD_QUICKSTART = r"""# Required: STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
-STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... \
-  curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... bash
 # then: run steward doctor and inspect the deployment
 docker compose -f ./steward/docker-compose.yaml exec steward steward validate-config --config /etc/steward/steward.yaml
-docker compose -f ./steward/docker-compose.yaml exec steward steward db migrate --config /etc/steward/steward.yaml
 docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml
 docker compose -f ./steward/docker-compose.yaml exec steward steward scan --once --kind issue --config /etc/steward/steward.yaml
 docker compose -f ./steward/docker-compose.yaml ps
@@ -430,7 +428,9 @@ class InstallationDocumentationTests(unittest.TestCase):
                 self.assertTrue(steward["quickstart_endpoint_note"].strip())
                 self.assertEqual(steward["quickstart_command"], EXPECTED_STEWARD_QUICKSTART)
                 quickstart_lines = steward["quickstart_command"].splitlines()
-                installer_line = next(i for i, line in enumerate(quickstart_lines) if "install.sh | bash" in line)
+                self.assertIn("| STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... bash", steward["quickstart_command"])
+                self.assertNotIn("steward db migrate", steward["quickstart_command"])
+                installer_line = next(i for i, line in enumerate(quickstart_lines) if "install.sh" in line and "bash" in line)
                 doctor_comment = next(i for i, line in enumerate(quickstart_lines) if line.startswith("# then:") and "steward doctor" in line)
                 self.assertLess(installer_line, doctor_comment)
                 if lang == "ja":

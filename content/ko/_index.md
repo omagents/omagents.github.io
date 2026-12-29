@@ -72,11 +72,9 @@ quickstart_status = "pilot 미완료"
 quickstart_title = "원라인 설치 스크립트로 Steward 실행"
 quickstart_note = "STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY를 설정하고 설치 스크립트를 실행하세요(시크릿은 출력하지 않음). observe는 저장소에 쓰지 않으며 draft-pr에는 STEWARD_MODE=draft-pr와 STEWARD_REQUIRED_CHECKS가 필요합니다. 생성된 구성을 확인하세요."
 quickstart_command = '''# Required: STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
-STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... \
-  curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... bash
 # then: run steward doctor and inspect the deployment
 docker compose -f ./steward/docker-compose.yaml exec steward steward validate-config --config /etc/steward/steward.yaml
-docker compose -f ./steward/docker-compose.yaml exec steward steward db migrate --config /etc/steward/steward.yaml
 docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml
 docker compose -f ./steward/docker-compose.yaml exec steward steward scan --once --kind issue --config /etc/steward/steward.yaml
 docker compose -f ./steward/docker-compose.yaml ps

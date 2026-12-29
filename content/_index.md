@@ -72,11 +72,9 @@ quickstart_status = "Pre-pilot"
 quickstart_title = "Run Steward with the one-line installer"
 quickstart_note = "Set STEWARD_REPO_URL, STEWARD_REPO_TOKEN, and STEWARD_MODEL_API_KEY, then run the installer; no secret output. observe never writes to a repository; draft-pr also needs STEWARD_MODE=draft-pr and STEWARD_REQUIRED_CHECKS. Review the generated configuration first."
 quickstart_command = '''# Required: STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
-STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... \
-  curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... bash
 # then: run steward doctor and inspect the deployment
 docker compose -f ./steward/docker-compose.yaml exec steward steward validate-config --config /etc/steward/steward.yaml
-docker compose -f ./steward/docker-compose.yaml exec steward steward db migrate --config /etc/steward/steward.yaml
 docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml
 docker compose -f ./steward/docker-compose.yaml exec steward steward scan --once --kind issue --config /etc/steward/steward.yaml
 docker compose -f ./steward/docker-compose.yaml ps
