@@ -97,7 +97,11 @@ npx @omagents/omagents-pi"""
 EXPECTED_STEWARD_QUICKSTART = r"""# Required: STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
 STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... \
   curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
-# then: docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml
+# then: run steward doctor and inspect the deployment
+docker compose -f ./steward/docker-compose.yaml exec steward steward validate-config --config /etc/steward/steward.yaml
+docker compose -f ./steward/docker-compose.yaml exec steward steward db migrate --config /etc/steward/steward.yaml
+docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml
+docker compose -f ./steward/docker-compose.yaml exec steward steward scan --once --kind issue --config /etc/steward/steward.yaml
 docker compose -f ./steward/docker-compose.yaml ps
 docker compose -f ./steward/docker-compose.yaml logs --tail 50 steward"""
 EXPECTED_STEWARD_BADGES = {
