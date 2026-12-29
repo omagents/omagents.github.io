@@ -65,12 +65,12 @@ status = "已实现 MVP · 未发布"
 badges = ["已实现 MVP · 未发布", "Podman 沙箱", "人工评审"]
 kicker = "02 / 维护层"
 title = "让仓库持续向前，并让每一次变更都始终经过沙箱验证、可信发布与人工审批。"
-description = "Steward 是面向 GitHub、Gitea 与 GitLab 的自托管维护 Agent，已实现未发布的 MVP。沙箱化 Pi worker 与可信 Publisher 支持 Issue 工作、Draft PR/MR 和评审，人工保留批准与合并权。请从 observe 模式开始；生产 draft-pr 仍需 real-Podman 与 openstor pilot。Steward 不运行仓库 CI，也不会直接推送默认分支。"
+description = "Steward 是面向 GitHub、Gitea 与 GitLab 的自托管维护 Agent，已实现未发布的 MVP。沙箱化 Pi worker 与可信 Publisher 支持 Issue 工作、Draft PR/MR 和评审，人工保留批准与合并权。请从 observe 模式开始；生产 draft-pr 仍需 real-Podman、对抗性验收与 openstor pilot。Steward 不运行仓库 CI，也不会直接推送默认分支。"
 status_note = "MVP 运行时、CLI 与离线测试已实现；尚未发布，也尚未通过 pilot。生产 draft-pr 写入仍需 real-Podman、对抗性验收与 openstor go/no-go 清单。"
 quickstart_eyebrow = "一行安装器 · DOCKER COMPOSE"
 quickstart_status = "尚未通过 pilot"
 quickstart_title = "用一行安装器运行 Steward"
-quickstart_note = "设置 STEWARD_REPO_URL、STEWARD_REPO_TOKEN 与 STEWARD_MODEL_API_KEY。安装器写入 .env（0600）、校验、迁移、启动并运行 doctor。默认 observe；draft-pr 还需 STEWARD_MODE=draft-pr 和 STEWARD_REQUIRED_CHECKS。"
+quickstart_note = "设置 STEWARD_REPO_URL、STEWARD_REPO_TOKEN 与 STEWARD_MODEL_API_KEY。安装器写入 .env（0600，不打印密钥）、校验、迁移、启动并运行 doctor。observe 默认不向任何仓库写入；draft-pr 还需 STEWARD_MODE=draft-pr 和 STEWARD_REQUIRED_CHECKS。"
 quickstart_command = '''# Required: STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
 STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... \
   curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash

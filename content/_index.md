@@ -65,17 +65,17 @@ status = "Implemented MVP · unreleased"
 badges = ["Implemented MVP · unreleased", "Podman sandbox", "Human review"]
 kicker = "02 / MAINTENANCE PLANE"
 title = "Sandboxed maintenance with human approval and merge control."
-description = "Steward is a self-hosted maintenance agent with an implemented, unreleased MVP for GitHub, Gitea, and GitLab. Sandboxed Pi workers and a trusted Publisher handle issue work, Draft PR/MRs, and reviews while people keep approval and merge authority. Start in observe mode; production draft-pr needs real-Podman and the openstor pilot, with no repository CI or default-branch push."
+description = "Steward is a self-hosted maintenance agent with an implemented, unreleased MVP for GitHub, Gitea, and GitLab. Sandboxed Pi workers and a trusted Publisher handle issues, drafts, and reviews while people keep approval and merge authority. Start in observe mode; production draft-pr needs real-Podman, adversarial acceptance, and the openstor pilot, with no CI/default-branch push."
 status_note = "Implemented MVP runtime, CLI, and offline tests; unreleased and pre-pilot. Production draft-pr writes still require real-Podman, adversarial acceptance, and the openstor go/no-go checklist."
 quickstart_eyebrow = "ONE-LINE INSTALLER · DOCKER COMPOSE"
 quickstart_status = "Pre-pilot"
 quickstart_title = "Run Steward with the one-line installer"
-quickstart_note = "Set STEWARD_REPO_URL, STEWARD_REPO_TOKEN, and STEWARD_MODEL_API_KEY. The installer writes .env (0600), validates, migrates, starts the daemon, and runs doctor. observe is the default; draft-pr also needs STEWARD_MODE=draft-pr and STEWARD_REQUIRED_CHECKS."
+quickstart_note = "Set STEWARD_REPO_URL, STEWARD_REPO_TOKEN, and STEWARD_MODEL_API_KEY. The installer writes .env (0600, no secret output), validates, migrates, starts the daemon, and runs doctor. observe never writes to a repository; draft-pr also needs STEWARD_MODE=draft-pr and STEWARD_REQUIRED_CHECKS."
 quickstart_command = '''# Required: STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
 STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... \
   curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
 # then: docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --config /etc/steward/steward.yaml'''
-quickstart_endpoint_note = "Implemented MVP · unreleased · pre-pilot. Observe is the default; draft-pr also needs STEWARD_MODE and STEWARD_REQUIRED_CHECKS. The daemon runs privileged for nested rootless Podman; workers stay network-isolated."
+quickstart_endpoint_note = "Implemented MVP · unreleased · pre-pilot. observe is the default; draft-pr also needs STEWARD_MODE=draft-pr and STEWARD_REQUIRED_CHECKS. The daemon runs privileged for nested rootless Podman; workers stay network-isolated."
 quickstart_link_text = "Steward installation tutorial"
 quickstart_link_url = "/topics/steward/"
 providers = ["GitHub", "Gitea", "GitLab"]

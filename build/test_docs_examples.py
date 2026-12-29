@@ -62,6 +62,20 @@ GITEA_LIMITS = {
     "ko": ("사용 가능한 실패 로그", "MVP에서는 Gitea 실패 로그를 사용할 수 없"),
     "tr": ("mevcut hata log'ları", "MVP'de Gitea hata log'ları alınamaz"),
 }
+PRODUCTION_GATES = {
+    "en": ("real-Podman", "adversarial acceptance", "openstor pilot"),
+    "zh": ("real-Podman", "对抗性验收", "openstor pilot"),
+    "ja": ("real-Podman", "敵対的受入れ検査", "openstor pilot"),
+    "ko": ("real-Podman", "적대적 수용 검사", "openstor pilot"),
+    "tr": ("real-Podman", "adversarial kabul", "openstor pilot"),
+}
+INSTALLER_SAFETY = {
+    "en": ("no secret output", "never writes to a repository"),
+    "zh": ("不打印密钥", "不向任何仓库写入"),
+    "ja": ("シークレットは表示しません", "リポジトリに書き込みません"),
+    "ko": ("시크릿은 출력하지 않음", "저장소에 쓰지 않"),
+    "tr": ("gizli değerler yazdırılmaz", "depoya yazmaz"),
+}
 EXPECTED_QUICKSTART = """# OpenCode
 npx @omagents/omagents
 
@@ -350,6 +364,11 @@ class InstallationDocumentationTests(unittest.TestCase):
                     self.assertGreaterEqual(len(product["description"]), 200)
                     self.assertGreaterEqual(len(re.findall(r"[.!?。！？]", product["description"])), 3)
                 self.assertLessEqual(len(steward["description"]), 380)
+                for required in PRODUCTION_GATES[lang]:
+                    self.assertIn(required, steward["description"])
+                for required in INSTALLER_SAFETY[lang]:
+                    self.assertIn(required, steward["quickstart_note"])
+                self.assertIn("STEWARD_MODE=draft-pr", steward["quickstart_endpoint_note"])
                 self.assertLessEqual(len(steward["quickstart_note"]), 300)
                 self.assertLessEqual(len(steward["quickstart_endpoint_note"]), 260)
                 self.assertEqual(omagents["quickstart_command"], EXPECTED_QUICKSTART)

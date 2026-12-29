@@ -65,12 +65,12 @@ status = "実装済み MVP · 未公開"
 badges = ["実装済み MVP · 未公開", "Podman サンドボックス", "人間によるレビュー"]
 kicker = "02 / 保守プレーン"
 title = "サンドボックス化された変更と人間の承認で、リポジトリの保守を前へ進める。"
-description = "Steward は、GitHub、Gitea、GitLab 向けの実装済み・未公開 MVP を持つ、セルフホスト型の保守 agent です。Pi worker と信頼された Publisher が Issue 作業、Draft PR/MR、レビューを処理し、承認とマージは人間が行います。observe モードから開始し、本番 draft-pr には real-Podman と openstor pilot が必要です。リポジトリ CI や default branch への直接 push は行いません。"
+description = "Steward は、GitHub、Gitea、GitLab 向けの実装済み・未公開 MVP を持つ、セルフホスト型の保守 agent です。Pi worker と信頼された Publisher が Issue 作業、Draft PR/MR、レビューを処理し、承認とマージは人間が行います。observe モードから開始し、本番 draft-pr には real-Podman、敵対的受入れ検査、openstor pilot が必要です。リポジトリ CI や default branch への直接 push は行いません。"
 status_note = "MVP ランタイム、CLI、オフライン tests は実装済みですが、未公開かつ pilot 未完了です。本番 draft-pr 書き込みには real-Podman、敵対的受入れ検査、openstor go/no-go チェックリストが必要です。"
 quickstart_eyebrow = "ワンラインインストーラー · DOCKER COMPOSE"
 quickstart_status = "pilot 未完了"
 quickstart_title = "ワンラインインストーラーで Steward を実行"
-quickstart_note = "STEWARD_REPO_URL、STEWARD_REPO_TOKEN、STEWARD_MODEL_API_KEY を設定します。インストーラは .env（0600）を書き込み、検証、マイグレーション、起動、doctor を実行します。既定は observe で、draft-pr には STEWARD_MODE=draft-pr と STEWARD_REQUIRED_CHECKS が必要です。"
+quickstart_note = "STEWARD_REPO_URL、STEWARD_REPO_TOKEN、STEWARD_MODEL_API_KEY を設定します。インストーラは .env（0600、シークレットは表示しません）を書き込み、検証、マイグレーション、起動、doctor を実行します。observe はリポジトリに書き込みません。draft-pr には STEWARD_MODE=draft-pr と STEWARD_REQUIRED_CHECKS が必要です。"
 quickstart_command = '''# Required: STEWARD_REPO_URL, STEWARD_REPO_TOKEN, STEWARD_MODEL_API_KEY
 STEWARD_REPO_URL=... STEWARD_REPO_TOKEN=... STEWARD_MODEL_API_KEY=... \
   curl -fsSL https://raw.githubusercontent.com/omagents/steward/main/deploy/install.sh | bash
