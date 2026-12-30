@@ -557,7 +557,12 @@ class InstallationDocumentationTests(unittest.TestCase):
 
     def test_unified_homepage_visual_contract(self):
         scss = (ROOT / "sass/_site.scss").read_text(encoding="utf-8")
+        docs_scss = (ROOT / "sass/_docs.scss").read_text(encoding="utf-8")
         css = (ROOT / "public/css/styles.css").read_text(encoding="utf-8")
+        copy_style = re.search(r"\.code-copy-button\s*\{(.*?)\n\}", docs_scss, re.DOTALL)
+        self.assertIsNotNone(copy_style)
+        self.assertNotIn("min-height: 4.4rem", copy_style.group(1))
+        self.assertIn("inset: -1rem", copy_style.group(1))
         for selector in (
             ".home-hero-grid",
             ".home-quickstart",

@@ -564,7 +564,6 @@
   right: 0.8rem;
   display: inline-flex;
   min-width: 4.4rem;
-  min-height: 4.4rem;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
@@ -577,6 +576,12 @@
   font-weight: 500;
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+
+  &::before {
+    position: absolute;
+    inset: -1rem;
+    content: '';
+  }
 
   svg {
     width: 1.4rem;
