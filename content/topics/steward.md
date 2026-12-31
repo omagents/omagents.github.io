@@ -7,7 +7,7 @@ description = "Self-hosted multi-repository maintenance agent for GitHub, Gitea,
 
 [Steward](https://github.com/omagents/steward) is a self-hosted, single-machine maintenance agent for GitHub, Gitea, and GitLab. Configure provider URLs, types, tokens, and an explicit repository allowlist; Steward then handles issue implementation, issue reply/triage (`steward:reply`), bounded platform-CI repair, ready-for-review transitions, trusted PR/MR review, security updates, periodic janitor cleanup, and reviewed retro proposals.
 
-**Project status:** Implemented MVP · released. Implemented MVP runtime, CLI, and offline tests; released (v0.2.0) and pre-pilot. Production draft-pr writes still require real-Podman, adversarial acceptance, and the openstor go/no-go checklist. Production draft-pr writes still require real-Podman, adversarial acceptance, and the openstor go/no-go checklist. In detail: the MVP runtime is implemented in this repository and verified by CI on every push — unit/contract tests on Python 3.12 and 3.13 with PostgreSQL, a real rootless-podman sandbox test with the delivery image, live-provider E2E against disposable Gitea 1.22.6 and GitLab CE 17.5.2, and a kind-based Helm chart E2E. Deployment is supported only through the Helm chart or docker compose (no systemd unit; `pip install` is a developer workflow). The two remaining gates for production `draft-pr` writes are the adversarial acceptance suite and the pilot go/no-go checklist in `docs/runbooks/pilot-openstor.md`. Release `v0.2.0` is the latest published release (`v0.1.0` was the first); `:latest` follows releases and `:canary` tracks `main`.
+**Project status:** Implemented MVP · released. Implemented MVP runtime, CLI, and offline tests; released (v0.3.0) and pre-pilot. Production draft-pr writes still require real-Podman, adversarial acceptance, and the openstor go/no-go checklist. Production draft-pr writes still require real-Podman, adversarial acceptance, and the openstor go/no-go checklist. In detail: the MVP runtime is implemented in this repository and verified by CI on every push — unit/contract tests on Python 3.12 and 3.13 with PostgreSQL, a real rootless-podman sandbox test with the delivery image, live-provider E2E against disposable Gitea 1.22.6 and GitLab CE 17.5.2, and a kind-based Helm chart E2E. Deployment is supported only through the Helm chart or docker compose (no systemd unit; `pip install` is a developer workflow). The two remaining gates for production `draft-pr` writes are the adversarial acceptance suite and the pilot go/no-go checklist in `docs/runbooks/pilot-openstor.md`. Release `v0.3.0` is the latest published release (`v0.1.0` was the first); `:latest` follows releases and `:canary` tracks `main`.
 
 ## Safety model
 
@@ -35,7 +35,7 @@ Steward is distributed as **one container image**, `ghcr.io/omagents/steward`, t
 
 ### Image and tags
 
-`ghcr.io/omagents/steward`: `:canary` tracks `main` and is published on every push (latest release `v0.2.0` published); a release (git tag `v*`) publishes `:<version>` and `:latest` together with the chart `ghcr.io/omagents/charts/steward:<version>`, and the chart is built only on release. In production, pin `agent.image` — the worker image, the same artifact as the daemon — by digest: `ghcr.io/omagents/steward@sha256:...`. The same image is used for the daemon (`image.tag` in the chart, `image:` in compose).
+`ghcr.io/omagents/steward`: `:canary` tracks `main` and is published on every push (latest release `v0.3.0` published); a release (git tag `v*`) publishes `:<version>` and `:latest` together with the chart `ghcr.io/omagents/charts/steward:<version>`, and the chart is built only on release. In production, pin `agent.image` — the worker image, the same artifact as the daemon — by digest: `ghcr.io/omagents/steward@sha256:...`. The same image is used for the daemon (`image.tag` in the chart, `image:` in compose).
 
 ### One-line installer
 
@@ -323,6 +323,10 @@ status_reports:
     repo: https://github.com/drycc/steward-status
     issue_title: Steward status     # default
     min_interval_seconds: 300       # minimum seconds between overview rewrites
+    # webhook:                      # optional chat sink; absent = disabled
+    #   url: env:STEWARD_STATUS_WEBHOOK_URL   # secret reference; https for non-loopback hosts, no redirects
+    #   format: slack               # slack (default) | json
+    #   events: [overview, track_open, track_close]   # default: all three
 
 repos:
   - url: https://github.com/drycc/steward-status
@@ -338,6 +342,7 @@ repos:
 - The status repository must be an allowlisted `draft-pr` repository. It is exempt from the worker-safety requirements (`required_checks`, `agent.sandbox: podman`) and must not carry maintenance settings (`review`, `janitor`, `security.ecosystem`, `dependency_review`).
 - Audience policy: the status repository's readership must be at least as restricted as every repository reported into it. Reports contain repository names, ticket kinds and statuses, links, and sanitized titles and reasons — never secrets.
 - Behaviour: overview rewrites happen only when reportable state changed and at most once per `min_interval_seconds`. A tracking issue is titled `[needs human] ...`, closes when the item no longer needs a human, and is not reopened after a human closes it. `steward status [--alias <name>] [--json]` renders the report read-only; `steward doctor` lists each alias with its overview issue state.
+- Optional chat webhook: `status_reports.<alias>.webhook` posts one message per state change (`overview`, `track_open`, `track_close`) to a Slack-compatible (`format: slack`, default) or generic JSON endpoint. Events are delivered at most once and never for an issue a human closed; payloads carry only repository keys, counts, links and close reasons — never issue titles or ticket reasons. The URL is a secret (`env:`/`file:` recommended; HTTPS for non-loopback hosts, no redirects, 10 s timeout) and only the daemon calls it. The same audience policy applies to the chat channel.
 
 ## Documentation and repository
 
