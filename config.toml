@@ -15,5 +15,5 @@ theme = "github-dark-default"
 
 [extra]
 github_org = "https://github.com/omagents"
-site_description = "OmAgents extends four agent hosts with 31 skills, MCP, background jobs, and Deep Research; Steward is an implemented, released MVP (v0.3.0) self-hosted multi-repository maintenance agent."
+site_description = "OmAgents extends four agent hosts with 31 skills, MCP, background jobs, and Deep Research; Steward is an implemented, released MVP (v0.3.1) self-hosted multi-repository maintenance agent."
 docs_edit_base = "https://github.com/omagents/omagents.github.io/edit/main/content/topics/"
