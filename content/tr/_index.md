@@ -1,6 +1,6 @@
 +++
 title = "OmAgents"
-description = "OmAgents, dört agent host'unu 31 beceri, MCP, arka plan işleri ve Deep Research ile genişletir; Steward, kendi kendine barındırılan çoklu depo bakım agent'ı olarak Uygulanmış MVP · Yayımlanmamış durumundadır."
+description = "OmAgents, dört agent host'unu 31 beceri, MCP, arka plan işleri ve Deep Research ile genişletir; Steward, kendi kendine barındırılan çoklu depo bakım agent'ı olarak Uygulanmış MVP · Yayımlandı durumundadır."
 template = "index.html"
 [extra]
 body_class = "homepage"
@@ -10,7 +10,7 @@ sectionid = "homepage"
 eyebrow = "OMAGENTS PROJELERİ · AÇIK AGENT ALTYAPISI"
 title = "Agent'ları prompt'un ötesine taşıyın."
 subtitle = "Agent'larınıza yetenek, depolarınıza ivme."
-description = "OmAgents, agent host'unuza kalıcı skills, MCP, arka plan işleri, araştırma ve kod zekası ekler. Steward, açıkça izin verilen depoların bakımı için uygulanmış, yayımlanmamış bir MVP agent'ıdır."
+description = "OmAgents, agent host'unuza kalıcı skills, MCP, arka plan işleri, araştırma ve kod zekası ekler. Steward, açıkça izin verilen depoların bakımı için uygulanmış, yayımlanmış bir MVP (v0.2.0) agent'ıdır."
 primary_text = "OmAgents'ı kur"
 primary_url = "/topics/tr-install/"
 secondary_text = "Steward'ı keşfet"
@@ -61,12 +61,12 @@ version = "0.31.0"
 
 [extra.steward]
 name = "Steward"
-status = "Uygulanmış MVP · Yayımlanmamış"
-badges = ["Uygulanmış MVP · Yayımlanmamış", "Podman sandbox", "İnsan incelemesi"]
+status = "Uygulanmış MVP · Yayımlandı"
+badges = ["Uygulanmış MVP · Yayımlandı", "Podman sandbox", "İnsan incelemesi"]
 kicker = "02 / BAKIM KATMANI"
 title = "Sandbox ve insan onayıyla depoları sürekli ileri taşıyın."
-description = "Steward, GitHub, Gitea ve GitLab için uygulanmış, yayımlanmamış MVP'ye sahip, kendi kendine barındırılan bakım agent'ıdır. Sandbox'lı Pi worker'ları ve güvenilir Publisher; Issue, Draft PR/MR ve inceleme sunar, onay/birleştirme insana ait. observe ile başlayın; üretim draft-pr için real-Podman, adversarial kabul ve openstor pilot gerekir. Depo CI'sı veya ana dala push yapmaz."
-status_note = "MVP çalışma zamanı, CLI ve çevrimdışı testler uygulandı; ancak yayımlanmadı ve pilot tamamlanmadı. Üretim draft-pr yazmaları için real-Podman, adversarial kabul ve openstor go/no-go listesi gerekir."
+description = "Steward, GitHub, Gitea ve GitLab için uygulanmış, yayımlanmış MVP'ye sahip, kendi kendine barındırılan bakım agent'ıdır. Sandbox'lı Pi worker'ları ve güvenilir Publisher; Issue, Draft PR/MR ve inceleme sunar, onay/birleştirme insana ait. observe ile başlayın; üretim draft-pr için real-Podman, adversarial kabul ve openstor pilot gerekir. Depo CI'sı veya ana dala push yapmaz."
+status_note = "MVP çalışma zamanı, CLI ve çevrimdışı testler uygulandı; yayımlandı (v0.2.0) ve pilot tamamlanmadı. Üretim draft-pr yazmaları için real-Podman, adversarial kabul ve openstor go/no-go listesi gerekir."
 quickstart_eyebrow = "TEK SATIR KURULUM · DOCKER COMPOSE"
 quickstart_status = "Pilot tamamlanmadı"
 quickstart_title = "Steward'ı tek satır kurulum ile çalıştırın"
@@ -98,7 +98,7 @@ repository_link_url = "https://github.com/omagents/steward"
 [extra.release]
 title = "Projelerden son gelişmeler"
 heading = "İki güçlü proje, ortak mühendislik yönü."
-description = "OmAgents kullanılabilir. Steward, uygulanmış ve yayımlanmamış bir MVP'dir; pilot tamamlanmamıştır."
+description = "OmAgents kullanılabilir. Steward, uygulanmış ve yayımlanmış bir MVP'dir (v0.2.0); pilot tamamlanmamıştır."
 link_text = "Sürümleri gör"
 link_url = "https://github.com/omagents/omagents/releases"
 
@@ -112,8 +112,8 @@ link_url = "https://github.com/omagents/omagents/releases"
 
 [[extra.release_cards]]
 id = "steward"
-eyebrow = "STEWARD · UYGULANMIŞ MVP"
-title = "Uygulanmış, yayımlanmamış MVP çalışma zamanı"
+eyebrow = "STEWARD · YAYIMLANAN MVP"
+title = "Uygulanmış, yayımlanmış MVP çalışma zamanı"
 description = "CLI, provider adaptörleri, sandbox'lı Pi worker'ları, güvenilir Publisher, depolama ve bakım akışları uygulandı; pilot tamamlanmadı ve üretim hazırlığı doğrulanmadı."
 link_text = "Uygulama durumunu oku"
 link_url = "https://github.com/omagents/steward#status"
@@ -167,7 +167,7 @@ link_text = "Deep Research kılavuzu"
 link_url = "/topics/tr-deep-research/"
 
 [extra.maintenance]
-eyebrow = "STEWARD · UYGULANMIŞ MVP"
+eyebrow = "STEWARD · YAYIMLANAN MVP"
 title = "Frenleri yerleşik bir bakım döngüsü."
 description = "Uygulanan çalışma zamanı, worker'ları güvenilmez tutar, CI'ı git platformunda bırakır ve yayını fail-closed yapar. Otomasyon değişiklik hazırlayıp ready for review yapabilir; approve veya merge yapamaz. Üretim rollout için adversarial kabul ve openstor pilot gerekir."
 workflow_label = "Uygulanmış iş akışı"

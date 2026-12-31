@@ -7,7 +7,7 @@ description = "GitHub、Gitea、GitLab 向けのセルフホスト型マルチ�
 
 [Steward](https://github.com/omagents/steward) は、セルフホストの単一マシン向け GitHub / Gitea / GitLab マルチリポジトリ保守エージェントです。プロバイダーの URL、種類、token、明示的なリポジトリ許可リストを設定すると、Issue の実装、Issue 返信 / triage（`steward:reply`）、上限付きのプラットフォーム CI 修正、Ready for review への移行、信頼できる PR/MR レビュー、セキュリティ更新、定期的な janitor クリーンアップ、レビュー済みの retro 提案を処理します。
 
-**プロジェクト状態：** 実装済み MVP · 未公開。MVP ランタイム、CLI、オフライン tests は実装済みですが、未公開かつ pilot 未完了です。本番 draft-pr 書き込みには real-Podman、敵対的受入れ検査、openstor go/no-go チェックリストが必要です。詳しくは、MVP ランタイムは本リポジトリに実装されており、push のたびに CI で検証されています。Python 3.12 と 3.13 で PostgreSQL を使ったユニット/契約テスト、配布イメージを使った実際の rootless-podman サンドボックステスト、使い捨ての Gitea 1.22.6 と GitLab CE 17.5.2 に対する実際のプロバイダー E2E、kind ベースの Helm chart E2E です。デプロイは Helm chart または docker compose のみでサポートされます（systemd unit はありません。`pip install` は開発者ワークフローです）。本番 `draft-pr` 書き込みに残された 2 つのゲートは、敵対的受入テストスイートと `docs/runbooks/pilot-openstor.md` のパイロット go/no-go チェックリストです。まだリリースは公開されておらず、`:canary` は `main` を追跡します。
+**プロジェクト状態：** 実装済み MVP · 公開済み。MVP ランタイム、CLI、オフライン tests は実装済みで、公開済み（v0.2.0）かつ pilot 未完了です。本番 draft-pr 書き込みには real-Podman、敵対的受入れ検査、openstor go/no-go チェックリストが必要です。本番 draft-pr 書き込みには real-Podman、敵対的受入れ検査、openstor go/no-go チェックリストが必要です。詳しくは、MVP ランタイムは本リポジトリに実装されており、push のたびに CI で検証されています。Python 3.12 と 3.13 で PostgreSQL を使ったユニット/契約テスト、配布イメージを使った実際の rootless-podman サンドボックステスト、使い捨ての Gitea 1.22.6 と GitLab CE 17.5.2 に対する実際のプロバイダー E2E、kind ベースの Helm chart E2E です。デプロイは Helm chart または docker compose のみでサポートされます（systemd unit はありません。`pip install` は開発者ワークフローです）。本番 `draft-pr` 書き込みに残された 2 つのゲートは、敵対的受入テストスイートと `docs/runbooks/pilot-openstor.md` のパイロット go/no-go チェックリストです。最新の公開リリースは `v0.2.0` です（最初のリリースは `v0.1.0`）。`:latest` はリリースに追従し、`:canary` は `main` を追跡します。
 
 ## 安全モデル
 
@@ -35,7 +35,7 @@ Steward は**単一のコンテナイメージ** `ghcr.io/omagents/steward` と�
 
 ### イメージとタグ
 
-`ghcr.io/omagents/steward`: `:canary` は `main` を追跡し、push のたびに公開されます（まだリリースは公開されていません）。リリース（git tag `v*`）では `:<version>` と `:latest`、および chart `ghcr.io/omagents/charts/steward:<version>` が公開され、chart がビルドされるのはリリース時のみです。本番環境では `agent.image`（worker イメージ。daemon と同じアーティファクト）を digest で固定します: `ghcr.io/omagents/steward@sha256:...`。daemon にも同じイメージを使います（chart の `image.tag`、compose の `image:`）。
+`ghcr.io/omagents/steward`: `:canary` は `main` を追跡し、push のたびに公開されます（最新リリース `v0.2.0` を公開済み）。リリース（git tag `v*`）では `:<version>` と `:latest`、および chart `ghcr.io/omagents/charts/steward:<version>` が公開され、chart がビルドされるのはリリース時のみです。本番環境では `agent.image`（worker イメージ。daemon と同じアーティファクト）を digest で固定します: `ghcr.io/omagents/steward@sha256:...`。daemon にも同じイメージを使います（chart の `image.tag`、compose の `image:`）。
 
 ### ワンラインインストーラー
 

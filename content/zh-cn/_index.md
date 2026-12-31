@@ -1,6 +1,6 @@
 +++
 title = "OmAgents"
-description = "OmAgents 为四个 Agent 宿主扩展 31 个 skills、MCP、后台任务与 Deep Research；Steward 是自托管多仓库维护 Agent——已实现 MVP · 未发布。"
+description = "OmAgents 为四个 Agent 宿主扩展 31 个 skills、MCP、后台任务与 Deep Research；Steward 是自托管多仓库维护 Agent——已实现 MVP · 已发布。"
 template = "index.html"
 [extra]
 body_class = "homepage"
@@ -10,7 +10,7 @@ sectionid = "homepage"
 eyebrow = "OMAGENTS 项目 · 开放 Agent 基础设施"
 title = "让 Agent 走出对话框。"
 subtitle = "为 Agent 扩展能力，让仓库持续向前。"
-description = "OmAgents 为你的 Agent 宿主扩展持久 skills、MCP、后台任务、研究与代码智能。Steward 是面向显式允许仓库、已实现但未发布的 MVP 维护 Agent。"
+description = "OmAgents 为你的 Agent 宿主扩展持久 skills、MCP、后台任务、研究与代码智能。Steward 是面向显式允许仓库、已实现并已发布的 MVP（v0.2.0）维护 Agent。"
 primary_text = "安装 OmAgents"
 primary_url = "/topics/zh-cn-install/"
 secondary_text = "探索 Steward"
@@ -61,12 +61,12 @@ version = "0.31.0"
 
 [extra.steward]
 name = "Steward"
-status = "已实现 MVP · 未发布"
-badges = ["已实现 MVP · 未发布", "Podman 沙箱", "人工评审"]
+status = "已实现 MVP · 已发布"
+badges = ["已实现 MVP · 已发布", "Podman 沙箱", "人工评审"]
 kicker = "02 / 维护层"
 title = "让仓库持续向前，并让每一次变更都始终经过沙箱验证、可信发布与人工审批。"
-description = "Steward 是面向 GitHub、Gitea 与 GitLab 的自托管维护 Agent，已实现未发布的 MVP。沙箱化 Pi worker 与可信 Publisher 支持 Issue 工作、Draft PR/MR 和评审，人工保留批准与合并权。请从 observe 模式开始；生产 draft-pr 仍需 real-Podman、对抗性验收与 openstor pilot。Steward 不运行仓库 CI，也不会直接推送默认分支。"
-status_note = "MVP 运行时、CLI 与离线测试已实现；尚未发布，也尚未通过 pilot。生产 draft-pr 写入仍需 real-Podman、对抗性验收与 openstor go/no-go 清单。"
+description = "Steward 是面向 GitHub、Gitea 与 GitLab 的自托管维护 Agent，已实现并已发布的 MVP（v0.2.0）。沙箱化 Pi worker 与可信 Publisher 支持 Issue 工作、Draft PR/MR 和评审，人工保留批准与合并权。请从 observe 模式开始；生产 draft-pr 仍需 real-Podman、对抗性验收与 openstor pilot。Steward 不运行仓库 CI，也不会直接推送默认分支。"
+status_note = "MVP 运行时、CLI 与离线测试已实现；已发布（v0.2.0），尚未通过 pilot。生产 draft-pr 写入仍需 real-Podman、对抗性验收与 openstor go/no-go 清单。"
 quickstart_eyebrow = "一行安装器 · DOCKER COMPOSE"
 quickstart_status = "尚未通过 pilot"
 quickstart_title = "用一行安装器运行 Steward"
@@ -79,7 +79,7 @@ docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --co
 docker compose -f ./steward/docker-compose.yaml exec steward steward scan --once --kind issue --config /etc/steward/steward.yaml
 docker compose -f ./steward/docker-compose.yaml ps
 docker compose -f ./steward/docker-compose.yaml logs --tail 50 steward'''
-quickstart_endpoint_note = "已实现 MVP · 未发布 · 尚未通过 pilot。draft-pr 还需 STEWARD_MODE=draft-pr 和 STEWARD_REQUIRED_CHECKS。daemon 以特权运行嵌套 rootless Podman；worker 保持网络隔离。"
+quickstart_endpoint_note = "已实现 MVP · 已发布 · 尚未通过 pilot。draft-pr 还需 STEWARD_MODE=draft-pr 和 STEWARD_REQUIRED_CHECKS。daemon 以特权运行嵌套 rootless Podman；worker 保持网络隔离。"
 quickstart_link_text = "Steward 安装教程"
 quickstart_link_url = "/topics/zh-cn-steward/"
 providers = ["GitHub", "Gitea", "GitLab"]
@@ -98,7 +98,7 @@ repository_link_url = "https://github.com/omagents/steward"
 [extra.release]
 title = "项目最新进展"
 heading = "两款拳头产品，同一工程方向。"
-description = "OmAgents 已发布可用。Steward 已实现未发布的 MVP，尚未通过 pilot。"
+description = "OmAgents 已发布可用。Steward 已实现并已发布的 MVP（v0.2.0），尚未通过 pilot。"
 link_text = "查看版本发布"
 link_url = "https://github.com/omagents/omagents/releases"
 
@@ -112,8 +112,8 @@ link_url = "https://github.com/omagents/omagents/releases"
 
 [[extra.release_cards]]
 id = "steward"
-eyebrow = "STEWARD · 已实现 MVP"
-title = "已实现、未发布的 MVP 运行时"
+eyebrow = "STEWARD · 已发布 MVP"
+title = "已实现、已发布的 MVP 运行时"
 description = "CLI、provider 适配器、沙箱化 Pi worker、可信 Publisher、存储与维护流程已实现；尚未通过 pilot，也未达到生产就绪。"
 link_text = "查看实现状态"
 link_url = "https://github.com/omagents/steward#status"
@@ -167,7 +167,7 @@ link_text = "Deep Research 指南"
 link_url = "/topics/zh-cn-deep-research/"
 
 [extra.maintenance]
-eyebrow = "STEWARD · 已实现 MVP"
+eyebrow = "STEWARD · 已发布 MVP"
 title = "内置制动的维护闭环。"
 description = "已实现的运行时让 worker 保持不可信、CI 留在 Git 平台、发布校验 fail-closed。自动化可以准备变更并将其转为待评审状态，但不能批准或合并。生产 rollout 仍需通过对抗性验收与 openstor pilot。"
 workflow_label = "已实现工作流"

@@ -49,11 +49,11 @@ HOME_LOCALES = {
     "tr": {"prefix": "tr-", "available": "Kullanılabilir", "design": "Tasarım aşaması", "runtime": "Çalışma zamanı henüz uygulanmadı. Onaylanmış tasarım belirtimi, uygulama planı ve runbook'lar şimdi kullanılabilir.", "authorize": "Yetkilendir", "workflow": "Tasarlanmış iş akışı", "human": "İnsan incelemesi ve birleştirme", "job_board": "Job Board durumu ve kurtarma anlamı host'a göre değişir", "overbroad_job_board": "kalıcı Job Board durumu", "jobs_badge": "Host'a özgü işler", "release": "0.31.0 RC; Deep Research plan brief'leri, tek adımlı evidence tamamlama yardımcısı ve Pi canlı araç şeridi ekler; 31 beceri, MCP, host'a özgü işler ve paylaşılan LSP sunar."},
 }
 STEWARD_STATUS = {
-    "en": {"status": "Implemented MVP · unreleased", "status_note": "Implemented MVP runtime, CLI, and offline tests; unreleased and pre-pilot. Production draft-pr writes still require real-Podman, adversarial acceptance, and the openstor go/no-go checklist.", "quickstart_status": "Pre-pilot", "workflow": "Implemented workflow", "legacy_design": "Design phase", "legacy_runtime": "runtime not implemented"},
-    "zh": {"status": "已实现 MVP · 未发布", "status_note": "MVP 运行时、CLI 与离线测试已实现；尚未发布，也尚未通过 pilot。生产 draft-pr 写入仍需 real-Podman、对抗性验收与 openstor go/no-go 清单。", "quickstart_status": "尚未通过 pilot", "workflow": "已实现工作流", "legacy_design": "设计阶段", "legacy_runtime": "运行时尚未实现"},
-    "ja": {"status": "実装済み MVP · 未公開", "status_note": "MVP ランタイム、CLI、オフライン tests は実装済みですが、未公開かつ pilot 未完了です。本番 draft-pr 書き込みには real-Podman、敵対的受入れ検査、openstor go/no-go チェックリストが必要です。", "quickstart_status": "pilot 未完了", "workflow": "実装済みワークフロー", "legacy_design": "設計段階", "legacy_runtime": "ランタイムは未実装"},
-    "ko": {"status": "구현된 MVP · 미공개", "status_note": "MVP 런타임, CLI, 오프라인 테스트가 구현되었지만 아직 미공개이며 pilot은 완료되지 않았습니다. 프로덕션 draft-pr 쓰기에는 real-Podman, 적대적 수용 검사, openstor go/no-go 체크리스트가 필요합니다.", "quickstart_status": "pilot 미완료", "workflow": "구현된 워크플로", "legacy_design": "설계 단계", "legacy_runtime": "런타임은 아직 구현되지 않았습니다"},
-    "tr": {"status": "Uygulanmış MVP · Yayımlanmamış", "status_note": "MVP çalışma zamanı, CLI ve çevrimdışı testler uygulandı; ancak yayımlanmadı ve pilot tamamlanmadı. Üretim draft-pr yazmaları için real-Podman, adversarial kabul ve openstor go/no-go listesi gerekir.", "quickstart_status": "Pilot tamamlanmadı", "workflow": "Uygulanmış iş akışı", "legacy_design": "Tasarım aşaması", "legacy_runtime": "çalışma zamanı henüz uygulanmadı"},
+    "en": {"status": "Implemented MVP · released", "status_note": "Implemented MVP runtime, CLI, and offline tests; released (v0.2.0) and pre-pilot. Production draft-pr writes still require real-Podman, adversarial acceptance, and the openstor go/no-go checklist.", "quickstart_status": "Pre-pilot", "workflow": "Implemented workflow", "legacy_design": "Design phase", "legacy_runtime": "runtime not implemented"},
+    "zh": {"status": "已实现 MVP · 已发布", "status_note": "MVP 运行时、CLI 与离线测试已实现；已发布（v0.2.0），尚未通过 pilot。生产 draft-pr 写入仍需 real-Podman、对抗性验收与 openstor go/no-go 清单。", "quickstart_status": "尚未通过 pilot", "workflow": "已实现工作流", "legacy_design": "设计阶段", "legacy_runtime": "运行时尚未实现"},
+    "ja": {"status": "実装済み MVP · 公開済み", "status_note": "MVP ランタイム、CLI、オフライン tests は実装済みで、公開済み（v0.2.0）かつ pilot 未完了です。本番 draft-pr 書き込みには real-Podman、敵対的受入れ検査、openstor go/no-go チェックリストが必要です。", "quickstart_status": "pilot 未完了", "workflow": "実装済みワークフロー", "legacy_design": "設計段階", "legacy_runtime": "ランタイムは未実装"},
+    "ko": {"status": "구현된 MVP · 공개됨", "status_note": "MVP 런타임, CLI, 오프라인 테스트가 구현되었고 공개되었습니다(v0.2.0). pilot은 완료되지 않았습니다. 프로덕션 draft-pr 쓰기에는 real-Podman, 적대적 수용 검사, openstor go/no-go 체크리스트가 필요합니다.", "quickstart_status": "pilot 미완료", "workflow": "구현된 워크플로", "legacy_design": "설계 단계", "legacy_runtime": "런타임은 아직 구현되지 않았습니다"},
+    "tr": {"status": "Uygulanmış MVP · Yayımlandı", "status_note": "MVP çalışma zamanı, CLI ve çevrimdışı testler uygulandı; yayımlandı (v0.2.0) ve pilot tamamlanmadı. Üretim draft-pr yazmaları için real-Podman, adversarial kabul ve openstor go/no-go listesi gerekir.", "quickstart_status": "Pilot tamamlanmadı", "workflow": "Uygulanmış iş akışı", "legacy_design": "Tasarım aşaması", "legacy_runtime": "çalışma zamanı henüz uygulanmadı"},
 }
 GITEA_LIMITS = {
     "en": ("available failure logs", "Gitea does not provide failure logs in the MVP"),
@@ -103,11 +103,11 @@ docker compose -f ./steward/docker-compose.yaml exec steward steward scan --once
 docker compose -f ./steward/docker-compose.yaml ps
 docker compose -f ./steward/docker-compose.yaml logs --tail 50 steward"""
 EXPECTED_STEWARD_BADGES = {
-    "en": ["Implemented MVP · unreleased", "Podman sandbox", "Human review"],
-    "zh": ["已实现 MVP · 未发布", "Podman 沙箱", "人工评审"],
-    "ja": ["実装済み MVP · 未公開", "Podman サンドボックス", "人間によるレビュー"],
-    "ko": ["구현된 MVP · 미공개", "Podman 샌드박스", "사람 검토"],
-    "tr": ["Uygulanmış MVP · Yayımlanmamış", "Podman sandbox", "İnsan incelemesi"],
+    "en": ["Implemented MVP · released", "Podman sandbox", "Human review"],
+    "zh": ["已实现 MVP · 已发布", "Podman 沙箱", "人工评审"],
+    "ja": ["実装済み MVP · 公開済み", "Podman サンドボックス", "人間によるレビュー"],
+    "ko": ["구현된 MVP · 공개됨", "Podman 샌드박스", "사람 검토"],
+    "tr": ["Uygulanmış MVP · Yayımlandı", "Podman sandbox", "İnsan incelemesi"],
 }
 
 
@@ -704,7 +704,7 @@ class InstallationDocumentationTests(unittest.TestCase):
                     ])
                     self.assertIn(STEWARD_STATUS[lang]["status"], steward)
 
-    def test_steward_topics_describe_implemented_unreleased_mvp(self):
+    def test_steward_topics_describe_implemented_released_mvp(self):
         for lang, slug in (("en", "steward"), ("zh", "zh-cn-steward"), ("ja", "ja-steward"), ("ko", "ko-steward"), ("tr", "tr-steward")):
             with self.subTest(lang=lang, contract="Steward topic maturity"):
                 text = (ROOT / "content/topics" / f"{slug}.md").read_text(encoding="utf-8").lower()
@@ -743,7 +743,7 @@ class InstallationDocumentationTests(unittest.TestCase):
         self.assertIn("Steward", config["extra"]["site_description"])
         self.assertIn("implemented", config["extra"]["site_description"].lower())
         self.assertIn("mvp", config["extra"]["site_description"].lower())
-        self.assertIn("unreleased", config["extra"]["site_description"].lower())
+        self.assertIn("released", config["extra"]["site_description"].lower())
         self.assertNotIn("design phase", config["extra"]["site_description"].lower().replace("-", " "))
         self.assertNotIn("runtime not implemented", config["extra"]["site_description"].lower())
         self.assertNotIn("durable jobs", config["extra"]["site_description"])

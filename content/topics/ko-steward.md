@@ -7,7 +7,7 @@ description = "GitHub, Gitea, GitLab을 위한 자체 호스팅 멀티 리포지
 
 [Steward](https://github.com/omagents/steward)는 자체 호스팅 단일 머신용 GitHub / Gitea / GitLab 멀티 리포지토리 유지보수 에이전트입니다. 프로바이더 URL, 유형, token, 명시적 리포지토리 허용 목록을 구성하면 Issue 구현, Issue 응답 / triage(`steward:reply`), 횟수 제한이 있는 플랫폼 CI 수정, Ready for review 전환, 신뢰할 수 있는 PR/MR 리뷰, 보안 업데이트, 주기적 janitor 정리, 검토된 retro 제안을 처리합니다.
 
-**프로젝트 상태:** 구현된 MVP · 미공개. MVP 런타임, CLI, 오프라인 테스트가 구현되었지만 아직 미공개이며 pilot은 완료되지 않았습니다. 프로덕션 draft-pr 쓰기에는 real-Podman, 적대적 수용 검사, openstor go/no-go 체크리스트가 필요합니다. 자세히는, MVP 런타임은 이 저장소에 구현되어 있으며 push마다 CI로 검증됩니다. Python 3.12와 3.13에서 PostgreSQL을 사용하는 단위/계약 테스트, 배포 이미지를 사용한 실제 rootless-podman 샌드박스 테스트, 일회용 Gitea 1.22.6 및 GitLab CE 17.5.2에 대한 실제 공급자 E2E, kind 기반 Helm chart E2E입니다. 배포는 Helm chart 또는 docker compose만 지원됩니다(systemd unit은 없으며 `pip install`은 개발자 워크플로입니다). 프로덕션 `draft-pr` 쓰기에 남은 두 가지 관문은 적대적 수용 테스트 스위트와 `docs/runbooks/pilot-openstor.md`의 파일럿 go/no-go 체크리스트입니다. 아직 공개된 릴리스는 없으며 `:canary`는 `main`을 추적합니다.
+**프로젝트 상태:** 구현된 MVP · 공개됨. MVP 런타임, CLI, 오프라인 테스트가 구현되었고 공개되었습니다(v0.2.0). pilot은 완료되지 않았습니다. 프로덕션 draft-pr 쓰기에는 real-Podman, 적대적 수용 검사, openstor go/no-go 체크리스트가 필요합니다. 프로덕션 draft-pr 쓰기에는 real-Podman, 적대적 수용 검사, openstor go/no-go 체크리스트가 필요합니다. 자세히는, MVP 런타임은 이 저장소에 구현되어 있으며 push마다 CI로 검증됩니다. Python 3.12와 3.13에서 PostgreSQL을 사용하는 단위/계약 테스트, 배포 이미지를 사용한 실제 rootless-podman 샌드박스 테스트, 일회용 Gitea 1.22.6 및 GitLab CE 17.5.2에 대한 실제 공급자 E2E, kind 기반 Helm chart E2E입니다. 배포는 Helm chart 또는 docker compose만 지원됩니다(systemd unit은 없으며 `pip install`은 개발자 워크플로입니다). 프로덕션 `draft-pr` 쓰기에 남은 두 가지 관문은 적대적 수용 테스트 스위트와 `docs/runbooks/pilot-openstor.md`의 파일럿 go/no-go 체크리스트입니다. 최신 공개 릴리스는 `v0.2.0`입니다(첫 릴리스는 `v0.1.0`). `:latest`는 릴리스를 따르고 `:canary`는 `main`을 추적합니다.
 
 ## 안전 모델
 
@@ -35,7 +35,7 @@ Steward는 **하나의 컨테이너 이미지** `ghcr.io/omagents/steward`로 �
 
 ### 이미지와 태그
 
-`ghcr.io/omagents/steward`: `:canary`는 `main`을 추적하며 push마다 공개됩니다(아직 공개된 릴리스는 없습니다). 릴리스(git tag `v*`)에서는 `:<version>`과 `:latest`, 그리고 chart `ghcr.io/omagents/charts/steward:<version>`이 공개되며, chart는 릴리스 시에만 빌드됩니다. 프로덕션에서는 `agent.image`(worker 이미지, daemon과 동일한 아티팩트)를 digest로 고정합니다: `ghcr.io/omagents/steward@sha256:...`. daemon도 같은 이미지를 사용합니다(chart의 `image.tag`, compose의 `image:`).
+`ghcr.io/omagents/steward`: `:canary`는 `main`을 추적하며 push마다 공개됩니다(최신 릴리스 `v0.2.0` 공개됨). 릴리스(git tag `v*`)에서는 `:<version>`과 `:latest`, 그리고 chart `ghcr.io/omagents/charts/steward:<version>`이 공개되며, chart는 릴리스 시에만 빌드됩니다. 프로덕션에서는 `agent.image`(worker 이미지, daemon과 동일한 아티팩트)를 digest로 고정합니다: `ghcr.io/omagents/steward@sha256:...`. daemon도 같은 이미지를 사용합니다(chart의 `image.tag`, compose의 `image:`).
 
 ### 원라인 설치 스크립트
 

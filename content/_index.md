@@ -1,6 +1,6 @@
 +++
 title = "OmAgents"
-description = "OmAgents extends four agent hosts with 31 skills, MCP, background jobs, and Deep Research; Steward is a self-hosted multi-repository maintenance agent — Implemented MVP · unreleased."
+description = "OmAgents extends four agent hosts with 31 skills, MCP, background jobs, and Deep Research; Steward is a self-hosted multi-repository maintenance agent — Implemented MVP · released."
 template = "index.html"
 [extra]
 body_class = "homepage"
@@ -10,7 +10,7 @@ sectionid = "homepage"
 eyebrow = "OMAGENTS PROJECTS · OPEN AGENT INFRASTRUCTURE"
 title = "Build beyond the prompt."
 subtitle = "Capabilities for your agents. Momentum for your repositories."
-description = "OmAgents adds durable skills, MCP, background work, research, and code intelligence to your agent host. Steward is an implemented, unreleased MVP for allowlisted repository maintenance."
+description = "OmAgents adds durable skills, MCP, background work, research, and code intelligence to your agent host. Steward is an implemented, released MVP (v0.2.0) for allowlisted repository maintenance."
 primary_text = "Install OmAgents"
 primary_url = "/topics/install/"
 secondary_text = "Explore Steward"
@@ -61,12 +61,12 @@ version = "0.31.0"
 
 [extra.steward]
 name = "Steward"
-status = "Implemented MVP · unreleased"
-badges = ["Implemented MVP · unreleased", "Podman sandbox", "Human review"]
+status = "Implemented MVP · released"
+badges = ["Implemented MVP · released", "Podman sandbox", "Human review"]
 kicker = "02 / MAINTENANCE PLANE"
 title = "Sandboxed maintenance with human approval and merge control."
-description = "Steward is a self-hosted maintenance agent with an implemented, unreleased MVP for GitHub, Gitea, and GitLab. Sandboxed Pi workers and a trusted Publisher handle issues, drafts, and reviews while people keep approval and merge authority. Start in observe mode; production draft-pr needs real-Podman, adversarial acceptance, and the openstor pilot, with no CI/default-branch push."
-status_note = "Implemented MVP runtime, CLI, and offline tests; unreleased and pre-pilot. Production draft-pr writes still require real-Podman, adversarial acceptance, and the openstor go/no-go checklist."
+description = "Steward is a self-hosted maintenance agent with an implemented, released MVP for GitHub, Gitea, and GitLab. Sandboxed Pi workers and a trusted Publisher handle issues, drafts, and reviews while people keep approval and merge authority. Start in observe mode; production draft-pr needs real-Podman, adversarial acceptance, and the openstor pilot, with no CI/default-branch push."
+status_note = "Implemented MVP runtime, CLI, and offline tests; released (v0.2.0) and pre-pilot. Production draft-pr writes still require real-Podman, adversarial acceptance, and the openstor go/no-go checklist."
 quickstart_eyebrow = "ONE-LINE INSTALLER · DOCKER COMPOSE"
 quickstart_status = "Pre-pilot"
 quickstart_title = "Run Steward with the one-line installer"
@@ -79,7 +79,7 @@ docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --co
 docker compose -f ./steward/docker-compose.yaml exec steward steward scan --once --kind issue --config /etc/steward/steward.yaml
 docker compose -f ./steward/docker-compose.yaml ps
 docker compose -f ./steward/docker-compose.yaml logs --tail 50 steward'''
-quickstart_endpoint_note = "Implemented MVP · unreleased · pre-pilot. draft-pr also needs STEWARD_MODE=draft-pr and STEWARD_REQUIRED_CHECKS. Daemon runs privileged for nested rootless Podman; workers stay network-isolated."
+quickstart_endpoint_note = "Implemented MVP · released · pre-pilot. draft-pr also needs STEWARD_MODE=draft-pr and STEWARD_REQUIRED_CHECKS. Daemon runs privileged for nested rootless Podman; workers stay network-isolated."
 quickstart_link_text = "Steward installation tutorial"
 quickstart_link_url = "/topics/steward/"
 providers = ["GitHub", "Gitea", "GitLab"]
@@ -98,7 +98,7 @@ repository_link_url = "https://github.com/omagents/steward"
 [extra.release]
 title = "Latest from the projects"
 heading = "Two flagship projects. One engineering direction."
-description = "OmAgents is available now. Steward has an implemented, unreleased MVP and remains pre-pilot."
+description = "OmAgents is available now. Steward has an implemented, released MVP (v0.2.0) and remains pre-pilot."
 link_text = "Explore releases"
 link_url = "https://github.com/omagents/omagents/releases"
 
@@ -112,8 +112,8 @@ link_url = "https://github.com/omagents/omagents/releases"
 
 [[extra.release_cards]]
 id = "steward"
-eyebrow = "STEWARD · IMPLEMENTED MVP"
-title = "Implemented, unreleased MVP runtime"
+eyebrow = "STEWARD · RELEASED MVP"
+title = "Implemented, released MVP runtime"
 description = "CLI, provider adapters, sandboxed Pi workers, trusted Publisher, storage, and maintenance flows; pre-pilot, not production-cleared."
 link_text = "Read the implementation status"
 link_url = "https://github.com/omagents/steward#status"
@@ -167,7 +167,7 @@ link_text = "Deep Research guide"
 link_url = "/topics/deep-research/"
 
 [extra.maintenance]
-eyebrow = "STEWARD · IMPLEMENTED MVP"
+eyebrow = "STEWARD · RELEASED MVP"
 title = "A maintenance loop with brakes built in."
 description = "The implemented runtime keeps workers untrusted, CI on the git platform, and publication fail-closed. Automation can prepare a change and move it to ready for review; it cannot approve or merge it. Production rollout remains gated by adversarial acceptance and the openstor pilot."
 workflow_label = "Implemented workflow"

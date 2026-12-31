@@ -1,6 +1,6 @@
 +++
 title = "OmAgents"
-description = "OmAgents는 네 가지 agent 호스트에 31개 skills, MCP, 백그라운드 작업, Deep Research를 확장하며, Steward는 자체 호스팅 멀티 리포지토리 유지보수 agent로 구현된 MVP · 미공개입니다."
+description = "OmAgents는 네 가지 agent 호스트에 31개 skills, MCP, 백그라운드 작업, Deep Research를 확장하며, Steward는 자체 호스팅 멀티 리포지토리 유지보수 agent로 구현된 MVP · 공개됨입니다."
 template = "index.html"
 [extra]
 body_class = "homepage"
@@ -10,7 +10,7 @@ sectionid = "homepage"
 eyebrow = "OMAGENTS 프로젝트 · 개방형 agent 인프라"
 title = "프롬프트를 넘어서는 agent."
 subtitle = "agent에는 역량을, 리포지토리에는 추진력을."
-description = "OmAgents는 사용 중인 agent 호스트에 영구 skills, MCP, 백그라운드 작업, 리서치, 코드 인텔리전스를 추가합니다. Steward는 명시적으로 허용된 리포지토리를 유지보수하는 구현된 미공개 MVP agent입니다."
+description = "OmAgents는 사용 중인 agent 호스트에 영구 skills, MCP, 백그라운드 작업, 리서치, 코드 인텔리전스를 추가합니다. Steward는 명시적으로 허용된 리포지토리를 유지보수하는 구현된 공개 MVP agent(v0.2.0)입니다."
 primary_text = "OmAgents 설치"
 primary_url = "/topics/ko-install/"
 secondary_text = "Steward 살펴보기"
@@ -61,12 +61,12 @@ version = "0.31.0"
 
 [extra.steward]
 name = "Steward"
-status = "구현된 MVP · 미공개"
-badges = ["구현된 MVP · 미공개", "Podman 샌드박스", "사람 검토"]
+status = "구현된 MVP · 공개됨"
+badges = ["구현된 MVP · 공개됨", "Podman 샌드박스", "사람 검토"]
 kicker = "02 / 유지보수 플레인"
 title = "샌드박스 검증과 사람의 승인 아래 저장소 유지보수를 지속적으로 진행합니다."
-description = "Steward는 GitHub, Gitea, GitLab을 위한 구현된 미공개 MVP를 갖춘 자체 호스팅 유지보수 agent입니다. Pi worker와 신뢰된 Publisher가 Issue 작업, Draft PR/MR, 리뷰를 지원하며 승인과 병합은 사람이 담당합니다. observe 모드로 시작하며, 프로덕션 draft-pr에는 real-Podman, 적대적 수용 검사, openstor pilot이 필요합니다. 저장소 CI나 기본 브랜치 직접 push는 수행하지 않습니다."
-status_note = "MVP 런타임, CLI, 오프라인 테스트가 구현되었지만 아직 미공개이며 pilot은 완료되지 않았습니다. 프로덕션 draft-pr 쓰기에는 real-Podman, 적대적 수용 검사, openstor go/no-go 체크리스트가 필요합니다."
+description = "Steward는 GitHub, Gitea, GitLab을 위한 구현된 공개 MVP(v0.2.0)를 갖춘 자체 호스팅 유지보수 agent입니다. Pi worker와 신뢰된 Publisher가 Issue 작업, Draft PR/MR, 리뷰를 지원하며 승인과 병합은 사람이 담당합니다. observe 모드로 시작하며, 프로덕션 draft-pr에는 real-Podman, 적대적 수용 검사, openstor pilot이 필요합니다. 저장소 CI나 기본 브랜치 직접 push는 수행하지 않습니다."
+status_note = "MVP 런타임, CLI, 오프라인 테스트가 구현되었고 공개되었습니다(v0.2.0). pilot은 완료되지 않았습니다. 프로덕션 draft-pr 쓰기에는 real-Podman, 적대적 수용 검사, openstor go/no-go 체크리스트가 필요합니다."
 quickstart_eyebrow = "원라인 설치 스크립트 · DOCKER COMPOSE"
 quickstart_status = "pilot 미완료"
 quickstart_title = "원라인 설치 스크립트로 Steward 실행"
@@ -79,7 +79,7 @@ docker compose -f ./steward/docker-compose.yaml exec steward steward doctor --co
 docker compose -f ./steward/docker-compose.yaml exec steward steward scan --once --kind issue --config /etc/steward/steward.yaml
 docker compose -f ./steward/docker-compose.yaml ps
 docker compose -f ./steward/docker-compose.yaml logs --tail 50 steward'''
-quickstart_endpoint_note = "구현된 MVP · 미공개 · pilot 미완료. draft-pr에는 STEWARD_MODE=draft-pr와 STEWARD_REQUIRED_CHECKS가 필요합니다. daemon 컨테이너는 중첩 rootless Podman을 위해 특권으로 실행되며 worker는 네트워크 격리를 유지합니다."
+quickstart_endpoint_note = "구현된 MVP · 공개됨 · pilot 미완료. draft-pr에는 STEWARD_MODE=draft-pr와 STEWARD_REQUIRED_CHECKS가 필요합니다. daemon 컨테이너는 중첩 rootless Podman을 위해 특권으로 실행되며 worker는 네트워크 격리를 유지합니다."
 quickstart_link_text = "Steward 설치 튜토리얼"
 quickstart_link_url = "/topics/ko-steward/"
 providers = ["GitHub", "Gitea", "GitLab"]
@@ -98,7 +98,7 @@ repository_link_url = "https://github.com/omagents/steward"
 [extra.release]
 title = "프로젝트 최신 소식"
 heading = "두 주력 프로젝트, 하나의 엔지니어링 방향."
-description = "OmAgents는 사용할 수 있습니다. Steward는 구현된 미공개 MVP이며 pilot은 완료되지 않았습니다."
+description = "OmAgents는 사용할 수 있습니다. Steward는 구현된 공개 MVP(v0.2.0)이며 pilot은 완료되지 않았습니다."
 link_text = "릴리스 보기"
 link_url = "https://github.com/omagents/omagents/releases"
 
@@ -112,8 +112,8 @@ link_url = "https://github.com/omagents/omagents/releases"
 
 [[extra.release_cards]]
 id = "steward"
-eyebrow = "STEWARD · 구현된 MVP"
-title = "구현되었지만 미공개인 MVP 런타임"
+eyebrow = "STEWARD · 공개된 MVP"
+title = "구현되었고 공개된 MVP 런타임"
 description = "CLI, provider 어댑터, 샌드박스 Pi worker, 신뢰된 Publisher, 스토리지 및 유지보수 흐름이 구현되었지만 pilot은 완료되지 않았고 프로덕션 준비도 검증되지 않았습니다."
 link_text = "구현 상태 읽기"
 link_url = "https://github.com/omagents/steward#status"
@@ -167,7 +167,7 @@ link_text = "Deep Research 가이드"
 link_url = "/topics/ko-deep-research/"
 
 [extra.maintenance]
-eyebrow = "STEWARD · 구현된 MVP"
+eyebrow = "STEWARD · 공개된 MVP"
 title = "제동 장치를 내장한 유지보수 루프."
 description = "구현된 런타임은 worker를 신뢰하지 않고 CI를 git 플랫폼에 유지하며 게시를 fail-closed로 처리합니다. 자동화는 변경을 준비하고 ready for review로 전환할 수 있지만 approve하거나 merge할 수는 없습니다. 프로덕션 rollout에는 적대적 수용 검사와 openstor pilot이 필요합니다."
 workflow_label = "구현된 워크플로"

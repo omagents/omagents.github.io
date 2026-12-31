@@ -1,6 +1,6 @@
 +++
 title = "OmAgents"
-description = "OmAgents は4つの agent ホストに 31 skills、MCP、バックグラウンド jobs、Deep Research を拡張し、Steward はセルフホスト型マルチリポジトリ保守 agent として実装済み MVP · 未公開です。"
+description = "OmAgents は4つの agent ホストに 31 skills、MCP、バックグラウンド jobs、Deep Research を拡張し、Steward はセルフホスト型マルチリポジトリ保守 agent として実装済み MVP · 公開済みです。"
 template = "index.html"
 [extra]
 body_class = "homepage"
@@ -10,7 +10,7 @@ sectionid = "homepage"
 eyebrow = "OMAGENTS プロジェクト · オープン agent インフラ"
 title = "プロンプトの先へ、agent を。"
 subtitle = "agent に能力を。リポジトリに推進力を。"
-description = "OmAgents は使用中の agent ホストに永続的な skills、MCP、バックグラウンドワーク、リサーチ、コードインテリジェンスを追加します。Steward は、明示的に許可されたリポジトリを保守する実装済みの未公開 MVP agent です。"
+description = "OmAgents は使用中の agent ホストに永続的な skills、MCP、バックグラウンドワーク、リサーチ、コードインテリジェンスを追加します。Steward は、明示的に許可されたリポジトリを保守する実装済みの公開済み MVP agent（v0.2.0）です。"
 primary_text = "OmAgents をインストール"
 primary_url = "/topics/ja-install/"
 secondary_text = "Steward を見る"
@@ -61,12 +61,12 @@ version = "0.31.0"
 
 [extra.steward]
 name = "Steward"
-status = "実装済み MVP · 未公開"
-badges = ["実装済み MVP · 未公開", "Podman サンドボックス", "人間によるレビュー"]
+status = "実装済み MVP · 公開済み"
+badges = ["実装済み MVP · 公開済み", "Podman サンドボックス", "人間によるレビュー"]
 kicker = "02 / 保守プレーン"
 title = "サンドボックス化された変更と人間の承認で、リポジトリの保守を前へ進める。"
-description = "Steward は、GitHub、Gitea、GitLab 向けの実装済み・未公開 MVP を持つ、セルフホスト型の保守 agent です。Pi worker と信頼された Publisher が Issue 作業、Draft PR/MR、レビューを処理し、承認とマージは人間が行います。observe モードから開始し、本番 draft-pr には real-Podman、敵対的受入れ検査、openstor pilot が必要です。リポジトリ CI や default branch への直接 push は行いません。"
-status_note = "MVP ランタイム、CLI、オフライン tests は実装済みですが、未公開かつ pilot 未完了です。本番 draft-pr 書き込みには real-Podman、敵対的受入れ検査、openstor go/no-go チェックリストが必要です。"
+description = "Steward は、GitHub、Gitea、GitLab 向けの実装済み・公開済み MVP（v0.2.0）を持つ、セルフホスト型の保守 agent です。Pi worker と信頼された Publisher が Issue 作業、Draft PR/MR、レビューを処理し、承認とマージは人間が行います。observe モードから開始し、本番 draft-pr には real-Podman、敵対的受入れ検査、openstor pilot が必要です。リポジトリ CI や default branch への直接 push は行いません。"
+status_note = "MVP ランタイム、CLI、オフライン tests は実装済みで、公開済み（v0.2.0）かつ pilot 未完了です。本番 draft-pr 書き込みには real-Podman、敵対的受入れ検査、openstor go/no-go チェックリストが必要です。"
 quickstart_eyebrow = "ワンラインインストーラー · DOCKER COMPOSE"
 quickstart_status = "pilot 未完了"
 quickstart_title = "ワンラインインストーラーで Steward を実行"
@@ -98,7 +98,7 @@ repository_link_url = "https://github.com/omagents/steward"
 [extra.release]
 title = "プロジェクトの最新情報"
 heading = "2つの主力プロジェクト、1つのエンジニアリングの方向性。"
-description = "OmAgents は利用可能です。Steward は実装済みの未公開 MVP であり、pilot は未完了です。"
+description = "OmAgents は利用可能です。Steward は実装済みの公開済み MVP（v0.2.0）であり、pilot は未完了です。"
 link_text = "リリースを見る"
 link_url = "https://github.com/omagents/omagents/releases"
 
@@ -112,8 +112,8 @@ link_url = "https://github.com/omagents/omagents/releases"
 
 [[extra.release_cards]]
 id = "steward"
-eyebrow = "STEWARD · 実装済み MVP"
-title = "実装済み・未公開の MVP ランタイム"
+eyebrow = "STEWARD · 公開済み MVP"
+title = "実装済み・公開済みの MVP ランタイム"
 description = "CLI、provider アダプター、サンドボックス化された Pi worker、信頼された Publisher、ストレージ、保守フローは実装済みですが、pilot 未完了で本番運用は未承認です。"
 link_text = "実装状況を読む"
 link_url = "https://github.com/omagents/steward#status"
@@ -167,7 +167,7 @@ link_text = "Deep Research ガイド"
 link_url = "/topics/ja-deep-research/"
 
 [extra.maintenance]
-eyebrow = "STEWARD · 実装済み MVP"
+eyebrow = "STEWARD · 公開済み MVP"
 title = "ブレーキを内蔵した保守ループ。"
 description = "実装されたランタイムは worker を信頼せず、CI を git プラットフォームに残し、公開を fail-closed に保ちます。自動化は変更を準備し ready for review にできますが、approve や merge はできません。本番 rollout には敵対的受入れ検査と openstor pilot が必要です。"
 workflow_label = "実装済みワークフロー"
