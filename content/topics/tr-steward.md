@@ -312,6 +312,33 @@ Yapılandırma anahtarları:
 
 Karar tavsiye niteliğindedir ve bir değişiklik isteğini asla onaylamaz veya birleştirmez. Steward hiçbir zaman lockfile yazmaz; lockfile'lar değişiklik isteği içinde gelir. Bot listesi `allowed_authors` listesinden ayrıdır; `allowed_authors` rastgele diff'lerin normal incelemesini yetkilendirir, bu nedenle bot hesaplarını `allowed_authors` listesine eklemeyin. Bağımlılık incelemesi hiçbir zaman label eklemez veya kaldırmaz; fork'lar ve bot olmayan yazarlar bu yol üzerinden asla incelenmez.
 
+## Durum raporu hedefi
+
+Steward, özel bir durum deposunda operatöre yönelik bir durum issue'sunu güncel tutabilir. Raporlama tek yönlüdür: Steward bir genel bakış issue'sunu yeniden yazar ve insan gerektiren her öğe için bir izleme issue'su açar; yorumları veya komutları asla geri okumaz.
+
+```yaml
+status_reports:
+  drycc-status:
+    provider: github                # provider name, as in repos[]
+    repo: https://github.com/drycc/steward-status
+    issue_title: Steward status     # default
+    min_interval_seconds: 300       # minimum seconds between overview rewrites
+
+repos:
+  - url: https://github.com/drycc/steward-status
+    provider: github
+    mode: draft-pr                  # status repository; not scanned, runs no workers
+  - url: https://github.com/drycc/builder
+    provider: github
+    mode: observe
+    status_report: drycc-status     # report this repository under this alias
+```
+
+- `status_reports` takma adları sağlayıcı **adı** ile anahtarlanır (`dependency_bots` sağlayıcı türüyle anahtarlanır). Her takma ad en az bir depo tarafından referans edilmelidir; hiçbir deponun referans etmediği takma ad yükleme sırasında reddedilir.
+- Durum deposu izin listesinde yer alan bir `draft-pr` deposu olmalıdır. Worker güvenlik gereksinimlerinden (`required_checks`, `agent.sandbox: podman`) muaftır ve bakım ayarlarını (`review`, `janitor`, `security.ecosystem`, `dependency_review`) taşıyamaz.
+- Hedef kitle politikası: durum deposunun okunabilirliği, rapor gönderen her deponun okunabilirliğinden daha geniş olamaz. Raporlar depo adlarını, ticket türlerini ve durumlarını, bağlantıları ve temizlenmiş başlık ve nedenleri içerir; asla gizli bilgi içermez.
+- Davranış: genel bakış yalnızca raporlanabilir durum değiştiğinde ve `min_interval_seconds` başına en fazla bir kez yeniden yazılır. İzleme issue'sunun başlığı `[needs human] ...` şeklindedir; öğe artık insan gerektirmediğinde kapanır ve bir insan kapattıktan sonra yeniden açılmaz. `steward status [--alias <name>] [--json]` raporu salt okunur olarak gösterir; `steward doctor` her takma adı genel bakış issue durumuyla listeler.
+
 ## Belgeler ve depo
 
 - [Steward deposu](https://github.com/omagents/steward)

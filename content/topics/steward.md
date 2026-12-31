@@ -312,6 +312,33 @@ Configuration keys:
 
 The verdict is advisory and never approves or merges a change request. Steward never authors lockfiles; they arrive inside the change request. The bot list is separate from `allowed_authors`, which authorizes ordinary review of arbitrary diffs — do not add bot accounts to `allowed_authors`. Dependency review never adds or removes labels, and forks and non-bot authors are never reviewed by this path.
 
+## Status report sink
+
+Steward can keep an operator-facing status issue up to date in a dedicated status repository. Reporting is outbound only: Steward rewrites one overview issue and opens one tracking issue per item that needs a human, and never reads comments or commands back.
+
+```yaml
+status_reports:
+  drycc-status:
+    provider: github                # provider name, as in repos[]
+    repo: https://github.com/drycc/steward-status
+    issue_title: Steward status     # default
+    min_interval_seconds: 300       # minimum seconds between overview rewrites
+
+repos:
+  - url: https://github.com/drycc/steward-status
+    provider: github
+    mode: draft-pr                  # status repository; not scanned, runs no workers
+  - url: https://github.com/drycc/builder
+    provider: github
+    mode: observe
+    status_report: drycc-status     # report this repository under this alias
+```
+
+- `status_reports` aliases are keyed by provider **name** (unlike `dependency_bots`, which is keyed by provider type). Every alias must be referenced by at least one repository; an alias no repository references is rejected at load time.
+- The status repository must be an allowlisted `draft-pr` repository. It is exempt from the worker-safety requirements (`required_checks`, `agent.sandbox: podman`) and must not carry maintenance settings (`review`, `janitor`, `security.ecosystem`, `dependency_review`).
+- Audience policy: the status repository's readership must be at least as restricted as every repository reported into it. Reports contain repository names, ticket kinds and statuses, links, and sanitized titles and reasons — never secrets.
+- Behaviour: overview rewrites happen only when reportable state changed and at most once per `min_interval_seconds`. A tracking issue is titled `[needs human] ...`, closes when the item no longer needs a human, and is not reopened after a human closes it. `steward status [--alias <name>] [--json]` renders the report read-only; `steward doctor` lists each alias with its overview issue state.
+
 ## Documentation and repository
 
 - [Steward repository](https://github.com/omagents/steward)

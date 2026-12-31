@@ -312,6 +312,33 @@ Steward 可以评审由 Dependabot、Renovate 等 bot 账号发起的依赖升�
 
 该结论仅为建议，永远不会 approve 或合并变更请求。Steward 从不编写 lockfile；lockfile 随变更请求一起提供。bot 列表独立于 `allowed_authors`——后者授权对任意 diff 的常规评审——请勿将 bot 账号加入 `allowed_authors`。依赖评审从不添加或移除 label；fork 以及非 bot 作者的变更请求永远不会走这条评审路径。
 
+## 状态报告接收端
+
+Steward 可以在专门的仓库中维护一个面向运维的状态 issue。报告是单向输出的：Steward 重写一个概览 issue，并为每个需要人工处理的条目创建一个追踪 issue，从不读取评论或命令。
+
+```yaml
+status_reports:
+  drycc-status:
+    provider: github                # provider name, as in repos[]
+    repo: https://github.com/drycc/steward-status
+    issue_title: Steward status     # default
+    min_interval_seconds: 300       # minimum seconds between overview rewrites
+
+repos:
+  - url: https://github.com/drycc/steward-status
+    provider: github
+    mode: draft-pr                  # status repository; not scanned, runs no workers
+  - url: https://github.com/drycc/builder
+    provider: github
+    mode: observe
+    status_report: drycc-status     # report this repository under this alias
+```
+
+- `status_reports` 的别名按 provider **名称**指定（不同于按 provider 类型分组的 `dependency_bots`）。每个别名必须被至少一个仓库引用；没有任何仓库引用的别名在加载配置时被拒绝。
+- 状态仓库必须是白名单中的 `draft-pr` 仓库。它不受 worker 安全要求（`required_checks`、`agent.sandbox: podman`）约束，且不得带有维护类设置（`review`、`janitor`、`security.ecosystem`、`dependency_review`）。
+- 受众策略：状态仓库的可见范围必须不比任何向其报告的仓库更宽。报告包含仓库名、ticket 类型与状态、链接，以及经过净化的标题和原因——绝不含密钥。
+- 行为：仅当可报告状态发生变化时才重写概览，且每 `min_interval_seconds` 至多一次。追踪 issue 的标题为 `[needs human] ...`，当条目不再需要人工处理时关闭；被人工关闭后不会重新打开。`steward status [--alias <name>] [--json]` 以只读方式渲染报告；`steward doctor` 列出每个别名及其概览 issue 状态。
+
 ## 文档与仓库
 
 - [Steward 仓库](https://github.com/omagents/steward)
